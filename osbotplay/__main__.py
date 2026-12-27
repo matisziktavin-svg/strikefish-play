@@ -3,7 +3,7 @@ import sys
 
 
 def engine(what, arg):
-    from .core import ENGINE
+    from osbotplay.core import ENGINE
     sys.path.insert(0, str(ENGINE))
     if what == "check":
         from tools.playapp.bot_check import check_bot
@@ -14,9 +14,13 @@ def engine(what, arg):
         play.main()
 
 
-if __name__ == "__main__":
+def main():
     if sys.argv[1:2] == ["--engine"]:
         engine(*sys.argv[2:4])
     else:
-        from .window import main
-        main()
+        from osbotplay.window import main as window
+        window()
+
+
+if __name__ == "__main__":
+    main()

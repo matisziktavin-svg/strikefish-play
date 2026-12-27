@@ -6,3 +6,5 @@ dist/
 engine/
 bots/
 *.osbmatch
+.venv-build/
+first_bot/
