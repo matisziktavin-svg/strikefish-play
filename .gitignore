@@ -3,7 +3,6 @@ __pycache__/
 .pytest_cache/
 build/
 dist/
-engine/
 bots/
 *.osbmatch
 .venv-build/

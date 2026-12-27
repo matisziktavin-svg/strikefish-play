@@ -1,0 +1,6691 @@
+[
+ {
+  "name": "Ahten City",
+  "barriers": [
+   {
+    "team": 1,
+    "cls": "Terrain_Breakout_AhtenCity_C",
+    "actor": "Terrain_Breakout_AhtenCity_C_3",
+    "own": {
+     "VFX_Object_01": "VFX_Object_01",
+     "SM_Arena_AhtenCity_GoalBarrier_LOD0": "SM_Arena_AhtenCity_GoalBarrier_LOD0",
+     "BoxCenter": "BoxCenter",
+     "CapsuleRight": "CapsuleRight",
+     "CapsuleLeft": "CapsuleLeft",
+     "BoxLeftWing": "BoxLeftWing",
+     "BoxRightWing": "BoxRightWing",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 2,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "BoxRightWing",
+      "BoxLeftWing",
+      "CapsuleLeft",
+      "CapsuleRight",
+      "BoxCenter",
+      "SM_Arena_AhtenCity_GoalBarrier_LOD0",
+      "VFX_Object_01"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       1120.19,
+       -0.25,
+       0.0,
+       1.0,
+       304.25,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1251.95,
+       -436.2,
+       0.70711,
+       -0.70711,
+       186.3,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1251.92,
+       435.82,
+       0.70711,
+       0.70711,
+       186.3,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1120.19,
+       -304.42,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1120.19,
+       304.02,
+       25.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 0,
+    "cls": "Terrain_Breakout_AhtenCity_C",
+    "actor": "Terrain_Breakout_AhtenCity_C_4",
+    "own": {
+     "VFX_Object_01": "VFX_Object_01",
+     "SM_Arena_AhtenCity_GoalBarrier_LOD0": "SM_Arena_AhtenCity_GoalBarrier_LOD0",
+     "BoxCenter": "BoxCenter",
+     "CapsuleRight": "CapsuleRight",
+     "CapsuleLeft": "CapsuleLeft",
+     "BoxLeftWing": "BoxLeftWing",
+     "BoxRightWing": "BoxRightWing",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 1,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "BoxRightWing",
+      "BoxLeftWing",
+      "CapsuleLeft",
+      "CapsuleRight",
+      "BoxCenter",
+      "SM_Arena_AhtenCity_GoalBarrier_LOD0",
+      "VFX_Object_01"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       -1120.19,
+       0.25,
+       0.0,
+       -1.0,
+       304.25,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1251.95,
+       436.2,
+       -0.70711,
+       0.70711,
+       186.3,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1251.92,
+       -435.82,
+       -0.70711,
+       -0.70711,
+       186.3,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1120.19,
+       304.42,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1120.19,
+       -304.02,
+       25.0
+      ]
+     }
+    ]
+   }
+  ],
+  "solids": [],
+  "pads": [
+   [
+    -1200.0,
+    0.0,
+    1
+   ],
+   [
+    -550.0,
+    -700.0,
+    0
+   ],
+   [
+    -550.0,
+    700.0,
+    0
+   ],
+   [
+    550.0,
+    -700.0,
+    0
+   ],
+   [
+    550.0,
+    700.0,
+    0
+   ],
+   [
+    1200.0,
+    0.0,
+    2
+   ]
+  ],
+  "core_spawns": [
+   [
+    0.0,
+    -600.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    600.0
+   ]
+  ],
+  "respawns": [
+   [
+    [
+     -950.0,
+     700.0
+    ]
+   ],
+   [
+    [
+     950.0,
+     -700.0
+    ]
+   ]
+  ],
+  "arc": [
+   [
+    -1250.0,
+    490.0,
+    460.0
+   ],
+   [
+    1250.0,
+    490.0,
+    460.0
+   ]
+  ],
+  "ko_side": [
+   [
+    -1100,
+    1100
+   ]
+  ],
+  "ko_shapes": [],
+  "features": [],
+  "gimmicks": [],
+  "ko_boxes": [
+   {
+    "box": [
+     0.0,
+     -996.0,
+     1e-05,
+     1.0,
+     50.0,
+     1100.0
+    ],
+    "actor": "BottomWallKnockOut2",
+    "level": "GameMapAhtenCity",
+    "disabled_by": []
+   },
+   {
+    "box": [
+     0.0,
+     996.0,
+     0.0,
+     -1.0,
+     50.0,
+     1100.0
+    ],
+    "actor": "BottomWallKnockOut_3",
+    "level": "GameMapAhtenCity",
+    "disabled_by": []
+   }
+  ],
+  "starts": [
+   [
+    [
+     -1100.0,
+     -0.0
+    ],
+    [
+     -1000.0,
+     250.0
+    ],
+    [
+     -1000.0,
+     -250.0
+    ]
+   ],
+   [
+    [
+     1100.0,
+     0.0
+    ],
+    [
+     1000.0,
+     250.0
+    ],
+    [
+     1000.0,
+     -250.0
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "Atlas Lab",
+  "barriers": [
+   {
+    "team": 0,
+    "cls": "Terrain_Breakout_Sphere_AtlasLab_C",
+    "actor": "Terrain_Breakout_Box_Sphere2_0",
+    "own": {
+     "SM_Arena_Terrain_Box_02": "SM_Arena_Terrain_Box_02",
+     "RockBlockingCapsule": "RockBlockingCapsule",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 1,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "RockBlockingCapsule",
+      "SM_Arena_Terrain_Box_02"
+     ]
+    },
+    "prims": [
+     {
+      "circle": [
+       -1050.0,
+       400.0,
+       175.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 0,
+    "cls": "Terrain_Breakout_Sphere_AtlasLab_C",
+    "actor": "Terrain_Breakout_Box_Sphere3_1",
+    "own": {
+     "SM_Arena_Terrain_Box_02": "SM_Arena_Terrain_Box_02",
+     "RockBlockingCapsule": "RockBlockingCapsule",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 1,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "RockBlockingCapsule",
+      "SM_Arena_Terrain_Box_02"
+     ]
+    },
+    "prims": [
+     {
+      "circle": [
+       -1050.0,
+       -400.0,
+       175.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 1,
+    "cls": "Terrain_Breakout_Sphere_AtlasLab_C",
+    "actor": "Terrain_Breakout_Box_Sphere5_3",
+    "own": {
+     "SM_Arena_Terrain_Box_02": "SM_Arena_Terrain_Box_02",
+     "RockBlockingCapsule": "RockBlockingCapsule",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 2,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "RockBlockingCapsule",
+      "SM_Arena_Terrain_Box_02"
+     ]
+    },
+    "prims": [
+     {
+      "circle": [
+       1050.0,
+       400.0,
+       175.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 1,
+    "cls": "Terrain_Breakout_Sphere_AtlasLab_C",
+    "actor": "Terrain_Breakout_Box_Sphere6_4",
+    "own": {
+     "SM_Arena_Terrain_Box_02": "SM_Arena_Terrain_Box_02",
+     "RockBlockingCapsule": "RockBlockingCapsule",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 2,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "RockBlockingCapsule",
+      "SM_Arena_Terrain_Box_02"
+     ]
+    },
+    "prims": [
+     {
+      "circle": [
+       1050.0,
+       -400.0,
+       175.0
+      ]
+     }
+    ]
+   }
+  ],
+  "solids": [],
+  "pads": [
+   [
+    -1300.0,
+    -250.0,
+    1
+   ],
+   [
+    -1300.0,
+    250.0,
+    1
+   ],
+   [
+    0.0,
+    -600.0,
+    0
+   ],
+   [
+    0.0,
+    600.0,
+    0
+   ],
+   [
+    1300.0,
+    -250.0,
+    2
+   ],
+   [
+    1300.0,
+    250.0,
+    2
+   ]
+  ],
+  "core_spawns": [
+   [
+    0.0,
+    -600.0
+   ],
+   [
+    0.0,
+    600.0
+   ]
+  ],
+  "respawns": [
+   [
+    [
+     -950.0,
+     700.0
+    ]
+   ],
+   [
+    [
+     950.0,
+     -700.0
+    ]
+   ]
+  ],
+  "arc": [
+   [
+    -1250.0,
+    490.0,
+    460.0
+   ],
+   [
+    1250.0,
+    490.0,
+    460.0
+   ]
+  ],
+  "ko_side": [
+   [
+    -1100,
+    1100
+   ]
+  ],
+  "ko_shapes": [],
+  "features": [
+   "GTV_UnstableAnomaly_AtlasLab_C"
+  ],
+  "gimmicks": [
+   {
+    "cls": "GTV_UnstableAnomaly_AtlasLab_C",
+    "actor": "GTV_UnstableAnomaly_C_2",
+    "own": {
+     "Ak_0": "Ak_0",
+     "Ak_ForceLoop": "Ak_ForceLoop",
+     "Ak": "Ak",
+     "Plane": "Plane",
+     "ExplodeCapsule": "ExplodeCapsule",
+     "Outter": "Outter",
+     "Inner": "Inner",
+     "GravityWellBigCapsule": "GravityWellBigCapsule",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "GravityWellBigCapsule",
+      "Inner",
+      "Outter",
+      "ExplodeCapsule",
+      "Plane",
+      "Ak",
+      "Ak_ForceLoop",
+      "Ak_0"
+     ]
+    },
+    "prims": [
+     {
+      "circle": [
+       0.0,
+       0.0,
+       100.0
+      ],
+      "comp": "ExplodeCapsule"
+     },
+     {
+      "circle": [
+       0.0,
+       0.0,
+       400.0
+      ],
+      "comp": "GravityWellBigCapsule"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "ko_boxes": [
+   {
+    "box": [
+     0.0,
+     -996.0,
+     1e-05,
+     1.0,
+     50.0,
+     1100.0
+    ],
+    "actor": "BottomWallKnockOut2",
+    "level": "GameMapAtlasLab",
+    "disabled_by": []
+   },
+   {
+    "box": [
+     0.0,
+     996.0,
+     0.0,
+     -1.0,
+     50.0,
+     1100.0
+    ],
+    "actor": "BottomWallKnockOut_3",
+    "level": "GameMapAtlasLab",
+    "disabled_by": []
+   }
+  ],
+  "starts": [
+   [
+    [
+     -1200.0,
+     -0.0
+    ],
+    [
+     -950.0,
+     200.0
+    ],
+    [
+     -950.0,
+     -200.0
+    ]
+   ],
+   [
+    [
+     1200.0,
+     0.0
+    ],
+    [
+     950.0,
+     200.0
+    ],
+    [
+     950.0,
+     -250.0
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "Ai.Mi's App",
+  "barriers": [
+   {
+    "team": 0,
+    "cls": "Terrain_Breakout_Sphere_DigitalWorld_C",
+    "actor": "Terrain_Breakout_Box_Sphere4_0",
+    "own": {
+     "RockBlockingCapsule": "RockBlockingCapsule",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 1,
+     "RootComponent": "DefaultSceneRoot",
+     "InstanceComponents": [
+      "SM_Arena_DigitalWorld_Barrier"
+     ],
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "RockBlockingCapsule"
+     ]
+    },
+    "prims": [
+     {
+      "capsule": [
+       -1150.0,
+       -216.5,
+       -1150.0,
+       216.5,
+       62.5
+      ]
+     }
+    ]
+   },
+   {
+    "team": 1,
+    "cls": "Terrain_Breakout_Sphere_DigitalWorld_C",
+    "actor": "Terrain_Breakout_Box_Sphere4_5",
+    "own": {
+     "RockBlockingCapsule": "RockBlockingCapsule",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 2,
+     "RootComponent": "DefaultSceneRoot",
+     "InstanceComponents": [
+      "SM_Arena_DigitalWorld_Barrier"
+     ],
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "RockBlockingCapsule"
+     ]
+    },
+    "prims": [
+     {
+      "capsule": [
+       1150.0,
+       -216.5,
+       1150.0,
+       216.5,
+       62.5
+      ]
+     }
+    ]
+   }
+  ],
+  "solids": [
+   {
+    "cls": "Terrain_MapTerrain15_Sphere_DigitalWorld_C",
+    "reflect": 0.9,
+    "prims": [
+     {
+      "circle": [
+       0.0,
+       0.0,
+       168.75
+      ]
+     }
+    ]
+   }
+  ],
+  "pads": [
+   [
+    -1300.0,
+    -250.0,
+    1
+   ],
+   [
+    -1300.0,
+    250.0,
+    1
+   ],
+   [
+    0.0,
+    -600.0,
+    0
+   ],
+   [
+    0.0,
+    600.0,
+    0
+   ],
+   [
+    1300.0,
+    -250.0,
+    2
+   ],
+   [
+    1300.0,
+    250.0,
+    2
+   ]
+  ],
+  "core_spawns": [
+   [
+    0.0,
+    -400.0
+   ],
+   [
+    0.0,
+    400.0
+   ]
+  ],
+  "respawns": [
+   [
+    [
+     -950.0,
+     700.0
+    ]
+   ],
+   [
+    [
+     950.0,
+     -700.0
+    ]
+   ]
+  ],
+  "arc": [
+   [
+    -1250.0,
+    490.0,
+    460.0
+   ],
+   [
+    1250.0,
+    490.0,
+    460.0
+   ]
+  ],
+  "ko_side": [
+   [
+    -1100,
+    1100
+   ]
+  ],
+  "ko_shapes": [
+   {
+    "circle": [
+     0.0,
+     0.0,
+     168.0
+    ]
+   }
+  ],
+  "features": [
+   "KOV_Sphere_C"
+  ],
+  "gimmicks": [],
+  "ko_boxes": [
+   {
+    "box": [
+     0.0,
+     -996.0,
+     1e-05,
+     1.0,
+     50.0,
+     1100.0
+    ],
+    "actor": "BottomWallKnockOut2",
+    "level": "GameMapDigitalWorld",
+    "disabled_by": []
+   },
+   {
+    "box": [
+     0.0,
+     996.0,
+     0.0,
+     -1.0,
+     50.0,
+     1100.0
+    ],
+    "actor": "BottomWallKnockOut_3",
+    "level": "GameMapDigitalWorld",
+    "disabled_by": []
+   }
+  ],
+  "starts": [
+   [
+    [
+     -1350.0,
+     -0.0
+    ],
+    [
+     -900.0,
+     250.0
+    ],
+    [
+     -900.0,
+     -250.0
+    ]
+   ],
+   [
+    [
+     1350.0,
+     0.0
+    ],
+    [
+     900.0,
+     250.0
+    ],
+    [
+     900.0,
+     -250.0
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "Taiko Temple",
+  "barriers": [
+   {
+    "team": 0,
+    "cls": "Terrain_Breakout_Drums_C",
+    "actor": "Terrain_Breakout_Drums_C_1",
+    "own": {
+     "SM_Arena_Drums_Floor_Terrain_LOD0": "SM_Arena_Drums_Floor_Terrain_LOD0",
+     "SM_Arena_Drums_Floor_Terrain_GLOW_LOD0": "SM_Arena_Drums_Floor_Terrain_GLOW_LOD0",
+     "BoxDiagonalLeft": "BoxDiagonalLeft",
+     "BoxMid": "BoxMid",
+     "BoxRight": "BoxRight",
+     "BoxLeft": "BoxLeft",
+     "BoxTop": "BoxTop",
+     "CapsuleTopLeft": "CapsuleTopLeft",
+     "CapsuleTopRight": "CapsuleTopRight",
+     "CapsuleBotRight": "CapsuleBotRight",
+     "CapsuleBotLeft": "CapsuleBotLeft",
+     "CapsuleBot": "CapsuleBot",
+     "SM_Arena_Terrain_Box_01_Decal1": "SM_Arena_Terrain_Box_01_Decal1",
+     "SM_Triangle": "SM_Triangle",
+     "BoxDiagonalRight": "BoxDiagonalRight",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 1,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "BoxDiagonalRight",
+      "SM_Triangle",
+      "SM_Arena_Terrain_Box_01_Decal1",
+      "CapsuleBot",
+      "CapsuleBotLeft",
+      "CapsuleBotRight",
+      "CapsuleTopRight",
+      "CapsuleTopLeft",
+      "BoxTop",
+      "BoxLeft",
+      "BoxRight",
+      "BoxMid",
+      "BoxDiagonalLeft",
+      "SM_Arena_Drums_Floor_Terrain_GLOW_LOD0",
+      "SM_Arena_Drums_Floor_Terrain_LOD0"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       -1221.5,
+       166.5,
+       -0.70711,
+       -0.70711,
+       83.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1221.5,
+       283.5,
+       -0.70711,
+       0.70711,
+       83.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1081.5,
+       108.0,
+       0.0,
+       -1.0,
+       25.0,
+       81.5
+      ]
+     },
+     {
+      "box": [
+       -1148.0,
+       225.0,
+       -0.70711,
+       -0.70711,
+       80.0,
+       80.0
+      ]
+     },
+     {
+      "box": [
+       -1081.5,
+       342.0,
+       0.0,
+       -1.0,
+       25.0,
+       81.5
+      ]
+     },
+     {
+      "box": [
+       -1000.0,
+       225.0,
+       0.0,
+       -1.0,
+       117.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1280.0,
+       225.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1163.0,
+       108.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1163.0,
+       342.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1000.0,
+       108.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1000.0,
+       342.0,
+       25.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 0,
+    "cls": "Terrain_Breakout_Drums_C",
+    "actor": "Terrain_Breakout_Drums_C_2",
+    "own": {
+     "SM_Arena_Drums_Floor_Terrain_LOD0": "SM_Arena_Drums_Floor_Terrain_LOD0",
+     "SM_Arena_Drums_Floor_Terrain_GLOW_LOD0": "SM_Arena_Drums_Floor_Terrain_GLOW_LOD0",
+     "BoxDiagonalLeft": "BoxDiagonalLeft",
+     "BoxMid": "BoxMid",
+     "BoxRight": "BoxRight",
+     "BoxLeft": "BoxLeft",
+     "BoxTop": "BoxTop",
+     "CapsuleTopLeft": "CapsuleTopLeft",
+     "CapsuleTopRight": "CapsuleTopRight",
+     "CapsuleBotRight": "CapsuleBotRight",
+     "CapsuleBotLeft": "CapsuleBotLeft",
+     "CapsuleBot": "CapsuleBot",
+     "SM_Arena_Terrain_Box_01_Decal1": "SM_Arena_Terrain_Box_01_Decal1",
+     "SM_Triangle": "SM_Triangle",
+     "BoxDiagonalRight": "BoxDiagonalRight",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 1,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "BoxDiagonalRight",
+      "SM_Triangle",
+      "SM_Arena_Terrain_Box_01_Decal1",
+      "CapsuleBot",
+      "CapsuleBotLeft",
+      "CapsuleBotRight",
+      "CapsuleTopRight",
+      "CapsuleTopLeft",
+      "BoxTop",
+      "BoxLeft",
+      "BoxRight",
+      "BoxMid",
+      "BoxDiagonalLeft",
+      "SM_Arena_Drums_Floor_Terrain_GLOW_LOD0",
+      "SM_Arena_Drums_Floor_Terrain_LOD0"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       -1221.5,
+       -283.5,
+       -0.70711,
+       -0.70711,
+       83.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1221.5,
+       -166.5,
+       -0.70711,
+       0.70711,
+       83.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1081.5,
+       -342.0,
+       0.0,
+       -1.0,
+       25.0,
+       81.5
+      ]
+     },
+     {
+      "box": [
+       -1148.0,
+       -225.0,
+       -0.70711,
+       -0.70711,
+       80.0,
+       80.0
+      ]
+     },
+     {
+      "box": [
+       -1081.5,
+       -108.0,
+       0.0,
+       -1.0,
+       25.0,
+       81.5
+      ]
+     },
+     {
+      "box": [
+       -1000.0,
+       -225.0,
+       0.0,
+       -1.0,
+       117.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1280.0,
+       -225.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1163.0,
+       -342.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1163.0,
+       -108.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1000.0,
+       -342.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1000.0,
+       -108.0,
+       25.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 1,
+    "cls": "Terrain_Breakout_Drums_C",
+    "actor": "Terrain_Breakout_Drums_C_6",
+    "own": {
+     "SM_Arena_Drums_Floor_Terrain_LOD0": "SM_Arena_Drums_Floor_Terrain_LOD0",
+     "SM_Arena_Drums_Floor_Terrain_GLOW_LOD0": "SM_Arena_Drums_Floor_Terrain_GLOW_LOD0",
+     "BoxDiagonalLeft": "BoxDiagonalLeft",
+     "BoxMid": "BoxMid",
+     "BoxRight": "BoxRight",
+     "BoxLeft": "BoxLeft",
+     "BoxTop": "BoxTop",
+     "CapsuleTopLeft": "CapsuleTopLeft",
+     "CapsuleTopRight": "CapsuleTopRight",
+     "CapsuleBotRight": "CapsuleBotRight",
+     "CapsuleBotLeft": "CapsuleBotLeft",
+     "CapsuleBot": "CapsuleBot",
+     "SM_Arena_Terrain_Box_01_Decal1": "SM_Arena_Terrain_Box_01_Decal1",
+     "SM_Triangle": "SM_Triangle",
+     "BoxDiagonalRight": "BoxDiagonalRight",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 2,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "BoxDiagonalRight",
+      "SM_Triangle",
+      "SM_Arena_Terrain_Box_01_Decal1",
+      "CapsuleBot",
+      "CapsuleBotLeft",
+      "CapsuleBotRight",
+      "CapsuleTopRight",
+      "CapsuleTopLeft",
+      "BoxTop",
+      "BoxLeft",
+      "BoxRight",
+      "BoxMid",
+      "BoxDiagonalLeft",
+      "SM_Arena_Drums_Floor_Terrain_GLOW_LOD0",
+      "SM_Arena_Drums_Floor_Terrain_LOD0"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       1221.5,
+       -283.5,
+       0.70711,
+       0.70711,
+       83.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1221.5,
+       -166.5,
+       0.70711,
+       -0.70711,
+       83.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1081.5,
+       -342.0,
+       0.0,
+       1.0,
+       25.0,
+       81.5
+      ]
+     },
+     {
+      "box": [
+       1148.0,
+       -225.0,
+       0.70711,
+       0.70711,
+       80.0,
+       80.0
+      ]
+     },
+     {
+      "box": [
+       1081.5,
+       -108.0,
+       0.0,
+       1.0,
+       25.0,
+       81.5
+      ]
+     },
+     {
+      "box": [
+       1000.0,
+       -225.0,
+       0.0,
+       1.0,
+       117.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1280.0,
+       -225.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1163.0,
+       -342.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1163.0,
+       -108.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1000.0,
+       -342.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1000.0,
+       -108.0,
+       25.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 1,
+    "cls": "Terrain_Breakout_Drums_C",
+    "actor": "Terrain_Breakout_Drums_C_7",
+    "own": {
+     "SM_Arena_Drums_Floor_Terrain_LOD0": "SM_Arena_Drums_Floor_Terrain_LOD0",
+     "SM_Arena_Drums_Floor_Terrain_GLOW_LOD0": "SM_Arena_Drums_Floor_Terrain_GLOW_LOD0",
+     "BoxDiagonalLeft": "BoxDiagonalLeft",
+     "BoxMid": "BoxMid",
+     "BoxRight": "BoxRight",
+     "BoxLeft": "BoxLeft",
+     "BoxTop": "BoxTop",
+     "CapsuleTopLeft": "CapsuleTopLeft",
+     "CapsuleTopRight": "CapsuleTopRight",
+     "CapsuleBotRight": "CapsuleBotRight",
+     "CapsuleBotLeft": "CapsuleBotLeft",
+     "CapsuleBot": "CapsuleBot",
+     "SM_Arena_Terrain_Box_01_Decal1": "SM_Arena_Terrain_Box_01_Decal1",
+     "SM_Triangle": "SM_Triangle",
+     "BoxDiagonalRight": "BoxDiagonalRight",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 2,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "BoxDiagonalRight",
+      "SM_Triangle",
+      "SM_Arena_Terrain_Box_01_Decal1",
+      "CapsuleBot",
+      "CapsuleBotLeft",
+      "CapsuleBotRight",
+      "CapsuleTopRight",
+      "CapsuleTopLeft",
+      "BoxTop",
+      "BoxLeft",
+      "BoxRight",
+      "BoxMid",
+      "BoxDiagonalLeft",
+      "SM_Arena_Drums_Floor_Terrain_GLOW_LOD0",
+      "SM_Arena_Drums_Floor_Terrain_LOD0"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       1221.5,
+       166.5,
+       0.70711,
+       0.70711,
+       83.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1221.5,
+       283.5,
+       0.70711,
+       -0.70711,
+       83.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1081.5,
+       108.0,
+       0.0,
+       1.0,
+       25.0,
+       81.5
+      ]
+     },
+     {
+      "box": [
+       1148.0,
+       225.0,
+       0.70711,
+       0.70711,
+       80.0,
+       80.0
+      ]
+     },
+     {
+      "box": [
+       1081.5,
+       342.0,
+       0.0,
+       1.0,
+       25.0,
+       81.5
+      ]
+     },
+     {
+      "box": [
+       1000.0,
+       225.0,
+       0.0,
+       1.0,
+       117.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1280.0,
+       225.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1163.0,
+       108.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1163.0,
+       342.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1000.0,
+       108.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1000.0,
+       342.0,
+       25.0
+      ]
+     }
+    ]
+   }
+  ],
+  "solids": [
+   {
+    "cls": "Terrain_Map_Drum_C",
+    "reflect": 1.5,
+    "prims": [
+     {
+      "box": [
+       0.0,
+       -108.75,
+       1.0,
+       0.0,
+       108.75,
+       62.5
+      ]
+     },
+     {
+      "box": [
+       -108.75,
+       -0.0,
+       0.0,
+       -1.0,
+       108.75,
+       62.5
+      ]
+     },
+     {
+      "box": [
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       46.25,
+       46.25
+      ]
+     },
+     {
+      "box": [
+       108.75,
+       0.0,
+       0.0,
+       -1.0,
+       108.75,
+       62.5
+      ]
+     },
+     {
+      "box": [
+       -0.0,
+       108.75,
+       1.0,
+       0.0,
+       108.75,
+       62.5
+      ]
+     },
+     {
+      "circle": [
+       -108.75,
+       -108.75,
+       62.5
+      ]
+     },
+     {
+      "circle": [
+       108.75,
+       -108.75,
+       62.5
+      ]
+     },
+     {
+      "circle": [
+       -108.75,
+       108.75,
+       62.5
+      ]
+     },
+     {
+      "circle": [
+       108.75,
+       108.75,
+       62.5
+      ]
+     }
+    ]
+   }
+  ],
+  "pads": [
+   [
+    -1200.0,
+    -450.0,
+    1
+   ],
+   [
+    0.0,
+    -700.0,
+    0
+   ],
+   [
+    0.0,
+    700.0,
+    0
+   ],
+   [
+    1200.0,
+    -450.0,
+    2
+   ]
+  ],
+  "core_spawns": [
+   [
+    0.0,
+    -650.0
+   ],
+   [
+    0.0,
+    650.0
+   ]
+  ],
+  "respawns": [
+   [
+    [
+     -950.0,
+     700.0
+    ]
+   ],
+   [
+    [
+     950.0,
+     -700.0
+    ]
+   ]
+  ],
+  "arc": [
+   [
+    -1250.0,
+    490.0,
+    460.0
+   ],
+   [
+    1250.0,
+    490.0,
+    460.0
+   ]
+  ],
+  "ko_side": [
+   [
+    -1100,
+    1100
+   ]
+  ],
+  "ko_shapes": [],
+  "features": [
+   "Terrain_Map_Drum_Side_C"
+  ],
+  "gimmicks": [
+   {
+    "cls": "Terrain_Map_Drum_C",
+    "actor": "GTV_DrumMap_CenterDrum_C_7",
+    "own": {
+     "VFX_Offset": "VFX_Offset",
+     "SM_Arena_Drums_SideDrums_LOD0": "SM_Arena_Drums_SideDrums_LOD0",
+     "Arrow": "Arrow",
+     "CapsuleBotLeft": "CapsuleBotLeft",
+     "CapsuleTopLeft": "CapsuleTopLeft",
+     "CapsuleTopRight": "CapsuleTopRight",
+     "CapsuleBotRight": "CapsuleBotRight",
+     "BoxBottom": "BoxBottom",
+     "BoxRight": "BoxRight",
+     "BoxLeft": "BoxLeft",
+     "BoxTop": "BoxTop",
+     "Ak": "Ak",
+     "BoxMiddle": "BoxMiddle",
+     "DefaultSceneRoot1": "DefaultSceneRoot1",
+     "RootComponent": "DefaultSceneRoot1",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot1",
+      "BoxMiddle",
+      "Ak",
+      "BoxTop",
+      "BoxLeft",
+      "BoxRight",
+      "BoxBottom",
+      "CapsuleBotRight",
+      "CapsuleTopRight",
+      "CapsuleTopLeft",
+      "CapsuleBotLeft",
+      "Arrow",
+      "SM_Arena_Drums_SideDrums_LOD0",
+      "VFX_Offset"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       0.0,
+       -108.75,
+       1.0,
+       0.0,
+       108.75,
+       62.5
+      ]
+     },
+     {
+      "box": [
+       -108.75,
+       -0.0,
+       0.0,
+       -1.0,
+       108.75,
+       62.5
+      ]
+     },
+     {
+      "box": [
+       0.0,
+       0.0,
+       1.0,
+       0.0,
+       46.25,
+       46.25
+      ]
+     },
+     {
+      "box": [
+       108.75,
+       0.0,
+       0.0,
+       -1.0,
+       108.75,
+       62.5
+      ]
+     },
+     {
+      "box": [
+       -0.0,
+       108.75,
+       1.0,
+       0.0,
+       108.75,
+       62.5
+      ]
+     },
+     {
+      "circle": [
+       -108.75,
+       -108.75,
+       62.5
+      ]
+     },
+     {
+      "circle": [
+       108.75,
+       -108.75,
+       62.5
+      ]
+     },
+     {
+      "circle": [
+       -108.75,
+       108.75,
+       62.5
+      ]
+     },
+     {
+      "circle": [
+       108.75,
+       108.75,
+       62.5
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "Terrain_Map_Drum_Side_C",
+    "actor": "GTV_DrumMap_CenterDrum_C_0",
+    "own": {
+     "Timeline_1": "Timeline_1",
+     "Timeline": "Timeline",
+     "VFX_Offset": "VFX_Offset",
+     "SM_Arena_Drums_SideDrums_LOD0": "SM_Arena_Drums_SideDrums_LOD0",
+     "Arrow": "Arrow",
+     "CapsuleBotLeft": "CapsuleBotLeft",
+     "CapsuleTopLeft": "CapsuleTopLeft",
+     "CapsuleTopRight": "CapsuleTopRight",
+     "CapsuleBotRight": "CapsuleBotRight",
+     "BoxBottom": "BoxBottom",
+     "BoxRight": "BoxRight",
+     "BoxLeft": "BoxLeft",
+     "BoxTop": "BoxTop",
+     "Ak": "Ak",
+     "BoxMiddle": "BoxMiddle",
+     "DefaultSceneRoot1": "DefaultSceneRoot1",
+     "RootComponent": "DefaultSceneRoot1",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot1",
+      "BoxMiddle",
+      "Ak",
+      "BoxTop",
+      "BoxLeft",
+      "BoxRight",
+      "BoxBottom",
+      "CapsuleBotRight",
+      "CapsuleTopRight",
+      "CapsuleTopLeft",
+      "CapsuleBotLeft",
+      "Arrow",
+      "SM_Arena_Drums_SideDrums_LOD0",
+      "VFX_Offset",
+      "Timeline",
+      "Timeline_1"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       -363.0,
+       -1035.0,
+       0.0,
+       1.0,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxBottom"
+     },
+     {
+      "box": [
+       -450.0,
+       -1035.0,
+       1.0,
+       0.0,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxLeft"
+     },
+     {
+      "box": [
+       -450.0,
+       -1035.0,
+       0.0,
+       1.0,
+       125.0,
+       94.0
+      ],
+      "comp": "BoxMiddle"
+     },
+     {
+      "box": [
+       -450.0,
+       -1035.0,
+       1.0,
+       0.0,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxRight"
+     },
+     {
+      "box": [
+       -450.0,
+       -1035.0,
+       0.0,
+       1.0,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxTop"
+     },
+     {
+      "circle": [
+       -450.0,
+       -1035.0,
+       5.0
+      ],
+      "comp": "CapsuleBotLeft"
+     },
+     {
+      "circle": [
+       -450.0,
+       -1035.0,
+       5.0
+      ],
+      "comp": "CapsuleBotRight"
+     },
+     {
+      "circle": [
+       -450.0,
+       -1035.0,
+       5.0
+      ],
+      "comp": "CapsuleTopLeft"
+     },
+     {
+      "circle": [
+       -450.0,
+       -1035.0,
+       5.0
+      ],
+      "comp": "CapsuleTopRight"
+     }
+    ],
+    "at": [
+     -450.0,
+     -1035.0
+    ]
+   },
+   {
+    "cls": "Terrain_Map_Drum_Side_C",
+    "actor": "GTV_DrumMap_CenterDrum_C_1",
+    "own": {
+     "Timeline_1": "Timeline_1",
+     "Timeline": "Timeline",
+     "VFX_Offset": "VFX_Offset",
+     "SM_Arena_Drums_SideDrums_LOD0": "SM_Arena_Drums_SideDrums_LOD0",
+     "Arrow": "Arrow",
+     "CapsuleBotLeft": "CapsuleBotLeft",
+     "CapsuleTopLeft": "CapsuleTopLeft",
+     "CapsuleTopRight": "CapsuleTopRight",
+     "CapsuleBotRight": "CapsuleBotRight",
+     "BoxBottom": "BoxBottom",
+     "BoxRight": "BoxRight",
+     "BoxLeft": "BoxLeft",
+     "BoxTop": "BoxTop",
+     "Ak": "Ak",
+     "BoxMiddle": "BoxMiddle",
+     "DefaultSceneRoot1": "DefaultSceneRoot1",
+     "RootComponent": "DefaultSceneRoot1",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot1",
+      "BoxMiddle",
+      "Ak",
+      "BoxTop",
+      "BoxLeft",
+      "BoxRight",
+      "BoxBottom",
+      "CapsuleBotRight",
+      "CapsuleTopRight",
+      "CapsuleTopLeft",
+      "CapsuleBotLeft",
+      "Arrow",
+      "SM_Arena_Drums_SideDrums_LOD0",
+      "VFX_Offset",
+      "Timeline",
+      "Timeline_1"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       -537.0,
+       1035.0,
+       0.0,
+       -1.0,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxBottom"
+     },
+     {
+      "box": [
+       -450.0,
+       1035.0,
+       -1.0,
+       -0.0,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxLeft"
+     },
+     {
+      "box": [
+       -450.0,
+       1035.0,
+       0.0,
+       -1.0,
+       125.0,
+       94.0
+      ],
+      "comp": "BoxMiddle"
+     },
+     {
+      "box": [
+       -450.0,
+       1035.0,
+       -1.0,
+       -0.0,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxRight"
+     },
+     {
+      "box": [
+       -450.0,
+       1035.0,
+       0.0,
+       -1.0,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxTop"
+     },
+     {
+      "circle": [
+       -450.0,
+       1035.0,
+       5.0
+      ],
+      "comp": "CapsuleBotLeft"
+     },
+     {
+      "circle": [
+       -450.0,
+       1035.0,
+       5.0
+      ],
+      "comp": "CapsuleBotRight"
+     },
+     {
+      "circle": [
+       -450.0,
+       1035.0,
+       5.0
+      ],
+      "comp": "CapsuleTopLeft"
+     },
+     {
+      "circle": [
+       -450.0,
+       1035.0,
+       5.0
+      ],
+      "comp": "CapsuleTopRight"
+     }
+    ],
+    "at": [
+     -450.0,
+     1035.0
+    ]
+   },
+   {
+    "cls": "Terrain_Map_Drum_Side_C",
+    "actor": "GTV_DrumMap_CenterDrum_C_2",
+    "own": {
+     "Timeline_1": "Timeline_1",
+     "Timeline": "Timeline",
+     "VFX_Offset": "VFX_Offset",
+     "SM_Arena_Drums_SideDrums_LOD0": "SM_Arena_Drums_SideDrums_LOD0",
+     "Arrow": "Arrow",
+     "CapsuleBotLeft": "CapsuleBotLeft",
+     "CapsuleTopLeft": "CapsuleTopLeft",
+     "CapsuleTopRight": "CapsuleTopRight",
+     "CapsuleBotRight": "CapsuleBotRight",
+     "BoxBottom": "BoxBottom",
+     "BoxRight": "BoxRight",
+     "BoxLeft": "BoxLeft",
+     "BoxTop": "BoxTop",
+     "Ak": "Ak",
+     "BoxMiddle": "BoxMiddle",
+     "DefaultSceneRoot1": "DefaultSceneRoot1",
+     "RootComponent": "DefaultSceneRoot1",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot1",
+      "BoxMiddle",
+      "Ak",
+      "BoxTop",
+      "BoxLeft",
+      "BoxRight",
+      "BoxBottom",
+      "CapsuleBotRight",
+      "CapsuleTopRight",
+      "CapsuleTopLeft",
+      "CapsuleBotLeft",
+      "Arrow",
+      "SM_Arena_Drums_SideDrums_LOD0",
+      "VFX_Offset",
+      "Timeline",
+      "Timeline_1"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       363.0,
+       1035.0,
+       0.0,
+       -1.0,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxBottom"
+     },
+     {
+      "box": [
+       450.0,
+       1035.0,
+       -1.0,
+       -0.0,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxLeft"
+     },
+     {
+      "box": [
+       450.0,
+       1035.0,
+       0.0,
+       -1.0,
+       125.0,
+       94.0
+      ],
+      "comp": "BoxMiddle"
+     },
+     {
+      "box": [
+       450.0,
+       1035.0,
+       -1.0,
+       -0.0,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxRight"
+     },
+     {
+      "box": [
+       450.0,
+       1035.0,
+       0.0,
+       -1.0,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxTop"
+     },
+     {
+      "circle": [
+       450.0,
+       1035.0,
+       5.0
+      ],
+      "comp": "CapsuleBotLeft"
+     },
+     {
+      "circle": [
+       450.0,
+       1035.0,
+       5.0
+      ],
+      "comp": "CapsuleBotRight"
+     },
+     {
+      "circle": [
+       450.0,
+       1035.0,
+       5.0
+      ],
+      "comp": "CapsuleTopLeft"
+     },
+     {
+      "circle": [
+       450.0,
+       1035.0,
+       5.0
+      ],
+      "comp": "CapsuleTopRight"
+     }
+    ],
+    "at": [
+     450.0,
+     1035.0
+    ]
+   },
+   {
+    "cls": "Terrain_Map_Drum_Side_C",
+    "actor": "GTV_DrumMap_CenterDrum_C_3",
+    "own": {
+     "Timeline_1": "Timeline_1",
+     "Timeline": "Timeline",
+     "VFX_Offset": "VFX_Offset",
+     "SM_Arena_Drums_SideDrums_LOD0": "SM_Arena_Drums_SideDrums_LOD0",
+     "Arrow": "Arrow",
+     "CapsuleBotLeft": "CapsuleBotLeft",
+     "CapsuleTopLeft": "CapsuleTopLeft",
+     "CapsuleTopRight": "CapsuleTopRight",
+     "CapsuleBotRight": "CapsuleBotRight",
+     "BoxBottom": "BoxBottom",
+     "BoxRight": "BoxRight",
+     "BoxLeft": "BoxLeft",
+     "BoxTop": "BoxTop",
+     "Ak": "Ak",
+     "BoxMiddle": "BoxMiddle",
+     "DefaultSceneRoot1": "DefaultSceneRoot1",
+     "RootComponent": "DefaultSceneRoot1",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot1",
+      "BoxMiddle",
+      "Ak",
+      "BoxTop",
+      "BoxLeft",
+      "BoxRight",
+      "BoxBottom",
+      "CapsuleBotRight",
+      "CapsuleTopRight",
+      "CapsuleTopLeft",
+      "CapsuleBotLeft",
+      "Arrow",
+      "SM_Arena_Drums_SideDrums_LOD0",
+      "VFX_Offset",
+      "Timeline",
+      "Timeline_1"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       -1093.48,
+       -995.52,
+       0.70711,
+       0.70711,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxBottom"
+     },
+     {
+      "box": [
+       -1155.0,
+       -934.0,
+       0.70711,
+       -0.70711,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxLeft"
+     },
+     {
+      "box": [
+       -1155.0,
+       -934.0,
+       0.70711,
+       0.70711,
+       125.0,
+       94.0
+      ],
+      "comp": "BoxMiddle"
+     },
+     {
+      "box": [
+       -1155.0,
+       -934.0,
+       0.70711,
+       -0.70711,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxRight"
+     },
+     {
+      "box": [
+       -1155.0,
+       -934.0,
+       0.70711,
+       0.70711,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxTop"
+     },
+     {
+      "circle": [
+       -1155.0,
+       -934.0,
+       5.0
+      ],
+      "comp": "CapsuleBotLeft"
+     },
+     {
+      "circle": [
+       -1155.0,
+       -934.0,
+       5.0
+      ],
+      "comp": "CapsuleBotRight"
+     },
+     {
+      "circle": [
+       -1155.0,
+       -934.0,
+       5.0
+      ],
+      "comp": "CapsuleTopLeft"
+     },
+     {
+      "circle": [
+       -1155.0,
+       -934.0,
+       5.0
+      ],
+      "comp": "CapsuleTopRight"
+     }
+    ],
+    "at": [
+     -1155.0,
+     -934.0
+    ]
+   },
+   {
+    "cls": "Terrain_Map_Drum_Side_C",
+    "actor": "GTV_DrumMap_CenterDrum_C_4",
+    "own": {
+     "Timeline_1": "Timeline_1",
+     "Timeline": "Timeline",
+     "VFX_Offset": "VFX_Offset",
+     "SM_Arena_Drums_SideDrums_LOD0": "SM_Arena_Drums_SideDrums_LOD0",
+     "Arrow": "Arrow",
+     "CapsuleBotLeft": "CapsuleBotLeft",
+     "CapsuleTopLeft": "CapsuleTopLeft",
+     "CapsuleTopRight": "CapsuleTopRight",
+     "CapsuleBotRight": "CapsuleBotRight",
+     "BoxBottom": "BoxBottom",
+     "BoxRight": "BoxRight",
+     "BoxLeft": "BoxLeft",
+     "BoxTop": "BoxTop",
+     "Ak": "Ak",
+     "BoxMiddle": "BoxMiddle",
+     "DefaultSceneRoot1": "DefaultSceneRoot1",
+     "RootComponent": "DefaultSceneRoot1",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot1",
+      "BoxMiddle",
+      "Ak",
+      "BoxTop",
+      "BoxLeft",
+      "BoxRight",
+      "BoxBottom",
+      "CapsuleBotRight",
+      "CapsuleTopRight",
+      "CapsuleTopLeft",
+      "CapsuleBotLeft",
+      "Arrow",
+      "SM_Arena_Drums_SideDrums_LOD0",
+      "VFX_Offset",
+      "Timeline",
+      "Timeline_1"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       1216.52,
+       -872.48,
+       -0.70711,
+       0.70711,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxBottom"
+     },
+     {
+      "box": [
+       1155.0,
+       -934.0,
+       0.70711,
+       0.70711,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxLeft"
+     },
+     {
+      "box": [
+       1155.0,
+       -934.0,
+       -0.70711,
+       0.70711,
+       125.0,
+       94.0
+      ],
+      "comp": "BoxMiddle"
+     },
+     {
+      "box": [
+       1155.0,
+       -934.0,
+       0.70711,
+       0.70711,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxRight"
+     },
+     {
+      "box": [
+       1155.0,
+       -934.0,
+       -0.70711,
+       0.70711,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxTop"
+     },
+     {
+      "circle": [
+       1155.0,
+       -934.0,
+       5.0
+      ],
+      "comp": "CapsuleBotLeft"
+     },
+     {
+      "circle": [
+       1155.0,
+       -934.0,
+       5.0
+      ],
+      "comp": "CapsuleBotRight"
+     },
+     {
+      "circle": [
+       1155.0,
+       -934.0,
+       5.0
+      ],
+      "comp": "CapsuleTopLeft"
+     },
+     {
+      "circle": [
+       1155.0,
+       -934.0,
+       5.0
+      ],
+      "comp": "CapsuleTopRight"
+     }
+    ],
+    "at": [
+     1155.0,
+     -934.0
+    ]
+   },
+   {
+    "cls": "Terrain_Map_Drum_Side_C",
+    "actor": "GTV_DrumMap_CenterDrum_C_5",
+    "own": {
+     "Timeline_1": "Timeline_1",
+     "Timeline": "Timeline",
+     "VFX_Offset": "VFX_Offset",
+     "SM_Arena_Drums_SideDrums_LOD0": "SM_Arena_Drums_SideDrums_LOD0",
+     "Arrow": "Arrow",
+     "CapsuleBotLeft": "CapsuleBotLeft",
+     "CapsuleTopLeft": "CapsuleTopLeft",
+     "CapsuleTopRight": "CapsuleTopRight",
+     "CapsuleBotRight": "CapsuleBotRight",
+     "BoxBottom": "BoxBottom",
+     "BoxRight": "BoxRight",
+     "BoxLeft": "BoxLeft",
+     "BoxTop": "BoxTop",
+     "Ak": "Ak",
+     "BoxMiddle": "BoxMiddle",
+     "DefaultSceneRoot1": "DefaultSceneRoot1",
+     "RootComponent": "DefaultSceneRoot1",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot1",
+      "BoxMiddle",
+      "Ak",
+      "BoxTop",
+      "BoxLeft",
+      "BoxRight",
+      "BoxBottom",
+      "CapsuleBotRight",
+      "CapsuleTopRight",
+      "CapsuleTopLeft",
+      "CapsuleBotLeft",
+      "Arrow",
+      "SM_Arena_Drums_SideDrums_LOD0",
+      "VFX_Offset",
+      "Timeline",
+      "Timeline_1"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       1093.48,
+       995.52,
+       -0.70711,
+       -0.70711,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxBottom"
+     },
+     {
+      "box": [
+       1155.0,
+       934.0,
+       -0.70711,
+       0.70711,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxLeft"
+     },
+     {
+      "box": [
+       1155.0,
+       934.0,
+       -0.70711,
+       -0.70711,
+       125.0,
+       94.0
+      ],
+      "comp": "BoxMiddle"
+     },
+     {
+      "box": [
+       1155.0,
+       934.0,
+       -0.70711,
+       0.70711,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxRight"
+     },
+     {
+      "box": [
+       1155.0,
+       934.0,
+       -0.70711,
+       -0.70711,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxTop"
+     },
+     {
+      "circle": [
+       1155.0,
+       934.0,
+       5.0
+      ],
+      "comp": "CapsuleBotLeft"
+     },
+     {
+      "circle": [
+       1155.0,
+       934.0,
+       5.0
+      ],
+      "comp": "CapsuleBotRight"
+     },
+     {
+      "circle": [
+       1155.0,
+       934.0,
+       5.0
+      ],
+      "comp": "CapsuleTopLeft"
+     },
+     {
+      "circle": [
+       1155.0,
+       934.0,
+       5.0
+      ],
+      "comp": "CapsuleTopRight"
+     }
+    ],
+    "at": [
+     1155.0,
+     934.0
+    ]
+   },
+   {
+    "cls": "Terrain_Map_Drum_Side_C",
+    "actor": "GTV_DrumMap_CenterDrum_C_6",
+    "own": {
+     "Timeline_1": "Timeline_1",
+     "Timeline": "Timeline",
+     "VFX_Offset": "VFX_Offset",
+     "SM_Arena_Drums_SideDrums_LOD0": "SM_Arena_Drums_SideDrums_LOD0",
+     "Arrow": "Arrow",
+     "CapsuleBotLeft": "CapsuleBotLeft",
+     "CapsuleTopLeft": "CapsuleTopLeft",
+     "CapsuleTopRight": "CapsuleTopRight",
+     "CapsuleBotRight": "CapsuleBotRight",
+     "BoxBottom": "BoxBottom",
+     "BoxRight": "BoxRight",
+     "BoxLeft": "BoxLeft",
+     "BoxTop": "BoxTop",
+     "Ak": "Ak",
+     "BoxMiddle": "BoxMiddle",
+     "DefaultSceneRoot1": "DefaultSceneRoot1",
+     "RootComponent": "DefaultSceneRoot1",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot1",
+      "BoxMiddle",
+      "Ak",
+      "BoxTop",
+      "BoxLeft",
+      "BoxRight",
+      "BoxBottom",
+      "CapsuleBotRight",
+      "CapsuleTopRight",
+      "CapsuleTopLeft",
+      "CapsuleBotLeft",
+      "Arrow",
+      "SM_Arena_Drums_SideDrums_LOD0",
+      "VFX_Offset",
+      "Timeline",
+      "Timeline_1"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       537.0,
+       -1035.0,
+       0.0,
+       1.0,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxBottom"
+     },
+     {
+      "box": [
+       450.0,
+       -1035.0,
+       1.0,
+       0.0,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxLeft"
+     },
+     {
+      "box": [
+       450.0,
+       -1035.0,
+       0.0,
+       1.0,
+       125.0,
+       94.0
+      ],
+      "comp": "BoxMiddle"
+     },
+     {
+      "box": [
+       450.0,
+       -1035.0,
+       1.0,
+       0.0,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxRight"
+     },
+     {
+      "box": [
+       450.0,
+       -1035.0,
+       0.0,
+       1.0,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxTop"
+     },
+     {
+      "circle": [
+       450.0,
+       -1035.0,
+       5.0
+      ],
+      "comp": "CapsuleBotLeft"
+     },
+     {
+      "circle": [
+       450.0,
+       -1035.0,
+       5.0
+      ],
+      "comp": "CapsuleBotRight"
+     },
+     {
+      "circle": [
+       450.0,
+       -1035.0,
+       5.0
+      ],
+      "comp": "CapsuleTopLeft"
+     },
+     {
+      "circle": [
+       450.0,
+       -1035.0,
+       5.0
+      ],
+      "comp": "CapsuleTopRight"
+     }
+    ],
+    "at": [
+     450.0,
+     -1035.0
+    ]
+   },
+   {
+    "cls": "Terrain_Map_Drum_Side_C",
+    "actor": "GTV_DrumMap_CenterDrum_C_8",
+    "own": {
+     "Timeline_1": "Timeline_1",
+     "Timeline": "Timeline",
+     "VFX_Offset": "VFX_Offset",
+     "SM_Arena_Drums_SideDrums_LOD0": "SM_Arena_Drums_SideDrums_LOD0",
+     "Arrow": "Arrow",
+     "CapsuleBotLeft": "CapsuleBotLeft",
+     "CapsuleTopLeft": "CapsuleTopLeft",
+     "CapsuleTopRight": "CapsuleTopRight",
+     "CapsuleBotRight": "CapsuleBotRight",
+     "BoxBottom": "BoxBottom",
+     "BoxRight": "BoxRight",
+     "BoxLeft": "BoxLeft",
+     "BoxTop": "BoxTop",
+     "Ak": "Ak",
+     "BoxMiddle": "BoxMiddle",
+     "DefaultSceneRoot1": "DefaultSceneRoot1",
+     "RootComponent": "DefaultSceneRoot1",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot1",
+      "BoxMiddle",
+      "Ak",
+      "BoxTop",
+      "BoxLeft",
+      "BoxRight",
+      "BoxBottom",
+      "CapsuleBotRight",
+      "CapsuleTopRight",
+      "CapsuleTopLeft",
+      "CapsuleBotLeft",
+      "Arrow",
+      "SM_Arena_Drums_SideDrums_LOD0",
+      "VFX_Offset",
+      "Timeline",
+      "Timeline_1"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       -1216.52,
+       872.48,
+       0.70711,
+       -0.70711,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxBottom"
+     },
+     {
+      "box": [
+       -1155.0,
+       934.0,
+       -0.70711,
+       -0.70711,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxLeft"
+     },
+     {
+      "box": [
+       -1155.0,
+       934.0,
+       0.70711,
+       -0.70711,
+       125.0,
+       94.0
+      ],
+      "comp": "BoxMiddle"
+     },
+     {
+      "box": [
+       -1155.0,
+       934.0,
+       -0.70711,
+       -0.70711,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxRight"
+     },
+     {
+      "box": [
+       -1155.0,
+       934.0,
+       0.70711,
+       -0.70711,
+       8.7,
+       5.0
+      ],
+      "comp": "BoxTop"
+     },
+     {
+      "circle": [
+       -1155.0,
+       934.0,
+       5.0
+      ],
+      "comp": "CapsuleBotLeft"
+     },
+     {
+      "circle": [
+       -1155.0,
+       934.0,
+       5.0
+      ],
+      "comp": "CapsuleBotRight"
+     },
+     {
+      "circle": [
+       -1155.0,
+       934.0,
+       5.0
+      ],
+      "comp": "CapsuleTopLeft"
+     },
+     {
+      "circle": [
+       -1155.0,
+       934.0,
+       5.0
+      ],
+      "comp": "CapsuleTopRight"
+     }
+    ],
+    "at": [
+     -1155.0,
+     934.0
+    ]
+   }
+  ],
+  "ko_boxes": [
+   {
+    "box": [
+     0.0,
+     -996.0,
+     1e-05,
+     1.0,
+     50.0,
+     1100.0
+    ],
+    "actor": "BottomWallKnockOut2",
+    "level": "GameMapDrums",
+    "disabled_by": []
+   },
+   {
+    "box": [
+     0.0,
+     996.0,
+     0.0,
+     -1.0,
+     50.0,
+     1100.0
+    ],
+    "actor": "BottomWallKnockOut_3",
+    "level": "GameMapDrums",
+    "disabled_by": []
+   }
+  ],
+  "starts": [
+   [
+    [
+     -1100.0,
+     -0.0
+    ],
+    [
+     -1000.0,
+     250.0
+    ],
+    [
+     -1000.0,
+     -250.0
+    ]
+   ],
+   [
+    [
+     1100.0,
+     0.0
+    ],
+    [
+     1000.0,
+     250.0
+    ],
+    [
+     1000.0,
+     -250.0
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "Demon Dais",
+  "barriers": [
+   {
+    "team": 1,
+    "cls": "Terrain_Breakout_Sphere_Music_C",
+    "actor": "Terrain_Breakout_Sphere_Music_C_1",
+    "own": {
+     "LinkedAnomalies": [
+      "GTV_UnsableAnomaly_Child_SonicBuffer_C_3",
+      "GTV_UnsableAnomaly_Child_SonicBuffer_C_4"
+     ],
+     "RockBlockingCapsule": "RockBlockingCapsule",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 2,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "RockBlockingCapsule"
+     ]
+    },
+    "prims": [
+     {
+      "circle": [
+       800.0,
+       0.0,
+       250.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 0,
+    "cls": "Terrain_Breakout_Sphere_Music_C",
+    "actor": "Terrain_Breakout_Sphere_Music_C_4",
+    "own": {
+     "LinkedAnomalies": [
+      "GTV_UnsableAnomaly_Child_SonicBuffer_C_3",
+      "GTV_UnsableAnomaly_Child_SonicBuffer_C_4"
+     ],
+     "RockBlockingCapsule": "RockBlockingCapsule",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 1,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "RockBlockingCapsule"
+     ]
+    },
+    "prims": [
+     {
+      "circle": [
+       -800.0,
+       0.0,
+       250.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 1,
+    "cls": "Terrain_Breakout_Sphere_MusicB_C",
+    "actor": "Terrain_Breakout_Sphere_Music_C_2",
+    "own": {
+     "LinkedAnomalies": [
+      "GTV_UnsableAnomaly_Child_SonicBuffer_C_6",
+      "GTV_UnsableAnomaly_Child_SonicBuffer_C_7"
+     ],
+     "RockBlockingCapsule": "RockBlockingCapsule",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 2,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "RockBlockingCapsule"
+     ]
+    },
+    "prims": [
+     {
+      "circle": [
+       800.0,
+       0.0,
+       225.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 0,
+    "cls": "Terrain_Breakout_Sphere_MusicB_C",
+    "actor": "Terrain_Breakout_Sphere_Music_C_3",
+    "own": {
+     "LinkedAnomalies": [
+      "GTV_UnsableAnomaly_Child_SonicBuffer_C_6",
+      "GTV_UnsableAnomaly_Child_SonicBuffer_C_7"
+     ],
+     "RockBlockingCapsule": "RockBlockingCapsule",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 1,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "RockBlockingCapsule"
+     ]
+    },
+    "prims": [
+     {
+      "circle": [
+       -800.0,
+       0.0,
+       225.0
+      ]
+     }
+    ]
+   }
+  ],
+  "solids": [],
+  "pads": [
+   [
+    -1300.0,
+    -250.0,
+    1
+   ],
+   [
+    -1300.0,
+    250.0,
+    1
+   ],
+   [
+    0.0,
+    -600.0,
+    0
+   ],
+   [
+    0.0,
+    600.0,
+    0
+   ],
+   [
+    1300.0,
+    -250.0,
+    2
+   ],
+   [
+    1300.0,
+    250.0,
+    2
+   ]
+  ],
+  "core_spawns": [
+   [
+    0.0,
+    -600.0
+   ],
+   [
+    0.0,
+    600.0
+   ]
+  ],
+  "respawns": [
+   [
+    [
+     -950.0,
+     700.0
+    ]
+   ],
+   [
+    [
+     950.0,
+     -700.0
+    ]
+   ]
+  ],
+  "arc": [
+   [
+    -1250.0,
+    490.0,
+    460.0
+   ],
+   [
+    1250.0,
+    490.0,
+    460.0
+   ]
+  ],
+  "ko_side": [
+   [
+    -1100,
+    1100
+   ]
+  ],
+  "ko_shapes": [],
+  "features": [
+   "GTV_UnstableAnomaly_Child_SonicBufferB_C",
+   "GTV_UnstableAnomaly_Child_SonicBuffer_C"
+  ],
+  "gimmicks": [
+   {
+    "cls": "GTV_UnstableAnomaly_Child_SonicBuffer_C",
+    "actor": "GTV_UnsableAnomaly_Child_SonicBuffer_C_6",
+    "own": {
+     "Ak_ForceLoop": "Ak_ForceLoop",
+     "Ak": "Ak",
+     "Plane": "Plane",
+     "ExplodeCapsule": "ExplodeCapsule",
+     "Outter": "Outter",
+     "Inner": "Inner",
+     "GravityWellBigCapsule": "GravityWellBigCapsule",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "GravityWellBigCapsule",
+      "Inner",
+      "Outter",
+      "ExplodeCapsule",
+      "Plane",
+      "Ak",
+      "Ak_ForceLoop"
+     ]
+    },
+    "prims": [
+     {
+      "circle": [
+       0.0,
+       0.0,
+       10.0
+      ],
+      "comp": "ExplodeCapsule"
+     },
+     {
+      "circle": [
+       0.0,
+       -1100.0,
+       400.0
+      ],
+      "comp": "GravityWellBigCapsule"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "GTV_UnstableAnomaly_Child_SonicBuffer_C",
+    "actor": "GTV_UnsableAnomaly_Child_SonicBuffer_C_7",
+    "own": {
+     "Ak_ForceLoop": "Ak_ForceLoop",
+     "Ak": "Ak",
+     "Plane": "Plane",
+     "ExplodeCapsule": "ExplodeCapsule",
+     "Outter": "Outter",
+     "Inner": "Inner",
+     "GravityWellBigCapsule": "GravityWellBigCapsule",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "GravityWellBigCapsule",
+      "Inner",
+      "Outter",
+      "ExplodeCapsule",
+      "Plane",
+      "Ak",
+      "Ak_ForceLoop"
+     ]
+    },
+    "prims": [
+     {
+      "circle": [
+       0.0,
+       0.0,
+       10.0
+      ],
+      "comp": "ExplodeCapsule"
+     },
+     {
+      "circle": [
+       0.0,
+       1100.0,
+       400.0
+      ],
+      "comp": "GravityWellBigCapsule"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "GTV_UnstableAnomaly_Child_SonicBufferB_C",
+    "actor": "GTV_UnsableAnomaly_Child_SonicBuffer_C_3",
+    "own": {
+     "Ak_ForceLoop": "Ak_ForceLoop",
+     "Ak": "Ak",
+     "Plane": "Plane",
+     "ExplodeCapsule": "ExplodeCapsule",
+     "Outter": "Outter",
+     "Inner": "Inner",
+     "GravityWellBigCapsule": "GravityWellBigCapsule",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "GravityWellBigCapsule",
+      "Inner",
+      "Outter",
+      "ExplodeCapsule",
+      "Plane",
+      "Ak",
+      "Ak_ForceLoop"
+     ]
+    },
+    "prims": [
+     {
+      "circle": [
+       0.0,
+       0.0,
+       10.0
+      ],
+      "comp": "ExplodeCapsule"
+     },
+     {
+      "circle": [
+       0.0,
+       1100.0,
+       320.0
+      ],
+      "comp": "GravityWellBigCapsule"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "GTV_UnstableAnomaly_Child_SonicBufferB_C",
+    "actor": "GTV_UnsableAnomaly_Child_SonicBuffer_C_4",
+    "own": {
+     "Ak_ForceLoop": "Ak_ForceLoop",
+     "Ak": "Ak",
+     "Plane": "Plane",
+     "ExplodeCapsule": "ExplodeCapsule",
+     "Outter": "Outter",
+     "Inner": "Inner",
+     "GravityWellBigCapsule": "GravityWellBigCapsule",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "GravityWellBigCapsule",
+      "Inner",
+      "Outter",
+      "ExplodeCapsule",
+      "Plane",
+      "Ak",
+      "Ak_ForceLoop"
+     ]
+    },
+    "prims": [
+     {
+      "circle": [
+       0.0,
+       0.0,
+       10.0
+      ],
+      "comp": "ExplodeCapsule"
+     },
+     {
+      "circle": [
+       0.0,
+       -1100.0,
+       320.0
+      ],
+      "comp": "GravityWellBigCapsule"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "ko_boxes": [
+   {
+    "box": [
+     0.0,
+     -996.0,
+     1e-05,
+     1.0,
+     50.0,
+     1100.0
+    ],
+    "actor": "BottomWallKnockOut2",
+    "level": "GameMapMusicStage",
+    "disabled_by": []
+   },
+   {
+    "box": [
+     0.0,
+     996.0,
+     0.0,
+     -1.0,
+     50.0,
+     1100.0
+    ],
+    "actor": "BottomWallKnockOut_3",
+    "level": "GameMapMusicStage",
+    "disabled_by": []
+   }
+  ],
+  "starts": [
+   [
+    [
+     -1350.0,
+     -0.0
+    ],
+    [
+     -900.0,
+     250.0
+    ],
+    [
+     -900.0,
+     -250.0
+    ]
+   ],
+   [
+    [
+     1350.0,
+     0.0
+    ],
+    [
+     900.0,
+     250.0
+    ],
+    [
+     900.0,
+     -250.0
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "Night Market",
+  "barriers": [
+   {
+    "team": 1,
+    "cls": "Terrain_Breakout_NightMarket_C",
+    "actor": "Terrain_Breakout_Box_Square2",
+    "own": {
+     "BoxCornerAngle": "BoxCornerAngle",
+     "CapsuleRightTop": "CapsuleRightTop",
+     "BoxRight": "BoxRight",
+     "CapsuleBotRight": "CapsuleBotRight",
+     "BoxBottom": "BoxBottom",
+     "RockBlockingBox": "RockBlockingBox",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 2,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "RockBlockingBox",
+      "BoxBottom",
+      "CapsuleBotRight",
+      "BoxRight",
+      "CapsuleRightTop",
+      "BoxCornerAngle"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       1285.0,
+       -35.0,
+       -1.0,
+       0.0,
+       65.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1197.83,
+       -57.16,
+       0.70711,
+       0.70711,
+       31.38,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1175.66,
+       -404.37,
+       0.0,
+       1.0,
+       325.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1275.0,
+       -395.0,
+       -1.0,
+       0.0,
+       70.0,
+       335.0
+      ]
+     },
+     {
+      "circle": [
+       1220.0,
+       -35.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1175.67,
+       -79.36,
+       25.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 0,
+    "cls": "Terrain_Breakout_NightMarket_C",
+    "actor": "Terrain_Breakout_Box_Square2_6",
+    "own": {
+     "BoxCornerAngle": "BoxCornerAngle",
+     "CapsuleRightTop": "CapsuleRightTop",
+     "BoxRight": "BoxRight",
+     "CapsuleBotRight": "CapsuleBotRight",
+     "BoxBottom": "BoxBottom",
+     "RockBlockingBox": "RockBlockingBox",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 1,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "RockBlockingBox",
+      "BoxBottom",
+      "CapsuleBotRight",
+      "BoxRight",
+      "CapsuleRightTop",
+      "BoxCornerAngle"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       -1285.0,
+       -35.0,
+       -1.0,
+       0.0,
+       65.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1197.83,
+       -57.16,
+       0.70711,
+       0.70711,
+       31.38,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1175.66,
+       -404.37,
+       0.0,
+       1.0,
+       325.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1275.0,
+       -395.0,
+       -1.0,
+       0.0,
+       70.0,
+       335.0
+      ]
+     },
+     {
+      "circle": [
+       -1220.0,
+       -35.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1175.67,
+       -79.36,
+       25.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 1,
+    "cls": "Terrain_Breakout_NightMarket_C",
+    "actor": "Terrain_Breakout_Box_Square_2",
+    "own": {
+     "BoxCornerAngle": "BoxCornerAngle",
+     "CapsuleRightTop": "CapsuleRightTop",
+     "BoxRight": "BoxRight",
+     "CapsuleBotRight": "CapsuleBotRight",
+     "BoxBottom": "BoxBottom",
+     "RockBlockingBox": "RockBlockingBox",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 2,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "RockBlockingBox",
+      "BoxBottom",
+      "CapsuleBotRight",
+      "BoxRight",
+      "CapsuleRightTop",
+      "BoxCornerAngle"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       1285.0,
+       35.0,
+       1.0,
+       0.0,
+       65.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1197.83,
+       57.16,
+       -0.70711,
+       -0.70711,
+       31.38,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1175.66,
+       404.37,
+       0.0,
+       -1.0,
+       325.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1275.0,
+       395.0,
+       1.0,
+       0.0,
+       70.0,
+       335.0
+      ]
+     },
+     {
+      "circle": [
+       1220.0,
+       35.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1175.67,
+       79.36,
+       25.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 0,
+    "cls": "Terrain_Breakout_NightMarket_C",
+    "actor": "Terrain_Breakout_Box_Square_7",
+    "own": {
+     "BoxCornerAngle": "BoxCornerAngle",
+     "CapsuleRightTop": "CapsuleRightTop",
+     "BoxRight": "BoxRight",
+     "CapsuleBotRight": "CapsuleBotRight",
+     "BoxBottom": "BoxBottom",
+     "RockBlockingBox": "RockBlockingBox",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 1,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "RockBlockingBox",
+      "BoxBottom",
+      "CapsuleBotRight",
+      "BoxRight",
+      "CapsuleRightTop",
+      "BoxCornerAngle"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       -1285.0,
+       35.0,
+       1.0,
+       0.0,
+       65.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1197.83,
+       57.16,
+       -0.70711,
+       -0.70711,
+       31.38,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1175.66,
+       404.37,
+       0.0,
+       -1.0,
+       325.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1275.0,
+       395.0,
+       1.0,
+       0.0,
+       70.0,
+       335.0
+      ]
+     },
+     {
+      "circle": [
+       -1220.0,
+       35.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1175.67,
+       79.36,
+       25.0
+      ]
+     }
+    ]
+   }
+  ],
+  "solids": [
+   {
+    "cls": "Terrain_MapTerrain13_Box_C",
+    "reflect": 0.9,
+    "prims": [
+     {
+      "box": [
+       -500.0,
+       0.0,
+       0.0,
+       1.0,
+       25.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -350.0,
+       0.0,
+       1.0,
+       0.0,
+       150.0,
+       50.0
+      ]
+     },
+     {
+      "box": [
+       -200.0,
+       0.0,
+       0.0,
+       1.0,
+       25.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -500.0,
+       25.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -200.0,
+       25.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -200.0,
+       -25.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -500.0,
+       -25.0,
+       25.0
+      ]
+     }
+    ]
+   },
+   {
+    "cls": "Terrain_MapTerrain13_Box_C",
+    "reflect": 0.9,
+    "prims": [
+     {
+      "box": [
+       500.0,
+       0.0,
+       0.0,
+       -1.0,
+       25.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       350.0,
+       0.0,
+       -1.0,
+       -0.0,
+       150.0,
+       50.0
+      ]
+     },
+     {
+      "box": [
+       200.0,
+       -0.0,
+       0.0,
+       -1.0,
+       25.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       500.0,
+       -25.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       200.0,
+       -25.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       200.0,
+       25.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       500.0,
+       25.0,
+       25.0
+      ]
+     }
+    ]
+   }
+  ],
+  "pads": [
+   [
+    -1250.0,
+    -250.0,
+    1
+   ],
+   [
+    -1250.0,
+    250.0,
+    1
+   ],
+   [
+    0.0,
+    -600.0,
+    0
+   ],
+   [
+    0.0,
+    600.0,
+    0
+   ],
+   [
+    1250.0,
+    -250.0,
+    2
+   ],
+   [
+    1250.0,
+    250.0,
+    2
+   ]
+  ],
+  "core_spawns": [
+   [
+    0.0,
+    -600.0
+   ],
+   [
+    0.0,
+    600.0
+   ]
+  ],
+  "respawns": [
+   [
+    [
+     -950.0,
+     700.0
+    ]
+   ],
+   [
+    [
+     950.0,
+     -700.0
+    ]
+   ]
+  ],
+  "arc": [
+   [
+    -1250.0,
+    490.0,
+    460.0
+   ],
+   [
+    1250.0,
+    490.0,
+    460.0
+   ]
+  ],
+  "ko_side": [
+   [
+    -1100,
+    1100
+   ]
+  ],
+  "ko_shapes": [],
+  "features": [
+   "GTV_TemporarySplitGateSpeedZone_C"
+  ],
+  "gimmicks": [
+   {
+    "cls": "GTV_TemporarySplitGateSpeedZone_C",
+    "actor": "GTV_SplitGateSpeedZone_Temp_C_1",
+    "own": {
+     "Ak": "Ak",
+     "StaticMesh7": "StaticMesh7",
+     "Plane": "Plane",
+     "Box": "Box",
+     "RootComponent": "Box",
+     "BlueprintCreatedComponents": [
+      "Box",
+      "Plane",
+      "StaticMesh7",
+      "Ak"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       38.0,
+       175.0
+      ],
+      "comp": "Box"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "ko_boxes": [
+   {
+    "box": [
+     0.0,
+     -996.0,
+     1e-05,
+     1.0,
+     50.0,
+     1100.0
+    ],
+    "actor": "BottomWallKnockOut2",
+    "level": "GameMapNightMarket",
+    "disabled_by": []
+   },
+   {
+    "box": [
+     0.0,
+     996.0,
+     0.0,
+     -1.0,
+     50.0,
+     1100.0
+    ],
+    "actor": "BottomWallKnockOut_3",
+    "level": "GameMapNightMarket",
+    "disabled_by": []
+   }
+  ],
+  "starts": [
+   [
+    [
+     -1100.0,
+     -0.0
+    ],
+    [
+     -1000.0,
+     250.0
+    ],
+    [
+     -1000.0,
+     -250.0
+    ]
+   ],
+   [
+    [
+     1100.0,
+     0.0
+    ],
+    [
+     1000.0,
+     250.0
+    ],
+    [
+     1000.0,
+     -250.0
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "Gaia Arena",
+  "barriers": [
+   {
+    "team": 1,
+    "cls": "Terrain_Breakout_ObscuraTriangle_C",
+    "actor": "Terrain_Breakout_ObscuraTriangle_C_1",
+    "own": {
+     "SM_Arena_Obscura_LOD0_GoalBarrier_Eye": "SM_Arena_Obscura_LOD0_GoalBarrier_Eye",
+     "SM_Arena_Obscura_LOD0_GoalBarrier": "SM_Arena_Obscura_LOD0_GoalBarrier",
+     "SM_Arena_Obscura_LOD0_GoalBarrier_EyeGLow": "SM_Arena_Obscura_LOD0_GoalBarrier_EyeGLow",
+     "SM_Arena_Obscura_LOD0_GoalBarrier_Glow": "SM_Arena_Obscura_LOD0_GoalBarrier_Glow",
+     "Capsule4": "Capsule4",
+     "Box1": "Box1",
+     "Capsule3": "Capsule3",
+     "Box": "Box",
+     "Capsule2": "Capsule2",
+     "Box4": "Box4",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 2,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "Box4",
+      "Capsule2",
+      "Box",
+      "Capsule3",
+      "Box1",
+      "Capsule4",
+      "SM_Arena_Obscura_LOD0_GoalBarrier_Glow",
+      "SM_Arena_Obscura_LOD0_GoalBarrier_EyeGLow",
+      "SM_Arena_Obscura_LOD0_GoalBarrier",
+      "SM_Arena_Obscura_LOD0_GoalBarrier_Eye"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       1340.0,
+       -148.75,
+       0.0,
+       1.0,
+       118.75,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1088.75,
+       -30.0,
+       1.0,
+       0.0,
+       251.25,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1089.0,
+       -148.5,
+       0.90446,
+       -0.42657,
+       278.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1340.0,
+       -267.14,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       837.5,
+       -30.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1340.0,
+       -30.0,
+       25.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 0,
+    "cls": "Terrain_Breakout_ObscuraTriangle_C",
+    "actor": "Terrain_Breakout_ObscuraTriangle_C_2",
+    "own": {
+     "SM_Arena_Obscura_LOD0_GoalBarrier_Eye": "SM_Arena_Obscura_LOD0_GoalBarrier_Eye",
+     "SM_Arena_Obscura_LOD0_GoalBarrier": "SM_Arena_Obscura_LOD0_GoalBarrier",
+     "SM_Arena_Obscura_LOD0_GoalBarrier_EyeGLow": "SM_Arena_Obscura_LOD0_GoalBarrier_EyeGLow",
+     "SM_Arena_Obscura_LOD0_GoalBarrier_Glow": "SM_Arena_Obscura_LOD0_GoalBarrier_Glow",
+     "Capsule4": "Capsule4",
+     "Box1": "Box1",
+     "Capsule3": "Capsule3",
+     "Box": "Box",
+     "Capsule2": "Capsule2",
+     "Box4": "Box4",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 1,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "Box4",
+      "Capsule2",
+      "Box",
+      "Capsule3",
+      "Box1",
+      "Capsule4",
+      "SM_Arena_Obscura_LOD0_GoalBarrier_Glow",
+      "SM_Arena_Obscura_LOD0_GoalBarrier_EyeGLow",
+      "SM_Arena_Obscura_LOD0_GoalBarrier",
+      "SM_Arena_Obscura_LOD0_GoalBarrier_Eye"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       -1340.0,
+       -148.75,
+       -0.0,
+       -1.0,
+       118.75,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1088.75,
+       -30.0,
+       -1.0,
+       0.0,
+       251.25,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1089.0,
+       -148.5,
+       -0.90446,
+       0.42657,
+       278.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1340.0,
+       -267.14,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -837.5,
+       -30.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1340.0,
+       -30.0,
+       25.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 1,
+    "cls": "Terrain_Breakout_ObscuraTriangle_C",
+    "actor": "Terrain_Breakout_ObscuraTriangle_C_3",
+    "own": {
+     "SM_Arena_Obscura_LOD0_GoalBarrier_Eye": "SM_Arena_Obscura_LOD0_GoalBarrier_Eye",
+     "SM_Arena_Obscura_LOD0_GoalBarrier": "SM_Arena_Obscura_LOD0_GoalBarrier",
+     "SM_Arena_Obscura_LOD0_GoalBarrier_EyeGLow": "SM_Arena_Obscura_LOD0_GoalBarrier_EyeGLow",
+     "SM_Arena_Obscura_LOD0_GoalBarrier_Glow": "SM_Arena_Obscura_LOD0_GoalBarrier_Glow",
+     "Capsule4": "Capsule4",
+     "Box1": "Box1",
+     "Capsule3": "Capsule3",
+     "Box": "Box",
+     "Capsule2": "Capsule2",
+     "Box4": "Box4",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 2,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "Box4",
+      "Capsule2",
+      "Box",
+      "Capsule3",
+      "Box1",
+      "Capsule4",
+      "SM_Arena_Obscura_LOD0_GoalBarrier_Glow",
+      "SM_Arena_Obscura_LOD0_GoalBarrier_EyeGLow",
+      "SM_Arena_Obscura_LOD0_GoalBarrier",
+      "SM_Arena_Obscura_LOD0_GoalBarrier_Eye"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       1340.0,
+       148.75,
+       0.0,
+       1.0,
+       118.75,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1088.75,
+       30.0,
+       1.0,
+       0.0,
+       251.25,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1089.0,
+       148.5,
+       0.90446,
+       -0.42657,
+       278.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1340.0,
+       267.14,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       837.5,
+       30.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1340.0,
+       30.0,
+       25.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 0,
+    "cls": "Terrain_Breakout_ObscuraTriangle_C",
+    "actor": "Terrain_Breakout_ObscuraTriangle_C_4",
+    "own": {
+     "SM_Arena_Obscura_LOD0_GoalBarrier_Eye": "SM_Arena_Obscura_LOD0_GoalBarrier_Eye",
+     "SM_Arena_Obscura_LOD0_GoalBarrier": "SM_Arena_Obscura_LOD0_GoalBarrier",
+     "SM_Arena_Obscura_LOD0_GoalBarrier_EyeGLow": "SM_Arena_Obscura_LOD0_GoalBarrier_EyeGLow",
+     "SM_Arena_Obscura_LOD0_GoalBarrier_Glow": "SM_Arena_Obscura_LOD0_GoalBarrier_Glow",
+     "Capsule4": "Capsule4",
+     "Box1": "Box1",
+     "Capsule3": "Capsule3",
+     "Box": "Box",
+     "Capsule2": "Capsule2",
+     "Box4": "Box4",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 1,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "Box4",
+      "Capsule2",
+      "Box",
+      "Capsule3",
+      "Box1",
+      "Capsule4",
+      "SM_Arena_Obscura_LOD0_GoalBarrier_Glow",
+      "SM_Arena_Obscura_LOD0_GoalBarrier_EyeGLow",
+      "SM_Arena_Obscura_LOD0_GoalBarrier",
+      "SM_Arena_Obscura_LOD0_GoalBarrier_Eye"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       -1340.0,
+       148.75,
+       -0.0,
+       -1.0,
+       118.75,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1088.75,
+       30.0,
+       -1.0,
+       0.0,
+       251.25,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1089.0,
+       148.5,
+       -0.90446,
+       0.42657,
+       278.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1340.0,
+       267.14,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -837.5,
+       30.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1340.0,
+       30.0,
+       25.0
+      ]
+     }
+    ]
+   }
+  ],
+  "solids": [],
+  "pads": [
+   [
+    -1200.0,
+    -350.0,
+    1
+   ],
+   [
+    -1200.0,
+    350.0,
+    1
+   ],
+   [
+    0.0,
+    -700.0,
+    0
+   ],
+   [
+    0.0,
+    700.0,
+    0
+   ],
+   [
+    1200.0,
+    -350.0,
+    2
+   ],
+   [
+    1200.0,
+    350.0,
+    2
+   ]
+  ],
+  "core_spawns": [
+   [
+    0.0,
+    -600.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    600.0
+   ]
+  ],
+  "respawns": [
+   [
+    [
+     -950.0,
+     700.0
+    ]
+   ],
+   [
+    [
+     950.0,
+     -700.0
+    ]
+   ]
+  ],
+  "arc": [
+   [
+    -1250.0,
+    490.0,
+    460.0
+   ],
+   [
+    1250.0,
+    490.0,
+    460.0
+   ]
+  ],
+  "ko_side": [
+   [
+    -1040,
+    -540
+   ],
+   [
+    -540,
+    -140
+   ],
+   [
+    -140,
+    160
+   ],
+   [
+    160,
+    560
+   ],
+   [
+    560,
+    1060
+   ]
+  ],
+  "ko_shapes": [],
+  "features": [
+   "TeleportVolumeController_C",
+   "TeleportVolume_C",
+   "TeleportVolume_Child_C"
+  ],
+  "gimmicks": [
+   {
+    "cls": "TeleportVolume_C",
+    "actor": "TeleV_Box_C_0",
+    "own": {
+     "VFX_01": "VFX_01",
+     "Arrow": "Arrow",
+     "ColorCube": "ColorCube",
+     "Root": "Root",
+     "BoxCollision": "BoxCollision",
+     "PartnerVolume": "TeleV_Box_C_4",
+     "ActorsToDisable": [
+      "/Game/Prometheus/Maps/GameMap/CompetitiveTerrains/MapObscura.MapObscuraPersistentLevel.BottomWallKnockOut2_2"
+     ],
+     "PMCharacterCollisionBoxComponent": "PMCharacterCollisionBoxComponent",
+     "bHidden": 1,
+     "RootComponent": "TeleportVolumeRootComponent"
+    },
+    "prims": [
+     {
+      "box": [
+       350.0,
+       -950.0,
+       0.0,
+       1.0,
+       50.0,
+       200.0
+      ],
+      "comp": "BoxCollision"
+     },
+     {
+      "box": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       32,
+       32
+      ],
+      "comp": "PMCharacterCollisionBoxComponent"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "TeleportVolume_C",
+    "actor": "TeleV_Box_C_1",
+    "own": {
+     "VFX_01": "VFX_01",
+     "Arrow": "Arrow",
+     "ColorCube": "ColorCube",
+     "Root": "Root",
+     "BoxCollision": "BoxCollision",
+     "PartnerVolume": "TeleV_Box_C_5",
+     "ActorsToDisable": [
+      "/Game/Prometheus/Maps/GameMap/CompetitiveTerrains/MapObscura.MapObscuraPersistentLevel.BottomWallKnockOut2_3"
+     ],
+     "PMCharacterCollisionBoxComponent": "PMCharacterCollisionBoxComponent",
+     "bHidden": 1,
+     "RootComponent": "TeleportVolumeRootComponent"
+    },
+    "prims": [
+     {
+      "box": [
+       360.0,
+       950.0,
+       0.0,
+       -1.0,
+       50.0,
+       200.0
+      ],
+      "comp": "BoxCollision"
+     },
+     {
+      "box": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       32,
+       32
+      ],
+      "comp": "PMCharacterCollisionBoxComponent"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "TeleportVolume_C",
+    "actor": "TeleV_Box_C_10",
+    "own": {
+     "VFX_01": "VFX_01",
+     "Arrow": "Arrow",
+     "ColorCube": "ColorCube",
+     "Root": "Root",
+     "BoxCollision": "BoxCollision",
+     "PartnerVolume": "TeleV_Box_C_8",
+     "ActorsToDisable": [
+      "/Game/Prometheus/Maps/GameMap/CompetitiveTerrains/MapObscura.MapObscuraPersistentLevel.BottomWallKnockOut2_1"
+     ],
+     "PMCharacterCollisionBoxComponent": "PMCharacterCollisionBoxComponent",
+     "bHidden": 1,
+     "RootComponent": "TeleportVolumeRootComponent"
+    },
+    "prims": [
+     {
+      "box": [
+       -350.0,
+       -950.0,
+       0.0,
+       1.0,
+       50.0,
+       200.0
+      ],
+      "comp": "BoxCollision"
+     },
+     {
+      "box": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       32,
+       32
+      ],
+      "comp": "PMCharacterCollisionBoxComponent"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "TeleportVolume_C",
+    "actor": "TeleV_Box_C_11",
+    "own": {
+     "VFX_01": "VFX_01",
+     "Arrow": "Arrow",
+     "ColorCube": "ColorCube",
+     "Root": "Root",
+     "BoxCollision": "BoxCollision",
+     "PartnerVolume": "TeleV_Box_C_9",
+     "ActorsToDisable": [
+      "/Game/Prometheus/Maps/GameMap/CompetitiveTerrains/MapObscura.MapObscuraPersistentLevel.BottomWallKnockOut2_0"
+     ],
+     "PMCharacterCollisionBoxComponent": "PMCharacterCollisionBoxComponent",
+     "bHidden": 1,
+     "RootComponent": "TeleportVolumeRootComponent"
+    },
+    "prims": [
+     {
+      "box": [
+       -340.0,
+       950.0,
+       0.0,
+       -1.0,
+       50.0,
+       200.0
+      ],
+      "comp": "BoxCollision"
+     },
+     {
+      "box": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       32,
+       32
+      ],
+      "comp": "PMCharacterCollisionBoxComponent"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "TeleportVolume_C",
+    "actor": "TeleV_Box_C_2",
+    "own": {
+     "VFX_01": "VFX_01",
+     "Arrow": "Arrow",
+     "ColorCube": "ColorCube",
+     "Root": "Root",
+     "BoxCollision": "BoxCollision",
+     "PartnerVolume": "TeleV_Box_C_3",
+     "ActorsToDisable": [
+      "/Game/Prometheus/Maps/GameMap/CompetitiveTerrains/MapObscura.MapObscuraPersistentLevel.BottomWallKnockOut2_2"
+     ],
+     "PMCharacterCollisionBoxComponent": "PMCharacterCollisionBoxComponent",
+     "bHidden": 1,
+     "RootComponent": "TeleportVolumeRootComponent"
+    },
+    "prims": [
+     {
+      "box": [
+       350.0,
+       -950.0,
+       0.0,
+       1.0,
+       50.0,
+       200.0
+      ],
+      "comp": "BoxCollision"
+     },
+     {
+      "box": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       32,
+       32
+      ],
+      "comp": "PMCharacterCollisionBoxComponent"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "TeleportVolume_C",
+    "actor": "TeleV_Box_C_3",
+    "own": {
+     "VFX_01": "VFX_01",
+     "Arrow": "Arrow",
+     "ColorCube": "ColorCube",
+     "Root": "Root",
+     "BoxCollision": "BoxCollision",
+     "PartnerVolume": "TeleV_Box_C_2",
+     "ActorsToDisable": [
+      "/Game/Prometheus/Maps/GameMap/CompetitiveTerrains/MapObscura.MapObscuraPersistentLevel.BottomWallKnockOut2_3"
+     ],
+     "PMCharacterCollisionBoxComponent": "PMCharacterCollisionBoxComponent",
+     "bHidden": 1,
+     "RootComponent": "TeleportVolumeRootComponent"
+    },
+    "prims": [
+     {
+      "box": [
+       360.0,
+       950.0,
+       0.0,
+       -1.0,
+       50.0,
+       200.0
+      ],
+      "comp": "BoxCollision"
+     },
+     {
+      "box": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       32,
+       32
+      ],
+      "comp": "PMCharacterCollisionBoxComponent"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "TeleportVolume_C",
+    "actor": "TeleV_Box_C_4",
+    "own": {
+     "VFX_01": "VFX_01",
+     "Arrow": "Arrow",
+     "ColorCube": "ColorCube",
+     "Root": "Root",
+     "BoxCollision": "BoxCollision",
+     "PartnerVolume": "TeleV_Box_C_0",
+     "ActorsToDisable": [
+      "/Game/Prometheus/Maps/GameMap/CompetitiveTerrains/MapObscura.MapObscuraPersistentLevel.BottomWallKnockOut2_0"
+     ],
+     "PMCharacterCollisionBoxComponent": "PMCharacterCollisionBoxComponent",
+     "bHidden": 1,
+     "RootComponent": "TeleportVolumeRootComponent"
+    },
+    "prims": [
+     {
+      "box": [
+       -340.0,
+       950.0,
+       0.0,
+       -1.0,
+       50.0,
+       200.0
+      ],
+      "comp": "BoxCollision"
+     },
+     {
+      "box": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       32,
+       32
+      ],
+      "comp": "PMCharacterCollisionBoxComponent"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "TeleportVolume_C",
+    "actor": "TeleV_Box_C_5",
+    "own": {
+     "VFX_01": "VFX_01",
+     "Arrow": "Arrow",
+     "ColorCube": "ColorCube",
+     "Root": "Root",
+     "BoxCollision": "BoxCollision",
+     "PartnerVolume": "TeleV_Box_C_1",
+     "ActorsToDisable": [
+      "/Game/Prometheus/Maps/GameMap/CompetitiveTerrains/MapObscura.MapObscuraPersistentLevel.BottomWallKnockOut2_1"
+     ],
+     "PMCharacterCollisionBoxComponent": "PMCharacterCollisionBoxComponent",
+     "bHidden": 1,
+     "RootComponent": "TeleportVolumeRootComponent"
+    },
+    "prims": [
+     {
+      "box": [
+       -350.0,
+       -950.0,
+       0.0,
+       1.0,
+       50.0,
+       200.0
+      ],
+      "comp": "BoxCollision"
+     },
+     {
+      "box": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       32,
+       32
+      ],
+      "comp": "PMCharacterCollisionBoxComponent"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "TeleportVolume_C",
+    "actor": "TeleV_Box_C_6",
+    "own": {
+     "VFX_01": "VFX_01",
+     "Arrow": "Arrow",
+     "ColorCube": "ColorCube",
+     "Root": "Root",
+     "BoxCollision": "BoxCollision",
+     "PartnerVolume": "TeleV_Box_C_7",
+     "ActorsToDisable": [
+      "/Game/Prometheus/Maps/GameMap/CompetitiveTerrains/MapObscura.MapObscuraPersistentLevel.BottomWallKnockOut2_1"
+     ],
+     "PMCharacterCollisionBoxComponent": "PMCharacterCollisionBoxComponent",
+     "bHidden": 1,
+     "RootComponent": "TeleportVolumeRootComponent"
+    },
+    "prims": [
+     {
+      "box": [
+       -350.0,
+       -950.0,
+       0.0,
+       1.0,
+       50.0,
+       200.0
+      ],
+      "comp": "BoxCollision"
+     },
+     {
+      "box": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       32,
+       32
+      ],
+      "comp": "PMCharacterCollisionBoxComponent"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "TeleportVolume_C",
+    "actor": "TeleV_Box_C_7",
+    "own": {
+     "VFX_01": "VFX_01",
+     "Arrow": "Arrow",
+     "ColorCube": "ColorCube",
+     "Root": "Root",
+     "BoxCollision": "BoxCollision",
+     "PartnerVolume": "TeleV_Box_C_6",
+     "ActorsToDisable": [
+      "/Game/Prometheus/Maps/GameMap/CompetitiveTerrains/MapObscura.MapObscuraPersistentLevel.BottomWallKnockOut2_0"
+     ],
+     "PMCharacterCollisionBoxComponent": "PMCharacterCollisionBoxComponent",
+     "bHidden": 1,
+     "RootComponent": "TeleportVolumeRootComponent"
+    },
+    "prims": [
+     {
+      "box": [
+       -340.0,
+       950.0,
+       0.0,
+       -1.0,
+       50.0,
+       200.0
+      ],
+      "comp": "BoxCollision"
+     },
+     {
+      "box": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       32,
+       32
+      ],
+      "comp": "PMCharacterCollisionBoxComponent"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "TeleportVolume_C",
+    "actor": "TeleV_Box_C_8",
+    "own": {
+     "VFX_01": "VFX_01",
+     "Arrow": "Arrow",
+     "ColorCube": "ColorCube",
+     "Root": "Root",
+     "BoxCollision": "BoxCollision",
+     "PartnerVolume": "TeleV_Box_C_10",
+     "ActorsToDisable": [
+      "/Game/Prometheus/Maps/GameMap/CompetitiveTerrains/MapObscura.MapObscuraPersistentLevel.BottomWallKnockOut2_2"
+     ],
+     "PMCharacterCollisionBoxComponent": "PMCharacterCollisionBoxComponent",
+     "bHidden": 1,
+     "RootComponent": "TeleportVolumeRootComponent"
+    },
+    "prims": [
+     {
+      "box": [
+       350.0,
+       -950.0,
+       0.0,
+       1.0,
+       50.0,
+       200.0
+      ],
+      "comp": "BoxCollision"
+     },
+     {
+      "box": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       32,
+       32
+      ],
+      "comp": "PMCharacterCollisionBoxComponent"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "TeleportVolume_C",
+    "actor": "TeleV_Box_C_9",
+    "own": {
+     "VFX_01": "VFX_01",
+     "Arrow": "Arrow",
+     "ColorCube": "ColorCube",
+     "Root": "Root",
+     "BoxCollision": "BoxCollision",
+     "PartnerVolume": "TeleV_Box_C_11",
+     "ActorsToDisable": [
+      "/Game/Prometheus/Maps/GameMap/CompetitiveTerrains/MapObscura.MapObscuraPersistentLevel.BottomWallKnockOut2_3"
+     ],
+     "PMCharacterCollisionBoxComponent": "PMCharacterCollisionBoxComponent",
+     "bHidden": 1,
+     "RootComponent": "TeleportVolumeRootComponent"
+    },
+    "prims": [
+     {
+      "box": [
+       360.0,
+       950.0,
+       0.0,
+       -1.0,
+       50.0,
+       200.0
+      ],
+      "comp": "BoxCollision"
+     },
+     {
+      "box": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       32,
+       32
+      ],
+      "comp": "PMCharacterCollisionBoxComponent"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "TeleportVolume_Child_C",
+    "actor": "TeleV_Box_C_12",
+    "own": {
+     "VFX_01": "VFX_01",
+     "Arrow": "Arrow",
+     "ColorCube": "ColorCube",
+     "Root": "Root",
+     "BoxCollision": "BoxCollision",
+     "PartnerVolume": "TeleV_Box_C_13",
+     "PMCharacterCollisionBoxComponent": "PMCharacterCollisionBoxComponent",
+     "bHidden": 1,
+     "RootComponent": "TeleportVolumeRootComponent",
+     "Tags": [
+      "CornerTeleporter"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       -1192.72,
+       -761.86,
+       0.70711,
+       0.70711,
+       50.0,
+       250.0
+      ],
+      "comp": "BoxCollision"
+     },
+     {
+      "box": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       32,
+       32
+      ],
+      "comp": "PMCharacterCollisionBoxComponent"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "TeleportVolume_Child_C",
+    "actor": "TeleV_Box_C_13",
+    "own": {
+     "VFX_01": "VFX_01",
+     "Arrow": "Arrow",
+     "ColorCube": "ColorCube",
+     "Root": "Root",
+     "BoxCollision": "BoxCollision",
+     "PartnerVolume": "TeleV_Box_C_12",
+     "PMCharacterCollisionBoxComponent": "PMCharacterCollisionBoxComponent",
+     "bHidden": 1,
+     "RootComponent": "TeleportVolumeRootComponent",
+     "Tags": [
+      "CornerTeleporter"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       1192.72,
+       761.86,
+       -0.70711,
+       -0.70711,
+       50.0,
+       250.0
+      ],
+      "comp": "BoxCollision"
+     },
+     {
+      "box": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       32,
+       32
+      ],
+      "comp": "PMCharacterCollisionBoxComponent"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "TeleportVolume_Child_C",
+    "actor": "TeleV_Box_C_14",
+    "own": {
+     "VFX_01": "VFX_01",
+     "Arrow": "Arrow",
+     "ColorCube": "ColorCube",
+     "Root": "Root",
+     "BoxCollision": "BoxCollision",
+     "PartnerVolume": "TeleV_Box_C_15",
+     "PMCharacterCollisionBoxComponent": "PMCharacterCollisionBoxComponent",
+     "bHidden": 1,
+     "RootComponent": "TeleportVolumeRootComponent",
+     "Tags": [
+      "CornerTeleporter"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       -1192.72,
+       761.86,
+       0.70711,
+       -0.70711,
+       50.0,
+       250.0
+      ],
+      "comp": "BoxCollision"
+     },
+     {
+      "box": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       32,
+       32
+      ],
+      "comp": "PMCharacterCollisionBoxComponent"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "TeleportVolume_Child_C",
+    "actor": "TeleV_Box_C_15",
+    "own": {
+     "VFX_01": "VFX_01",
+     "Arrow": "Arrow",
+     "ColorCube": "ColorCube",
+     "Root": "Root",
+     "BoxCollision": "BoxCollision",
+     "PartnerVolume": "TeleV_Box_C_14",
+     "PMCharacterCollisionBoxComponent": "PMCharacterCollisionBoxComponent",
+     "bHidden": 1,
+     "RootComponent": "TeleportVolumeRootComponent",
+     "Tags": [
+      "CornerTeleporter"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       1192.72,
+       -761.86,
+       -0.70711,
+       0.70711,
+       50.0,
+       250.0
+      ],
+      "comp": "BoxCollision"
+     },
+     {
+      "box": [
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       32,
+       32
+      ],
+      "comp": "PMCharacterCollisionBoxComponent"
+     }
+    ],
+    "at": [
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "cls": "TeleportVolumeController_C",
+    "actor": "Tele_Controller_C_0",
+    "own": {
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "TeleportVolumes": [
+      "TeleV_Box_C_5",
+      "TeleV_Box_C_0",
+      "TeleV_Box_C_4",
+      "TeleV_Box_C_1"
+     ],
+     "CornerTeleportVolumes": [
+      "TeleV_Box_C_12",
+      "TeleV_Box_C_14",
+      "TeleV_Box_C_13",
+      "TeleV_Box_C_15"
+     ],
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot"
+     ]
+    },
+    "prims": [],
+    "at": [
+     0.0,
+     -320.0
+    ]
+   }
+  ],
+  "ko_boxes": [
+   {
+    "box": [
+     10.0,
+     960.0,
+     0.0,
+     1.0,
+     50.0,
+     150.0
+    ],
+    "actor": "BottomWallKnockOut2_0",
+    "level": "GameMapObscura",
+    "disabled_by": []
+   },
+   {
+    "box": [
+     810.0,
+     960.0,
+     0.0,
+     1.0,
+     50.0,
+     250.0
+    ],
+    "actor": "BottomWallKnockOut2_1",
+    "level": "GameMapObscura",
+    "disabled_by": []
+   },
+   {
+    "box": [
+     -790.0,
+     960.0,
+     0.0,
+     1.0,
+     50.0,
+     250.0
+    ],
+    "actor": "BottomWallKnockOut2_2",
+    "level": "GameMapObscura",
+    "disabled_by": []
+   },
+   {
+    "box": [
+     -800.0,
+     -960.0,
+     0.0,
+     1.0,
+     50.0,
+     250.0
+    ],
+    "actor": "BottomWallKnockOut2_3",
+    "level": "GameMapObscura",
+    "disabled_by": []
+   },
+   {
+    "box": [
+     800.0,
+     -960.0,
+     0.0,
+     1.0,
+     50.0,
+     250.0
+    ],
+    "actor": "BottomWallKnockOut2_4",
+    "level": "GameMapObscura",
+    "disabled_by": []
+   },
+   {
+    "box": [
+     0.0,
+     -960.0,
+     0.0,
+     1.0,
+     50.0,
+     150.0
+    ],
+    "actor": "BottomWallKnockOut2_5",
+    "level": "GameMapObscura",
+    "disabled_by": []
+   },
+   {
+    "box": [
+     -340.0,
+     960.0,
+     0.0,
+     1.0,
+     50.0,
+     200.0
+    ],
+    "actor": "BottomWallKnockOut2_0",
+    "level": "MapObscura",
+    "disabled_by": [
+     "TeleV_Box_C_11",
+     "TeleV_Box_C_4",
+     "TeleV_Box_C_7"
+    ]
+   },
+   {
+    "box": [
+     -350.0,
+     -960.0,
+     0.0,
+     1.0,
+     50.0,
+     200.0
+    ],
+    "actor": "BottomWallKnockOut2_1",
+    "level": "MapObscura",
+    "disabled_by": [
+     "TeleV_Box_C_10",
+     "TeleV_Box_C_5",
+     "TeleV_Box_C_6"
+    ]
+   },
+   {
+    "box": [
+     350.0,
+     -960.0,
+     0.0,
+     1.0,
+     50.0,
+     200.0
+    ],
+    "actor": "BottomWallKnockOut2_2",
+    "level": "MapObscura",
+    "disabled_by": [
+     "TeleV_Box_C_0",
+     "TeleV_Box_C_2",
+     "TeleV_Box_C_8"
+    ]
+   },
+   {
+    "box": [
+     360.0,
+     960.0,
+     0.0,
+     1.0,
+     50.0,
+     200.0
+    ],
+    "actor": "BottomWallKnockOut2_3",
+    "level": "MapObscura",
+    "disabled_by": [
+     "TeleV_Box_C_1",
+     "TeleV_Box_C_3",
+     "TeleV_Box_C_9"
+    ]
+   }
+  ],
+  "starts": [
+   [
+    [
+     -1100.0,
+     -0.0
+    ],
+    [
+     -1000.0,
+     250.0
+    ],
+    [
+     -1000.0,
+     -250.0
+    ]
+   ],
+   [
+    [
+     1100.0,
+     0.0
+    ],
+    [
+     1000.0,
+     250.0
+    ],
+    [
+     1000.0,
+     -250.0
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "Oni Village",
+  "barriers": [
+   {
+    "team": 0,
+    "cls": "Terrain_Breakout_OniVillage_C",
+    "actor": "Terrain_Breakout_OniVillage_C_3",
+    "own": {
+     "VFX_Object": "VFX_Object",
+     "SM_Arena_OniVillage_MapHazard_LOD0": "SM_Arena_OniVillage_MapHazard_LOD0",
+     "Cylinder": "Cylinder",
+     "Cylinder1": "Cylinder1",
+     "RockBlockingCapsule1": "RockBlockingCapsule1",
+     "BoxRightWIngMesh": "BoxRightWIngMesh",
+     "BoxCenterMesh": "BoxCenterMesh",
+     "BoxRightWing": "BoxRightWing",
+     "BoxCenter": "BoxCenter",
+     "SM_MapProps_Corner_Barrier": "SM_MapProps_Corner_Barrier",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 1,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "SM_MapProps_Corner_Barrier",
+      "BoxCenter",
+      "BoxCenterMesh",
+      "BoxRightWing",
+      "BoxRightWIngMesh",
+      "RockBlockingCapsule1",
+      "Cylinder1",
+      "Cylinder",
+      "SM_Arena_OniVillage_MapHazard_LOD0",
+      "VFX_Object"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       -1213.07,
+       -476.93,
+       0.70711,
+       -0.70711,
+       260.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1029.25,
+       -775.74,
+       0.0,
+       -1.0,
+       115.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1029.22,
+       -660.78,
+       25.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 0,
+    "cls": "Terrain_Breakout_OniVillage_C",
+    "actor": "Terrain_Breakout_OniVillage_C_4",
+    "own": {
+     "VFX_Object": "VFX_Object",
+     "SM_Arena_OniVillage_MapHazard_LOD0": "SM_Arena_OniVillage_MapHazard_LOD0",
+     "Cylinder": "Cylinder",
+     "Cylinder1": "Cylinder1",
+     "RockBlockingCapsule1": "RockBlockingCapsule1",
+     "BoxRightWIngMesh": "BoxRightWIngMesh",
+     "BoxCenterMesh": "BoxCenterMesh",
+     "BoxRightWing": "BoxRightWing",
+     "BoxCenter": "BoxCenter",
+     "SM_MapProps_Corner_Barrier": "SM_MapProps_Corner_Barrier",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 1,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "SM_MapProps_Corner_Barrier",
+      "BoxCenter",
+      "BoxCenterMesh",
+      "BoxRightWing",
+      "BoxRightWIngMesh",
+      "RockBlockingCapsule1",
+      "Cylinder1",
+      "Cylinder",
+      "SM_Arena_OniVillage_MapHazard_LOD0",
+      "VFX_Object"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       -1213.07,
+       476.93,
+       -0.70711,
+       -0.70711,
+       260.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1029.25,
+       775.74,
+       -1.0,
+       0.0,
+       115.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1029.22,
+       660.78,
+       25.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 1,
+    "cls": "Terrain_Breakout_OniVillage_C",
+    "actor": "Terrain_Breakout_OniVillage_C_5",
+    "own": {
+     "VFX_Object": "VFX_Object",
+     "SM_Arena_OniVillage_MapHazard_LOD0": "SM_Arena_OniVillage_MapHazard_LOD0",
+     "Cylinder": "Cylinder",
+     "Cylinder1": "Cylinder1",
+     "RockBlockingCapsule1": "RockBlockingCapsule1",
+     "BoxRightWIngMesh": "BoxRightWIngMesh",
+     "BoxCenterMesh": "BoxCenterMesh",
+     "BoxRightWing": "BoxRightWing",
+     "BoxCenter": "BoxCenter",
+     "SM_MapProps_Corner_Barrier": "SM_MapProps_Corner_Barrier",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 2,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "SM_MapProps_Corner_Barrier",
+      "BoxCenter",
+      "BoxCenterMesh",
+      "BoxRightWing",
+      "BoxRightWIngMesh",
+      "RockBlockingCapsule1",
+      "Cylinder1",
+      "Cylinder",
+      "SM_Arena_OniVillage_MapHazard_LOD0",
+      "VFX_Object"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       1213.07,
+       476.93,
+       -0.70711,
+       0.70711,
+       260.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1029.25,
+       775.74,
+       0.0,
+       1.0,
+       115.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1029.22,
+       660.78,
+       25.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 1,
+    "cls": "Terrain_Breakout_OniVillage_C",
+    "actor": "Terrain_Breakout_OniVillage_C_6",
+    "own": {
+     "VFX_Object": "VFX_Object",
+     "SM_Arena_OniVillage_MapHazard_LOD0": "SM_Arena_OniVillage_MapHazard_LOD0",
+     "Cylinder": "Cylinder",
+     "Cylinder1": "Cylinder1",
+     "RockBlockingCapsule1": "RockBlockingCapsule1",
+     "BoxRightWIngMesh": "BoxRightWIngMesh",
+     "BoxCenterMesh": "BoxCenterMesh",
+     "BoxRightWing": "BoxRightWing",
+     "BoxCenter": "BoxCenter",
+     "SM_MapProps_Corner_Barrier": "SM_MapProps_Corner_Barrier",
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 2,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "SM_MapProps_Corner_Barrier",
+      "BoxCenter",
+      "BoxCenterMesh",
+      "BoxRightWing",
+      "BoxRightWIngMesh",
+      "RockBlockingCapsule1",
+      "Cylinder1",
+      "Cylinder",
+      "SM_Arena_OniVillage_MapHazard_LOD0",
+      "VFX_Object"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       1213.07,
+       -476.93,
+       0.70711,
+       0.70711,
+       260.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1029.25,
+       -775.74,
+       1.0,
+       0.0,
+       115.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1029.22,
+       -660.78,
+       25.0
+      ]
+     }
+    ]
+   }
+  ],
+  "solids": [],
+  "pads": [
+   [
+    -1300.0,
+    -250.0,
+    1
+   ],
+   [
+    -1300.0,
+    250.0,
+    1
+   ],
+   [
+    0.0,
+    -600.0,
+    0
+   ],
+   [
+    0.0,
+    600.0,
+    0
+   ],
+   [
+    1300.0,
+    -250.0,
+    2
+   ],
+   [
+    1300.0,
+    250.0,
+    2
+   ]
+  ],
+  "core_spawns": [
+   [
+    0.0,
+    -600.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    600.0
+   ]
+  ],
+  "respawns": [
+   [
+    [
+     -1000.0,
+     650.0
+    ],
+    [
+     -1000.0,
+     -650.0
+    ],
+    [
+     -1150.0,
+     500.0
+    ]
+   ],
+   [
+    [
+     1000.0,
+     -650.0
+    ],
+    [
+     1000.0,
+     650.0
+    ],
+    [
+     1150.0,
+     -500.0
+    ]
+   ]
+  ],
+  "arc": [
+   [
+    -1250.0,
+    492.38,
+    574.0
+   ],
+   [
+    1250.0,
+    492.38,
+    574.0
+   ]
+  ],
+  "ko_side": [
+   [
+    -1100,
+    1100
+   ]
+  ],
+  "ko_shapes": [],
+  "features": [
+   "GTV_TwoWayConveyer_SpeedZone_OniVillage_C"
+  ],
+  "gimmicks": [
+   {
+    "cls": "GTV_TwoWayConveyer_SpeedZone_OniVillage_C",
+    "actor": "GTV_TwoWayConveyer_C_1",
+    "own": {
+     "Plane": "Plane",
+     "Box": "Box",
+     "AffectedTeams": [
+      "EAssignedTeam::TeamZero",
+      "EAssignedTeam::TeamOne",
+      "EAssignedTeam::TeamTwo"
+     ],
+     "RootComponent": "Box",
+     "BlueprintCreatedComponents": [
+      "Box",
+      "Plane"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       0.0,
+       -775.0,
+       0.0,
+       -1.0,
+       114.0,
+       927.2
+      ],
+      "comp": "Box"
+     }
+    ],
+    "at": [
+     0.0,
+     -775.0
+    ]
+   },
+   {
+    "cls": "GTV_TwoWayConveyer_SpeedZone_OniVillage_C",
+    "actor": "GTV_TwoWayConveyer_C_5",
+    "own": {
+     "Plane": "Plane",
+     "Box": "Box",
+     "AffectedTeams": [
+      "EAssignedTeam::TeamZero",
+      "EAssignedTeam::TeamOne",
+      "EAssignedTeam::TeamTwo"
+     ],
+     "RootComponent": "Box",
+     "BlueprintCreatedComponents": [
+      "Box",
+      "Plane"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       0.0,
+       775.0,
+       0.0,
+       1.0,
+       114.0,
+       927.2
+      ],
+      "comp": "Box"
+     }
+    ],
+    "at": [
+     0.0,
+     775.0
+    ]
+   }
+  ],
+  "ko_boxes": [
+   {
+    "box": [
+     0.0,
+     -996.0,
+     1e-05,
+     1.0,
+     50.0,
+     1100.0
+    ],
+    "actor": "BottomWallKnockOut2",
+    "level": "GameMapOniVillage",
+    "disabled_by": []
+   },
+   {
+    "box": [
+     0.0,
+     996.0,
+     0.0,
+     -1.0,
+     50.0,
+     1100.0
+    ],
+    "actor": "BottomWallKnockOut_3",
+    "level": "GameMapOniVillage",
+    "disabled_by": []
+   }
+  ],
+  "starts": [
+   [
+    [
+     -1200.0,
+     0.0
+    ],
+    [
+     -910.0,
+     300.0
+    ],
+    [
+     -910.0,
+     -300.0
+    ]
+   ],
+   [
+    [
+     1200.0,
+     0.0
+    ],
+    [
+     910.0,
+     300.0
+    ],
+    [
+     910.0,
+     -300.0
+    ]
+   ]
+  ]
+ },
+ {
+  "name": "Inky's Splash Zone",
+  "barriers": [
+   {
+    "team": 1,
+    "cls": "Terrain_Breakout_SummerSplash_C",
+    "actor": "Terrain_Breakout_SummerSplash_C_1",
+    "own": {
+     "VFX_Object_01": "VFX_Object_01",
+     "SM_Arena_AhtenCity_GoalBarrier_LOD0": "SM_Arena_AhtenCity_GoalBarrier_LOD0",
+     "BoxCenter": "BoxCenter",
+     "CapsuleRight": "CapsuleRight",
+     "CapsuleLeft": "CapsuleLeft",
+     "BoxLeftWing": "BoxLeftWing",
+     "BoxRightWing": "BoxRightWing",
+     "LinkedKOZones": [
+      "KOV_Box_Disabled_C_2"
+     ],
+     "LinkedActivationPads": [
+      "GTV_ActivationPad_C_2"
+     ],
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 2,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "BoxRightWing",
+      "BoxLeftWing",
+      "CapsuleLeft",
+      "CapsuleRight",
+      "BoxCenter",
+      "SM_Arena_AhtenCity_GoalBarrier_LOD0",
+      "VFX_Object_01"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       1039.18,
+       -559.18,
+       -0.70711,
+       -0.70711,
+       382.68,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       1335.56,
+       -296.91,
+       -0.30071,
+       -0.95372,
+       25.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       776.91,
+       -855.56,
+       -0.95372,
+       -0.30071,
+       25.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       1309.72,
+       -288.63,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       768.63,
+       -829.72,
+       25.0
+      ]
+     }
+    ]
+   },
+   {
+    "team": 0,
+    "cls": "Terrain_Breakout_SummerSplash_C",
+    "actor": "Terrain_Breakout_SummerSplash_C_2",
+    "own": {
+     "VFX_Object_01": "VFX_Object_01",
+     "SM_Arena_AhtenCity_GoalBarrier_LOD0": "SM_Arena_AhtenCity_GoalBarrier_LOD0",
+     "BoxCenter": "BoxCenter",
+     "CapsuleRight": "CapsuleRight",
+     "CapsuleLeft": "CapsuleLeft",
+     "BoxLeftWing": "BoxLeftWing",
+     "BoxRightWing": "BoxRightWing",
+     "LinkedKOZones": [
+      "KOV_Box_Disabled_C_1"
+     ],
+     "LinkedActivationPads": [
+      "GTV_ActivationPad_C_1"
+     ],
+     "VFX_Destroying": "VFX_Destroying",
+     "FullDetails": "FullDetails",
+     "Mesh_Terrain": "Mesh_Terrain",
+     "SM_Arena_Terrain_Box_01": "SM_Arena_Terrain_Box_01",
+     "SM_Arena_Terrain_Box_01_Decal": "SM_Arena_Terrain_Box_01_Decal",
+     "Meshes_Base": "Meshes_Base",
+     "DefaultSceneRoot": "DefaultSceneRoot",
+     "AssignedTeam": 1,
+     "RootComponent": "DefaultSceneRoot",
+     "BlueprintCreatedComponents": [
+      "DefaultSceneRoot",
+      "Meshes_Base",
+      "Mesh_Terrain",
+      "SM_Arena_Terrain_Box_01",
+      "FullDetails",
+      "SM_Arena_Terrain_Box_01_Decal",
+      "VFX_Destroying",
+      "BoxRightWing",
+      "BoxLeftWing",
+      "CapsuleLeft",
+      "CapsuleRight",
+      "BoxCenter",
+      "SM_Arena_AhtenCity_GoalBarrier_LOD0",
+      "VFX_Object_01"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       -1039.18,
+       559.18,
+       0.70711,
+       0.70711,
+       382.68,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -1335.56,
+       296.91,
+       0.30071,
+       0.95372,
+       25.0,
+       25.0
+      ]
+     },
+     {
+      "box": [
+       -776.91,
+       855.56,
+       0.95372,
+       0.30071,
+       25.0,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -1309.72,
+       288.63,
+       25.0
+      ]
+     },
+     {
+      "circle": [
+       -768.63,
+       829.72,
+       25.0
+      ]
+     }
+    ]
+   }
+  ],
+  "solids": [],
+  "pads": [
+   [
+    -1300.0,
+    -250.0,
+    1
+   ],
+   [
+    -1300.0,
+    250.0,
+    1
+   ],
+   [
+    0.0,
+    -600.0,
+    0
+   ],
+   [
+    0.0,
+    600.0,
+    0
+   ],
+   [
+    1300.0,
+    -250.0,
+    2
+   ],
+   [
+    1300.0,
+    250.0,
+    2
+   ]
+  ],
+  "core_spawns": [
+   [
+    0.0,
+    -200.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    200.0
+   ]
+  ],
+  "respawns": [
+   [
+    [
+     -900.0,
+     -800.0
+    ]
+   ],
+   [
+    [
+     900.0,
+     800.0
+    ]
+   ]
+  ],
+  "arc": [
+   [
+    -1250.0,
+    372.5,
+    720.0
+   ],
+   [
+    1250.0,
+    372.5,
+    720.0
+   ]
+  ],
+  "ko_side": [
+   [
+    -1100,
+    1100
+   ]
+  ],
+  "ko_shapes": [],
+  "features": [
+   "GTV_ActivationPad_C",
+   "GTV_SummerSplashBlast_C",
+   "KOV_Box_Dynamic_C"
+  ],
+  "gimmicks": [
+   {
+    "cls": "GTV_ActivationPad_C",
+    "actor": "GTV_ActivationPad_C_1",
+    "own": {
+     "SM_RechargeTimer": "SM_RechargeTimer",
+     "Ak": "Ak",
+     "SM_ActivationPad": "SM_ActivationPad",
+     "CapsuleCollision": "CapsuleCollision",
+     "LinkedWaterBlasters": [
+      "GTV_SummerSplashBlast_C_2"
+     ],
+     "AffectedTeams": [
+      "EAssignedTeam::TeamTwo"
+     ],
+     "bHandleNotHittableTargets": 1,
+     "RootComponent": "CapsuleCollision",
+     "BlueprintCreatedComponents": [
+      "CapsuleCollision",
+      "SM_ActivationPad",
+      "Ak",
+      "SM_RechargeTimer"
+     ]
+    },
+    "prims": [
+     {
+      "circle": [
+       1000.0,
+       -300.0,
+       50.0
+      ],
+      "comp": "CapsuleCollision"
+     }
+    ],
+    "at": [
+     1000.0,
+     -300.0
+    ]
+   },
+   {
+    "cls": "GTV_ActivationPad_C",
+    "actor": "GTV_ActivationPad_C_2",
+    "own": {
+     "SM_RechargeTimer": "SM_RechargeTimer",
+     "Ak": "Ak",
+     "SM_ActivationPad": "SM_ActivationPad",
+     "CapsuleCollision": "CapsuleCollision",
+     "LinkedWaterBlasters": [
+      "GTV_SummerSplashBlast_C_1"
+     ],
+     "AffectedTeams": [
+      "EAssignedTeam::TeamOne"
+     ],
+     "bHandleNotHittableTargets": 1,
+     "RootComponent": "CapsuleCollision",
+     "BlueprintCreatedComponents": [
+      "CapsuleCollision",
+      "SM_ActivationPad",
+      "Ak",
+      "SM_RechargeTimer"
+     ]
+    },
+    "prims": [
+     {
+      "circle": [
+       -1000.0,
+       300.0,
+       50.0
+      ],
+      "comp": "CapsuleCollision"
+     }
+    ],
+    "at": [
+     -1000.0,
+     300.0
+    ]
+   },
+   {
+    "cls": "GTV_SummerSplashBlast_C",
+    "actor": "GTV_SummerSplashBlast_C_1",
+    "own": {
+     "SK_SummerSplash_Octopus": "SK_SummerSplash_Octopus",
+     "EndBoxCollision": "EndBoxCollision",
+     "SK_SummerSplash_Cannon": "SK_SummerSplash_Cannon",
+     "WaterJetVisuals": "WaterJetVisuals",
+     "WaterJetRoot": "WaterJetRoot",
+     "VFX_Channeling": "VFX_Channeling",
+     "VFX_JetStart": "VFX_JetStart",
+     "VFX_JetEnd": "VFX_JetEnd",
+     "VFX": "VFX",
+     "SM_VFX_Arena_SummerSplash_WaterJet_Jet_Outline": "SM_VFX_Arena_SummerSplash_WaterJet_Jet_Outline",
+     "SM_VFX_Arena_SummerSplash_WaterJet_Foam": "SM_VFX_Arena_SummerSplash_WaterJet_Foam",
+     "SM_VFX_Arena_SummerSplash_WaterJet_Jet": "SM_VFX_Arena_SummerSplash_WaterJet_Jet",
+     "CoreDirectionArrow": "CoreDirectionArrow",
+     "EndLocationArrow": "EndLocationArrow",
+     "RechargeIndicator": "RechargeIndicator",
+     "BoxCollision": "BoxCollision",
+     "Blast": "Blast",
+     "AllyTeam": 1,
+     "AffectedTeams": [
+      "EAssignedTeam::TeamZero",
+      "EAssignedTeam::TeamTwo"
+     ],
+     "RootComponent": "BoxCollision",
+     "BlueprintCreatedComponents": [
+      "BoxCollision",
+      "RechargeIndicator",
+      "EndLocationArrow",
+      "CoreDirectionArrow",
+      "VFX",
+      "VFX_Channeling",
+      "WaterJetRoot",
+      "WaterJetVisuals",
+      "SM_VFX_Arena_SummerSplash_WaterJet_Jet",
+      "SM_VFX_Arena_SummerSplash_WaterJet_Foam",
+      "SM_VFX_Arena_SummerSplash_WaterJet_Jet_Outline",
+      "VFX_JetEnd",
+      "VFX_JetStart",
+      "SK_SummerSplash_Cannon",
+      "EndBoxCollision",
+      "SK_SummerSplash_Octopus",
+      "Blast"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       100.0,
+       100.0,
+       0.81915,
+       -0.57358,
+       1350.0,
+       120.0
+      ],
+      "comp": "BoxCollision"
+     },
+     {
+      "box": [
+       1140.32,
+       -628.44,
+       0.81915,
+       -0.57358,
+       80.0,
+       120.0
+      ],
+      "comp": "EndBoxCollision"
+     }
+    ],
+    "at": [
+     100.0,
+     100.0
+    ]
+   },
+   {
+    "cls": "GTV_SummerSplashBlast_C",
+    "actor": "GTV_SummerSplashBlast_C_2",
+    "own": {
+     "SK_SummerSplash_Octopus": "SK_SummerSplash_Octopus",
+     "EndBoxCollision": "EndBoxCollision",
+     "SK_SummerSplash_Cannon": "SK_SummerSplash_Cannon",
+     "WaterJetVisuals": "WaterJetVisuals",
+     "WaterJetRoot": "WaterJetRoot",
+     "VFX_Channeling": "VFX_Channeling",
+     "VFX_JetStart": "VFX_JetStart",
+     "VFX_JetEnd": "VFX_JetEnd",
+     "VFX": "VFX",
+     "SM_VFX_Arena_SummerSplash_WaterJet_Jet_Outline": "SM_VFX_Arena_SummerSplash_WaterJet_Jet_Outline",
+     "SM_VFX_Arena_SummerSplash_WaterJet_Foam": "SM_VFX_Arena_SummerSplash_WaterJet_Foam",
+     "SM_VFX_Arena_SummerSplash_WaterJet_Jet": "SM_VFX_Arena_SummerSplash_WaterJet_Jet",
+     "CoreDirectionArrow": "CoreDirectionArrow",
+     "EndLocationArrow": "EndLocationArrow",
+     "RechargeIndicator": "RechargeIndicator",
+     "BoxCollision": "BoxCollision",
+     "Blast": "Blast",
+     "AllyTeam": 2,
+     "AffectedTeams": [
+      "EAssignedTeam::TeamZero",
+      "EAssignedTeam::TeamOne"
+     ],
+     "RootComponent": "BoxCollision",
+     "BlueprintCreatedComponents": [
+      "BoxCollision",
+      "RechargeIndicator",
+      "EndLocationArrow",
+      "CoreDirectionArrow",
+      "VFX",
+      "VFX_Channeling",
+      "WaterJetRoot",
+      "WaterJetVisuals",
+      "SM_VFX_Arena_SummerSplash_WaterJet_Jet",
+      "SM_VFX_Arena_SummerSplash_WaterJet_Foam",
+      "SM_VFX_Arena_SummerSplash_WaterJet_Jet_Outline",
+      "VFX_JetEnd",
+      "VFX_JetStart",
+      "SK_SummerSplash_Cannon",
+      "EndBoxCollision",
+      "SK_SummerSplash_Octopus",
+      "Blast"
+     ]
+    },
+    "prims": [
+     {
+      "box": [
+       -100.0,
+       -100.0,
+       -0.81915,
+       0.57358,
+       1350.0,
+       120.0
+      ],
+      "comp": "BoxCollision"
+     },
+     {
+      "box": [
+       -1140.32,
+       628.44,
+       -0.81915,
+       0.57358,
+       80.0,
+       120.0
+      ],
+      "comp": "EndBoxCollision"
+     }
+    ],
+    "at": [
+     -100.0,
+     -100.0
+    ]
+   },
+   {
+    "cls": "KOV_Box_Dynamic_C",
+    "actor": "KOV_Box_Disabled_C_1",
+    "own": {
+     "SM_Arena_SummerSplash_CornerBarrier_KO_VFX": "SM_Arena_SummerSplash_CornerBarrier_KO_VFX",
+     "SM_Arena_SummerSplash_CornerBarrier_BLUE": "SM_Arena_SummerSplash_CornerBarrier_BLUE",
+     "SM_KOZone": "SM_KOZone",
+     "Timeline": "Timeline",
+     "BoxCollision": "BoxCollision",
+     "Root": "Root",
+     "bHidden": 0,
+     "RootComponent": "Root"
+    },
+    "prims": [
+     {
+      "box": [
+       -1210.35,
+       757.45,
+       0.70711,
+       0.70711,
+       250.0,
+       50.0
+      ],
+      "comp": "BoxCollision"
+     }
+    ],
+    "at": [
+     -1210.35,
+     757.45
+    ]
+   },
+   {
+    "cls": "KOV_Box_Dynamic_C",
+    "actor": "KOV_Box_Disabled_C_2",
+    "own": {
+     "SM_Arena_SummerSplash_CornerBarrier_KO_VFX": "SM_Arena_SummerSplash_CornerBarrier_KO_VFX",
+     "SM_Arena_SummerSplash_CornerBarrier_BLUE": "SM_Arena_SummerSplash_CornerBarrier_BLUE",
+     "SM_KOZone": "SM_KOZone",
+     "Timeline": "Timeline",
+     "BoxCollision": "BoxCollision",
+     "Root": "Root",
+     "bHidden": 0,
+     "RootComponent": "Root"
+    },
+    "prims": [
+     {
+      "box": [
+       1210.35,
+       -757.45,
+       -0.70711,
+       -0.70711,
+       250.0,
+       50.0
+      ],
+      "comp": "BoxCollision"
+     }
+    ],
+    "at": [
+     1210.35,
+     -757.45
+    ]
+   }
+  ],
+  "ko_boxes": [
+   {
+    "box": [
+     0.0,
+     -996.0,
+     1e-05,
+     1.0,
+     50.0,
+     1100.0
+    ],
+    "actor": "BottomWallKnockOut2",
+    "level": "GameMapSummerSplash",
+    "disabled_by": []
+   },
+   {
+    "box": [
+     0.0,
+     996.0,
+     0.0,
+     -1.0,
+     50.0,
+     1100.0
+    ],
+    "actor": "BottomWallKnockOut_3",
+    "level": "GameMapSummerSplash",
+    "disabled_by": []
+   }
+  ],
+  "starts": [
+   [
+    [
+     -1100.0,
+     -0.0
+    ],
+    [
+     -1000.0,
+     250.0
+    ],
+    [
+     -1000.0,
+     -250.0
+    ]
+   ],
+   [
+    [
+     1100.0,
+     0.0
+    ],
+    [
+     1000.0,
+     250.0
+    ],
+    [
+     1000.0,
+     -250.0
+    ]
+   ]
+  ]
+ }
+]

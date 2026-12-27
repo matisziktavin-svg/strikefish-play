@@ -6,24 +6,39 @@ Play Omega Strikers with two bots on your team, against three bots. The bots tau
 
 **Offline practice only.** The app works in the game's local practice mode and does nothing in online matches. Please keep it that way.
 
-## How to play
+## Setup
 
-1. Download `osBot-Play-<version>.zip` from [Releases](../../releases) and unpack it anywhere.
-2. Close Omega Strikers if it is open.
-3. Start `osBot Play.exe` and press **PLAY**. The app sets up the game and starts it through Steam.
-4. In the game, choose your striker, your position and whether to record, then press **START MATCH**.
+You need Windows and the Steam version of Omega Strikers. Set-up takes a few minutes and is done once.
 
-F8 leaves a match and brings the menu back. When you close the game, everything the app added to the game's folder is taken out again.
+1. Go to [Releases](../../releases/latest) and download **`osBot-Play-1.0.zip`** (about 190 MB). Not "Source code": that is not the app.
+2. Right-click the zip, choose **Extract All**, and put the folder where you like. Do not start the app from inside the zip.
+3. Close Omega Strikers if it is open.
+4. Open the folder and start **`osBot Play.exe`**.
+   If Windows says "Windows protected your PC", choose **More info**, then **Run anyway**. It says so because the app is not signed.
+5. Press **PLAY**. The app sets up the game, starts it through Steam and opens the menu by itself. This can take a minute or two the first time.
+
+## Play
+
+1. In the game, choose your striker, your position and whether to record the match.
+2. Press **START MATCH**.
+3. **F8** leaves a match and brings the menu back.
+4. When you are done, close the game and leave the app open until it says **Ready**. By then everything it added to the game's folder is out again, and you can play online as usual.
 
 Right now you can play Luna, Juliette, Estelle or Dubu, in any position, in Ahten City. The bots have not trained every striker in every position, so an unusual pick can leave your team a bit confused.
 
-## Good to know
+**Update bot** gets the newest bot. New ones come out from time to time.
 
-- Windows only, with the Steam version of Omega Strikers. The bots run on your processor; no special graphics card is needed.
-- Windows may say "Windows protected your PC", because the app is not signed. Choose **More info**, then **Run anyway**. An antivirus program may also complain, because the app loads a mod into the game.
-- The first time you play, the app downloads OmegaPractice from its author's page.
-- **Update bot** gets the newest bot. New ones come out from time to time.
-- After a game update the app may say that it does not know this version of the game. Then wait for a new version of the app.
+## If something goes wrong
+
+- **"Omega Strikers was not found"**: click **Game folder** and choose the folder the game is in. In Steam: right-click the game, **Manage**, **Browse local files**.
+- **"There is already another mod"**: the app does not touch other people's mods. Take that mod out with its own program first.
+- **"This app does not know that version yet"**: the game was updated. Wait for a new version of the app.
+- **OmegaPractice could not be downloaded**: the app gets it from its author's page the first time you play. Check your internet; the message also says how to do it by hand.
+- **Your antivirus complains**: it may, because the app loads a mod into the game. The code is on this page if you want to look at it.
+- **The app or the PC crashed**: start the app again with the game closed. It takes its files out by itself, or click **Remove from game**.
+- **Anything else**: ask in the [Discord server](https://discord.gg/SfvtpQkm2z).
+
+To uninstall, click **Remove from game**, then delete the app's folder. It keeps its bots in `%LOCALAPPDATA%\osBotPlay` and your recordings in `Documents\osBot Play`; delete those too if you do not want them.
 
 ## Recordings
 
