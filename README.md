@@ -34,7 +34,7 @@ When there is a new version of the app itself, a button **Update the app** appea
 
 - **"Omega Strikers was not found"**: click **Game folder** and choose the folder the game is in. In Steam: right-click the game, **Manage**, **Browse local files**.
 - **"There is already another mod"**: the app does not touch other people's mods. Take that mod out with its own program first.
-- **"Omega Strikers was updated since this app was made"**: you can try anyway; it may well work. If the game closes by itself or the menu does not appear, close the game, wait until the app has taken its files out, and see whether the app offers an update the next time you start it.
+- **"Omega Strikers was updated, and this version of the app does not work with it yet"**: ask for an update in the [Discord server](https://discord.gg/SfvtpQkm2z). When it is out, the app offers it the next time you start it.
 - **OmegaPractice could not be downloaded**: the app gets it from its author's page the first time you play. Check your internet; the message also says how to do it by hand.
 - **Your antivirus complains**: it may, because the app loads a mod into the game. The code is on this page if you want to look at it.
 - **The app or the PC crashed**: start the app again with the game closed. It takes its files out by itself, or click **Remove from game**.

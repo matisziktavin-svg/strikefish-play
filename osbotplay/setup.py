@@ -21,6 +21,8 @@ MAIN = MODS + "OmegaPractice/Scripts/main.lua"
 ANCHOR = "commands.restore_key=function()"
 STAGES = ("-- osBot patch: stageN opens arena N (tools/reallab/op_patch.py)\n"
           "for i=1,#stages do commands['stage'..i]=function() M.stage=i;M.open() end end\n")
+# versions of the game that work besides the one OmegaPractice names (SHA-256 of GAME_EXE); add one only after a match was played on it
+GAMES = {"77c50b5430508499309c850179508dfeb98a1fce23c298c82787fa071f128515"}         # Steam build 27208241, 23 Dec 2026
 # what the mods write while they run
 MADE = ["ue4ss/UE4SS.log", "ue4ss/imgui.ini", MODS + "OmegaPractice/status.txt", MODS + "OmegaPracticeHotkeys/commands.txt",
         MODS + "OsBotLab/inbox.txt", MODS + "OsBotLab/outbox.txt"]
@@ -28,14 +30,6 @@ MADE = ["ue4ss/UE4SS.log", "ue4ss/imgui.ini", MODS + "OmegaPractice/status.txt",
 
 class SetupError(RuntimeError):
     """Its text is shown to the player."""
-
-
-class NewGame(SetupError):
-    """The game's program is not the one OmegaPractice was made for. The player decides whether to try. `version`: its SHA-256."""
-
-    def __init__(self, version):
-        super().__init__("Omega Strikers was updated since this app was made. Nothing was changed.")
-        self.version = version
 
 
 def sha(data):
@@ -108,15 +102,15 @@ class Setup:
     def is_in(self):
         return self.journal.exists()
 
-    def put_in(self, practice_zip, lab, tried=()):
-        """Everything in place. Raises SetupError, with nothing changed, if something of somebody else would be overwritten, and NewGame for a
-        version of the game that is neither OmegaPractice's nor in `tried` (the player said to go ahead)."""
+    def put_in(self, practice_zip, lab):
+        """Everything in place. Raises SetupError, with nothing changed, if something of somebody else would be overwritten
+        or the game is a version the app was not tried with."""
         if self.running():
             raise SetupError("Close Omega Strikers first.")
         files, game_sha, plain = wanted(practice_zip, lab)
-        now = sha((self.bin / GAME_EXE).read_bytes())
-        if now != game_sha and now not in tried:
-            raise NewGame(now)
+        if sha((self.bin / GAME_EXE).read_bytes()) not in GAMES | {game_sha}:
+            raise SetupError("Omega Strikers was updated, and this version of the app does not work with it yet. Nothing was changed. "
+                             "Ask for an update in the Discord server.")
         if self.is_in():                                             # left from before (a crash, an older app): start clean
             self.take_out()
         todo = []
