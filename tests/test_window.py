@@ -5,6 +5,7 @@ import pytest
 
 from osbotplay import window
 from osbotplay.setup import NewGame, SetupError
+from osbotplay.update import UpdateError
 
 
 class Core:
@@ -18,6 +19,16 @@ class Core:
 
     def bot_date(self):
         return "2026-12-26"
+
+    newest, got = None, None
+
+    def newer_app(self):
+        return self.newest
+
+    def update_app(self, new, say):
+        if self.fail:
+            raise UpdateError(self.fail)
+        self.got = new
 
     def update_bot(self):
         return "You already have the newest bot."
@@ -70,6 +81,24 @@ def test_a_match_from_play_to_closing_the_game(win):
     until(lambda: "Close Omega Strikers" in w.status["text"])
     core.up = False
     until(lambda: w.status["text"] == "Ready." and str(w.play["state"]) == "normal")
+
+
+def test_a_newer_app_is_offered_and_taken(win, monkeypatch):
+    w, core, until = win
+    until(lambda: w.status["text"] == "Ready." and not w.working)
+    assert not w.app.winfo_manager()                         # nothing newer: no button
+    w.offer(dict(version="9.1"))
+    assert w.app.winfo_manager() and "9.1" in w.app["text"]
+    core.fail, closed = "The download was damaged.", []
+    monkeypatch.setattr(w.root, "destroy", lambda: closed.append(1))
+    w.on_update_app()
+    until(lambda: w.status["text"] == core.fail and not w.working)
+    assert not closed                                        # it did not work: this version stays open
+    core.fail = None
+    w.on_update_app()
+    until(lambda: closed)
+    assert core.got == dict(version="9.1")
+    monkeypatch.undo()
 
 
 def test_an_updated_game_is_asked_about(win, monkeypatch):

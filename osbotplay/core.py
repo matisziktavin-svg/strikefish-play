@@ -6,7 +6,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from . import setup, steam
+from . import setup, steam, update
 from .bots import Bots, BotError
 
 HIDDEN = 0x08000000                         # no console window
@@ -128,6 +128,18 @@ class Core:
         if b is None and own.is_file():
             b = json.loads(own.read_text(encoding="utf-8"))
         return b["date"] if b else None
+
+    # ---- the app itself
+    def newer_app(self):
+        """A newer version of this app ({version, ...}), or None. Not looked for when the app runs from its sources."""
+        update.clean(self.data)
+        return update.newer() if update.app_folder() else None
+
+    def update_app(self, new, say=lambda text: None):
+        """Get it and hand over to it: the window closes after this, and the new version opens. Raises UpdateError."""
+        folder = update.app_folder()
+        app = update.prepare(new, self.data, folder, say)
+        update.hand_over(app, folder)
 
     def status_file(self):
         return self.data / "play" / "status.json"

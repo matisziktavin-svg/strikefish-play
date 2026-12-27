@@ -11,6 +11,7 @@ from . import DISCORD, REPO, VERSION
 from .bots import BotError
 from .core import Core
 from .setup import NewGame, SetupError
+from .update import UpdateError
 
 BACK, PANEL, INK, DIM, PINK, GREEN = "#10131f", "#1a1f30", "#ffffff", "#9aa4bd", "#ff528c", "#2fa172"
 CREDITS = f"""Strikefish Play, by Tavin Matiszik
@@ -35,6 +36,7 @@ Try it?"""
 class Window:
     def __init__(self, core, root):
         self.core, self.root, self.jobs, self.working, self.was_busy = core, root, queue.Queue(), False, False
+        self.newest = None
         self.leaving, self.look_at, self.then = True, 0., None      # is something of ours still in the game's folder; when to look next
         root.title("Strikefish Play")
         root.configure(bg=BACK)
@@ -52,6 +54,8 @@ class Window:
                           disabledforeground="#6b748c", relief="flat", bd=0, cursor="hand2", padx=16, pady=9)
             b.pack(**pack)
             return b
+        self.app = button(root, "", self.on_update_app, 11, PINK, fill="x", padx=26, pady=(12, 0))
+        self.app.pack_forget()                          # shown when there is a newer version
         self.play = button(root, "PLAY", self.on_play, 18, GREEN, fill="x", padx=26, pady=(18, 10))
         row = tk.Frame(root, bg=BACK)
         row.pack(fill="x", padx=26)
@@ -68,6 +72,7 @@ class Window:
             x.pack(side="left", padx=(0, 16))
         root.protocol("WM_DELETE_WINDOW", self.on_close)
         self.show_bot()
+        self.work(core.newer_app, self.offer)
         self.tick()
 
     def show_bot(self):
@@ -90,7 +95,7 @@ class Window:
             except NewGame as e:
                 version, text = e.version, str(e)
                 self.jobs.put(lambda: self.new_game(version, text))
-            except (SetupError, BotError) as e:
+            except (SetupError, BotError, UpdateError) as e:
                 text = str(e)
                 self.jobs.put(lambda: self.say(text, bad=True))
             except Exception as e:                      # not expected: said as it is, so it can be passed on
@@ -124,7 +129,7 @@ class Window:
                 self.work(self.core.tidy, self.tidied)
         self.was_busy = busy
         on = "disabled" if busy or self.working else "normal"
-        for b in (self.play, self.update):
+        for b in (self.play, self.update, self.app):
             if str(b["state"]) != on:
                 b.config(state=on)
         self.root.after(500, self.tick)
@@ -145,6 +150,16 @@ class Window:
         if messagebox.askyesno("Strikefish Play", NEW_GAME):
             self.core.try_version(version)
             self.on_play()
+
+    def offer(self, new):
+        self.newest = new
+        if new:
+            self.app.config(text=f"Update the app to {new['version']}")
+            self.app.pack(fill="x", padx=26, pady=(12, 0), before=self.play)
+
+    def on_update_app(self):
+        self.say("Getting the new version...")
+        self.work(lambda: self.core.update_app(self.newest, lambda t: self.jobs.put(lambda: self.say(t))), lambda _: self.root.destroy())
 
     def on_update(self):
         self.say("Looking for a newer bot...")
