@@ -153,9 +153,11 @@ class App(live.Live):
                 break
             except Exception as e:
                 live.log(''.join(traceback.format_exception(e)))
+                if not lab.game_running():
+                    break
                 bad += 1
                 self.news = 'Something went wrong in that match. It is written in the log.'
-                if bad >= 3 or not lab.game_running():
+                if bad >= 3:
                     self.say('error', 'The match could not start. The log says why.')
                     return
                 time.sleep(3)

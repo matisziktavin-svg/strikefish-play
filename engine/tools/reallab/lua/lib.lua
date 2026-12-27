@@ -1206,6 +1206,10 @@ function X.respawns(chars)
     local w, now = counters(), os.clock()
     if not w then return "no counters" end
     X.outs, X.respawnLog = X.outs or {}, X.respawnLog or {}
+    if next(X.outs) and not w:IsVisible() then
+        w:SetVisibility(4)
+        X.respawnLog[#X.respawnLog + 1] = "hidden by a banner, shown again"
+    end
     for _, ch in ipairs(chars) do
         local out = ch.key and X.outs[ch.key]
         if ch.dead and ch.key then

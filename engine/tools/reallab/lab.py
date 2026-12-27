@@ -137,8 +137,12 @@ def _run_file(path, timeout):
     start = out.stat().st_size if out.exists() else 0
     with open(LAB / 'inbox.txt', 'ab') as f:
         f.write(f'{rid} exec {Path(path).as_posix()}\n'.encode())
-    t = time.time()
+    t = asked = time.time()
     while time.time() - t < timeout:
+        if time.time() - asked > 3:
+            if not game_running():
+                raise TimeoutError('no answer: the game was closed')
+            asked = time.time()
         if out.exists() and out.stat().st_size > start:
             with open(out, 'rb') as f:
                 f.seek(start)
