@@ -128,7 +128,7 @@ class Window:
         self.leaving = not clean
         if self.core.status()["state"] == "error":          # what went wrong stays readable
             return
-        self.say("Ready." if clean else "Close Omega Strikers when you are done; then everything of this app is taken out of the game again.")
+        self.say("Ready." if clean else "Close Omega Strikers when you are done; then everything of this app is taken out of the game again, and mods of your own are put back.")
 
     def on_play(self):
         self.leaving = False

@@ -77,13 +77,83 @@ def test_a_players_own_omegapractice_comes_back_as_it_was(pc):
     assert tree(s) == before
 
 
-@pytest.mark.parametrize("rel", ["dwmapi.dll", S.MAIN])
-def test_another_mod_or_version_is_not_overwritten(pc, rel):
+OTHER_MODS = {
+    "a loader of another version": {"dwmapi.dll": "theirs", "ue4ss/UE4SS.dll": "theirs", "ue4ss/Mods/mods.txt": "theirs", "ue4ss/Mods/Skins/Scripts/main.lua": "skins"},
+    "only the loader left": {"dwmapi.dll": "theirs"},
+    "another OmegaPractice": {"dwmapi.dll": "loader", S.MAIN: "an older one"},
+    "the same loader, other mods listed": {"dwmapi.dll": "loader", "ue4ss/UE4SS.dll": "ue4ss", "ue4ss/Mods/mods.txt": "Skins : 1"},
+    "an old layout": {"dwmapi.dll": "theirs", "UE4SS.dll": "theirs", "UE4SS-settings.ini": "x", "Mods/Skins/main.lua": "skins"},
+    "an older loader file": {"xinput1_3.dll": "theirs", "Mods/mods.txt": "x"},
+}
+
+
+def others(s, name):
+    for rel, text in OTHER_MODS[name].items():
+        (s.bin / rel).parent.mkdir(parents=True, exist_ok=True)
+        (s.bin / rel).write_text(text)
+    return tree(s)
+
+
+@pytest.mark.parametrize("name", OTHER_MODS)
+def test_other_mods_are_set_aside_and_come_back(pc, name):
     s, lab = pc
-    (s.bin / rel).parent.mkdir(parents=True, exist_ok=True)
-    (s.bin / rel).write_bytes(b"somebody else's")
-    before = tree(s)
-    with pytest.raises(S.SetupError, match="Nothing was changed"):
+    before = others(s, name)
+    s.put_in(release(), lab)
+    now = {k: v for k, v in tree(s)[0].items() if not k.startswith(S.ASIDE)}
+    clean = S.Setup(s.bin.parents[2], s.data)
+    assert set(now) == {"tbb.dll", S.GAME_EXE, *S.wanted(release(), lab)[0]} and now["dwmapi.dll"] == b"loader"        # as on a PC without mods
+    play(s)
+    clean.take_out()
+    assert tree(s) == before and not s.is_in()
+    s.put_in(release(), lab)                                                                          # and once more
+    s.take_out()
+    assert tree(s) == before
+
+
+@pytest.mark.parametrize("n", range(1, 9))
+def test_a_crash_with_other_mods_can_be_undone(pc, monkeypatch, n):
+    """The PC dies at the n-th move or write, going in or coming out; the app is started again."""
+    s, lab = pc
+    before = others(s, "a loader of another version")
+    for coming_out in (False, True):
+        if coming_out:
+            s.put_in(release(), lab)
+        count, real, write = [], os.replace, Path.write_bytes
+
+        def dies(f):
+            def g(a, *b):
+                if s.bin in Path(a).parents:
+                    count.append(a)
+                    if len(count) == n:
+                        raise KeyboardInterrupt
+                return f(a, *b)
+            return g
+        monkeypatch.setattr(S.os, "replace", dies(real))
+        monkeypatch.setattr(Path, "write_bytes", dies(write))
+        try:
+            (s.take_out if coming_out else lambda: s.put_in(release(), lab))()
+        except KeyboardInterrupt:
+            pass
+        monkeypatch.undo()
+        S.Setup(s.bin.parents[2], s.data).take_out()
+        assert tree(s) == before and not s.is_in()
+
+
+def test_other_mods_come_back_even_if_the_apps_folder_was_deleted(pc):
+    s, lab = pc
+    before = others(s, "a loader of another version")
+    s.put_in(release(), lab)
+    S.shutil.rmtree(s.data)
+    again = S.Setup(s.bin.parents[2], s.data)
+    assert again.is_in()
+    again.take_out()
+    assert tree(s) == before and not again.is_in() and (s.data / "left over/0-dwmapi.dll").exists()
+
+
+def test_a_file_that_cannot_be_moved_changes_nothing(pc):
+    s, lab = pc
+    before = others(s, "a loader of another version")
+    with open(s.bin / "ue4ss/UE4SS.dll"), pytest.raises(S.SetupError, match="Windows did not allow"):
         s.put_in(release(), lab)
     assert tree(s) == before and not s.is_in()
 

@@ -2,7 +2,10 @@
 
 Two parts: OmegaPractice (its author's own release, downloaded from there and checked by its SHA-256; it brings the mod loader) with one
 small addition so arenas can be opened by command, and our own mod OsBotLab. Every file is written down in a journal before it is
-touched, so even after a crash `take_out` removes exactly what was added and puts back what was changed."""
+touched, so even after a crash `take_out` removes exactly what was added and puts back what was changed.
+
+The game can load one mod loader only. If the player has other mods with a loader of their own, those are moved as they are into a folder
+beside the game (ASIDE) and moved back by `take_out`. That folder is its own journal: whatever is in it belongs back."""
 import hashlib
 import io
 import json
@@ -23,6 +26,9 @@ STAGES = ("-- osBot patch: stageN opens arena N (tools/reallab/op_patch.py)\n"
           "for i=1,#stages do commands['stage'..i]=function() M.stage=i;M.open() end end\n")
 # versions of the game that work besides the one OmegaPractice names (SHA-256 of GAME_EXE); add one only after a match was played on it
 GAMES = {"77c50b5430508499309c850179508dfeb98a1fce23c298c82787fa071f128515"}         # Steam build 27208241, 23 Dec 2026
+# a mod loader and its mods, as other mods bring them (UE4SS now and in older layouts; the game itself has none of these)
+LOADERS = ("dwmapi.dll", "xinput1_3.dll", "override.txt", "ue4ss", "UE4SS.dll", "UE4SS-settings.ini", "Mods")
+ASIDE = "Your mods (Strikefish Play puts them back)"
 # what the mods write while they run
 MADE = ["ue4ss/UE4SS.log", "ue4ss/imgui.ini", MODS + "OmegaPractice/status.txt", MODS + "OmegaPracticeHotkeys/commands.txt",
         MODS + "OsBotLab/inbox.txt", MODS + "OsBotLab/outbox.txt"]
@@ -84,7 +90,7 @@ class Setup:
     def __init__(self, game, data, running=lambda: False):
         """game: the game's folder; data: the app's own folder (journal, copies of changed files); running(): is the game open?"""
         self.bin, self.data, self.running = Path(game) / BIN, Path(data), running
-        self.journal, self.kept = self.data / "in_the_game.json", self.data / "kept"
+        self.journal, self.kept, self.aside = self.data / "in_the_game.json", self.data / "kept", self.bin / ASIDE
 
     def _read(self):
         try:
@@ -100,11 +106,11 @@ class Setup:
         os.replace(tmp, self.journal)
 
     def is_in(self):
-        return self.journal.exists()
+        return self.journal.exists() or self.aside.exists()
 
     def put_in(self, practice_zip, lab):
-        """Everything in place. Raises SetupError, with nothing changed, if something of somebody else would be overwritten
-        or the game is a version the app was not tried with."""
+        """Everything in place; other mods are set aside until take_out. Raises SetupError, with nothing changed, if the game is a version
+        the app was not tried with or Windows does not let the files be written."""
         if self.running():
             raise SetupError("Close Omega Strikers first.")
         files, game_sha, plain = wanted(practice_zip, lab)
@@ -113,19 +119,39 @@ class Setup:
                              "Ask for an update in the Discord server.")
         if self.is_in():                                             # left from before (a crash, an older app): start clean
             self.take_out()
+        try:
+            self._put(files, plain)
+        except OSError as e:
+            self.take_out()
+            raise SetupError(f"Windows did not allow a file in the game's folder to be changed ({e.filename}). Nothing was changed. "
+                             "Close other programs that use the game's folder and try again.") from e
+
+    def _others(self, files, plain):
+        """Is there a mod loader that is not the one we bring, or a file of it that differs?"""
+        if any((self.bin / x).exists() for x in ("xinput1_3.dll", "override.txt")):
+            return True
+        return any((self.bin / rel).exists() and not self._ours(rel, data, plain) for rel, data in files.items())
+
+    def _ours(self, rel, data, plain):
+        """May this file, which is there already, stay or be changed by us: the same, our own mod's, or OmegaPractice's own main.lua."""
+        there = (self.bin / rel).read_bytes()
+        return _same(there, data) or rel.startswith(MODS + "OsBotLab/") or (rel == MAIN and _same(there, plain))
+
+    def _put(self, files, plain):
+        j = dict(bin=str(self.bin), new=[], changed=[], dirs=[])
+        self._write(j)
+        if self._others(files, plain):
+            self.aside.mkdir()
+            for x in LOADERS:
+                if (self.bin / x).exists():
+                    os.replace(self.bin / x, self.aside / x)
         todo = []
         for rel, data in files.items():
             at = self.bin / rel
             if not at.exists():
                 todo.append((rel, data, "new"))
             elif not _same(at.read_bytes(), data):
-                ours = rel.startswith(MODS + "OsBotLab/") or (rel == MAIN and _same(at.read_bytes(), plain))
-                if not ours:
-                    raise SetupError("There is already another mod, or another version of OmegaPractice, in the game's folder "
-                                     f"({rel}). Remove it with its own program first. Nothing was changed.")
                 todo.append((rel, data, "changed"))
-        j = dict(bin=str(self.bin), new=[], changed=[], dirs=[])
-        self._write(j)
         for rel, data, how in todo:
             at = self.bin / rel
             for d in [p for p in reversed(at.parents) if p != self.bin and self.bin in p.parents and not p.exists()]:
@@ -163,7 +189,24 @@ class Setup:
                     (base / d).rmdir()
                 except OSError:
                     pass
+            self._write(dict(bin=j["bin"], new=[], changed=[], dirs=[]))        # from here on nothing of ours is there: never remove what is put back
+            self._put_back(base)
         except PermissionError as e:
             raise SetupError(f"Windows did not allow a file to be removed ({e.filename}). Close the game and try again.") from e
         shutil.rmtree(self.kept, ignore_errors=True)
         self.journal.unlink(missing_ok=True)
+
+    def _put_back(self, base):
+        """The player's own mods, where they were. Something in their place (not in the journal) is not deleted but moved to the app's folder."""
+        aside = base / ASIDE
+        if not aside.is_dir():
+            return
+        for x in sorted(aside.iterdir()):
+            at = base / x.name
+            if at.exists():
+                left = self.data / "left over"
+                left.mkdir(parents=True, exist_ok=True)
+                to = next(p for n in range(10 ** 6) if not (p := left / f"{n}-{x.name}").exists())
+                shutil.move(at, to)
+            os.replace(x, at)
+        aside.rmdir()

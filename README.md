@@ -10,7 +10,7 @@ Play Omega Strikers with two bots on your team, against three bots. The bots tau
 
 You need Windows and the Steam version of Omega Strikers. Set-up takes a few minutes and is done once.
 
-1. Go to [Releases](../../releases/latest) and download **`Strikefish-Play-1.2.zip`** (about 190 MB). Not "Source code": that is not the app.
+1. Go to [Releases](../../releases/latest) and download **`Strikefish-Play-1.3.zip`** (about 190 MB). Not "Source code": that is not the app.
 2. Right-click the zip, choose **Extract All**, and put the folder where you like. Do not start the app from inside the zip.
 3. Close Omega Strikers if it is open.
 4. Open the folder and start **`Strikefish Play.exe`**.
@@ -33,7 +33,7 @@ When there is a new version of the app itself, a button **Update the app** appea
 ## If something goes wrong
 
 - **"Omega Strikers was not found"**: click **Game folder** and choose the folder the game is in. In Steam: right-click the game, **Manage**, **Browse local files**.
-- **"There is already another mod"**: the app does not touch other people's mods. Take that mod out with its own program first.
+- **You have other mods**: that is fine. Mods with their own mod loader are off while you play here: the app moves them into the folder `Your mods (Strikefish Play puts them back)` beside the game's program, and puts them back when the game is closed. So leave the app open until it says **Ready**; if it was closed too early, start it again with the game closed.
 - **"Omega Strikers was updated, and this version of the app does not work with it yet"**: ask for an update in the [Discord server](https://discord.gg/SfvtpQkm2z). When it is out, the app offers it the next time you start it.
 - **OmegaPractice could not be downloaded**: the app gets it from its author's page the first time you play. Check your internet; the message also says how to do it by hand.
 - **Your antivirus complains**: it may, because the app loads a mod into the game. The code is on this page if you want to look at it.
