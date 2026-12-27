@@ -7,13 +7,13 @@ import tkinter as tk
 import webbrowser
 from tkinter import filedialog, messagebox
 
-from . import REPO, VERSION
+from . import DISCORD, REPO, VERSION
 from .bots import BotError
 from .core import Core
 from .setup import SetupError
 
 BACK, PANEL, INK, DIM, PINK, GREEN = "#10131f", "#1a1f30", "#ffffff", "#9aa4bd", "#ff528c", "#2fa172"
-CREDITS = """osBot Play, by Tavin Matiszik
+CREDITS = f"""osBot Play, by Tavin Matiszik
 
 Play Omega Strikers with and against bots that taught themselves the game. Offline practice only: it does nothing in online matches.
 
@@ -22,7 +22,7 @@ If you use this, or build on it, please give credit by name.
 Built on OmegaPractice by oyu456sb (github.com/oyu456sb/OmegaPractice) and UE4SS (github.com/UE4SS-RE/RE-UE4SS).
 Omega Strikers belongs to Odyssey Interactive. This is a fan project, not theirs.
 
-Recorded matches help the bots learn how people play. Send them to Tavin by hand for now; a Discord is coming soon."""
+Recorded matches help the bots learn how people play. To share yours, post the files in the Discord server: {DISCORD}"""
 
 
 class Window:
@@ -55,7 +55,7 @@ class Window:
         low = tk.Frame(root, bg=BACK)
         low.pack(fill="x", padx=26, pady=(0, 18))
         for text, run in (("Game folder", self.on_folder), ("Remove from game", self.on_remove), ("Credits", lambda: messagebox.showinfo("Credits", CREDITS)),
-                          ("Web page", lambda: webbrowser.open(f"https://github.com/{REPO}"))):
+                          ("Web page", lambda: webbrowser.open(f"https://github.com/{REPO}")), ("Discord", lambda: webbrowser.open(DISCORD))):
             x = tk.Label(low, text=text, font=("Segoe UI", 9, "underline"), fg=DIM, bg=BACK, cursor="hand2")
             x.bind("<Button-1>", lambda _, run=run: run())
             x.pack(side="left", padx=(0, 16))

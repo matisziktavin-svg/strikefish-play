@@ -1,3 +1,5 @@
+<p align="center"><img src="logo.png" width="200" alt="A fish with an Omega Strikers core for a head"></p>
+
 # osBot Play
 
 Play Omega Strikers with two bots on your team, against three bots. The bots taught themselves the game by playing it against each other. You pick your striker and position, and you can record the match.
@@ -27,7 +29,7 @@ Right now you can play Luna, Juliette, Estelle or Dubu, in any position, in Ahte
 
 Recording is off unless you turn it on. A recorded match is one small file with what happened on the field: strikers, positions, abilities, the core and the score. It has no names or accounts in it. **My recordings** opens the folder.
 
-Recordings help the bots learn how people play. For now, send them to me by hand. A Discord is coming soon.
+Recordings help the bots learn how people play. To share yours, post the files in the [Discord server](https://discord.gg/SfvtpQkm2z). It is also the place for questions and problems.
 
 ## Credit
 
