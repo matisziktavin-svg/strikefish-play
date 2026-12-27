@@ -10,7 +10,7 @@ Play Omega Strikers with two bots on your team, against three bots. The bots tau
 
 You need Windows and the Steam version of Omega Strikers. Set-up takes a few minutes and is done once.
 
-1. Go to [Releases](../../releases/latest) and download **`Strikefish-Play-1.0.zip`** (about 190 MB). Not "Source code": that is not the app.
+1. Go to [Releases](../../releases/latest) and download **`Strikefish-Play-1.1.zip`** (about 190 MB). Not "Source code": that is not the app.
 2. Right-click the zip, choose **Extract All**, and put the folder where you like. Do not start the app from inside the zip.
 3. Close Omega Strikers if it is open.
 4. Open the folder and start **`Strikefish Play.exe`**.
@@ -32,7 +32,7 @@ Right now you can play Luna, Juliette, Estelle or Dubu, in any position, in Ahte
 
 - **"Omega Strikers was not found"**: click **Game folder** and choose the folder the game is in. In Steam: right-click the game, **Manage**, **Browse local files**.
 - **"There is already another mod"**: the app does not touch other people's mods. Take that mod out with its own program first.
-- **"This app does not know that version yet"**: the game was updated. Wait for a new version of the app.
+- **"Omega Strikers was updated since this app was made"**: you can try anyway; it may well work. If the game closes by itself or the menu does not appear, close the game, wait until the app has taken its files out, and look for a newer version of the app.
 - **OmegaPractice could not be downloaded**: the app gets it from its author's page the first time you play. Check your internet; the message also says how to do it by hand.
 - **Your antivirus complains**: it may, because the app loads a mod into the game. The code is on this page if you want to look at it.
 - **The app or the PC crashed**: start the app again with the game closed. It takes its files out by itself, or click **Remove from game**.

@@ -54,10 +54,24 @@ class Core:
         self.recordings = Path.home() / "Documents" / "Strikefish Play" / "recordings"
 
     # ---- the game's folder
+    def _settings(self):
+        try:
+            s = json.loads(self.settings.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            s = None
+        return s if isinstance(s, dict) else {}
+
+    def _set(self, **new):
+        self.settings.write_text(json.dumps(self._settings() | new), encoding="utf-8")
+
+    def try_version(self, version):
+        """The player wants to try this version of the game (NewGame.version): not asked again for it."""
+        self._set(tried=[version])
+
     def game(self):
         try:
-            kept = steam.as_game(Path(json.loads(self.settings.read_text(encoding="utf-8"))["game"]))
-        except (OSError, ValueError, KeyError, TypeError):
+            kept = steam.as_game(Path(self._settings()["game"]))
+        except (OSError, KeyError, TypeError):
             kept = None
         return kept or steam.find_game()
 
@@ -65,7 +79,7 @@ class Core:
         g = steam.as_game(Path(folder))
         if g is None:
             raise setup.SetupError("Omega Strikers is not in that folder.")
-        self.settings.write_text(json.dumps(dict(game=str(g))), encoding="utf-8")
+        self._set(game=str(g))
         return g
 
     def setup_of(self, game):
@@ -84,7 +98,7 @@ class Core:
             self.first_bot()
         say("Setting up...")
         z = self.fetch(self.data / "OmegaPractice-86-ENG.zip")
-        self.setup_of(game).put_in(z, ENGINE / "tools/reallab/mod/OsBotLab")
+        self.setup_of(game).put_in(z, ENGINE / "tools/reallab/mod/OsBotLab", self._settings().get("tried") or ())
         say("Starting Omega Strikers...")
         self.status_file().unlink(missing_ok=True)
         (self.data / "play/live.stop").unlink(missing_ok=True)

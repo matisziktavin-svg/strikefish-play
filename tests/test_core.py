@@ -83,6 +83,22 @@ def test_what_stops_play_changes_nothing(app, tmp_path, monkeypatch):
     assert not pc["started"] and not (game / setup.BIN / "dwmapi.dll").exists()
 
 
+def test_an_updated_game_is_tried_when_the_player_says_so(app, tmp_path):
+    c, pc, game = app
+    give_bot(c, tmp_path)
+    (game / steam.EXE).write_bytes(b"the game, updated")
+    with pytest.raises(setup.NewGame) as e:
+        c.play()
+    assert not pc["started"] and not (game / setup.BIN / "dwmapi.dll").exists()
+    c.try_version(e.value.version)
+    c.choose_game(game)                                        # one setting does not wipe the other
+    c.play()
+    assert pc["started"] and (game / setup.BIN / "dwmapi.dll").exists() and c.tidy() and not (game / setup.BIN / "dwmapi.dll").exists()
+    (game / steam.EXE).write_bytes(b"updated once more")
+    with pytest.raises(setup.NewGame):
+        c.play()
+
+
 def test_a_folder_chosen_by_hand_is_remembered(app, tmp_path, monkeypatch):
     c, pc, game = app
     monkeypatch.setattr(core.steam, "find_game", lambda: None)

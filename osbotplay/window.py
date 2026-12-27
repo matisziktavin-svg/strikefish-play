@@ -10,7 +10,7 @@ from tkinter import filedialog, messagebox
 from . import DISCORD, REPO, VERSION
 from .bots import BotError
 from .core import Core
-from .setup import SetupError
+from .setup import NewGame, SetupError
 
 BACK, PANEL, INK, DIM, PINK, GREEN = "#10131f", "#1a1f30", "#ffffff", "#9aa4bd", "#ff528c", "#2fa172"
 CREDITS = f"""Strikefish Play, by Tavin Matiszik
@@ -23,6 +23,13 @@ Built on OmegaPractice by oyu456sb (github.com/oyu456sb/OmegaPractice) and UE4SS
 Omega Strikers belongs to Odyssey Interactive. This is a fan project, not theirs.
 
 Recorded matches help the bots learn how people play. To share yours, post the files in the Discord server: {DISCORD}"""
+
+
+NEW_GAME = """Omega Strikers was updated since this app was made, so the app was not tested with your version.
+
+It may well work. If it does not, the game may close by itself or the menu may not appear. Everything the app adds is taken out again when the game is closed.
+
+Try it?"""
 
 
 class Window:
@@ -80,6 +87,9 @@ class Window:
             try:
                 r = job()
                 self.jobs.put(lambda: done(r))
+            except NewGame as e:
+                version, text = e.version, str(e)
+                self.jobs.put(lambda: self.new_game(version, text))
             except (SetupError, BotError) as e:
                 text = str(e)
                 self.jobs.put(lambda: self.say(text, bad=True))
@@ -128,6 +138,13 @@ class Window:
     def on_play(self):
         self.leaving = False
         self.work(lambda: self.core.play(lambda t: self.jobs.put(lambda: self.say(t))))
+
+    def new_game(self, version, text):
+        """A version of the game nobody tried yet: the player's choice, asked once for each."""
+        self.say(text)
+        if messagebox.askyesno("Strikefish Play", NEW_GAME):
+            self.core.try_version(version)
+            self.on_play()
 
     def on_update(self):
         self.say("Looking for a newer bot...")

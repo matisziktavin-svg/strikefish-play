@@ -4,13 +4,17 @@ import tkinter as tk
 import pytest
 
 from osbotplay import window
-from osbotplay.setup import SetupError
+from osbotplay.setup import NewGame, SetupError
 
 
 class Core:
     def __init__(self):
         self.up = self.running = False
-        self.said, self.stopped, self.fail = dict(state="waiting", text="Waiting"), False, None
+        self.said, self.stopped, self.fail, self.new = dict(state="waiting", text="Waiting"), False, None, None
+
+    def try_version(self, version):
+        assert version == self.new
+        self.new = None
 
     def bot_date(self):
         return "2026-12-26"
@@ -28,6 +32,8 @@ class Core:
         return not self.up
 
     def play(self, say):
+        if self.new:
+            raise NewGame(self.new)
         if self.fail:
             raise SetupError(self.fail)
         say("Starting Omega Strikers...")
@@ -64,6 +70,19 @@ def test_a_match_from_play_to_closing_the_game(win):
     until(lambda: "Close Omega Strikers" in w.status["text"])
     core.up = False
     until(lambda: w.status["text"] == "Ready." and str(w.play["state"]) == "normal")
+
+
+def test_an_updated_game_is_asked_about(win, monkeypatch):
+    w, core, until = win
+    asked = []
+    monkeypatch.setattr(window.messagebox, "askyesno", lambda title, text: asked.append(text) or len(asked) > 1)
+    core.new = "abc"
+    w.on_play()
+    until(lambda: asked and not w.working)
+    assert not core.running and core.new and str(w.status["text"]).startswith("Omega Strikers was updated")
+    w.on_play()                                              # this time the answer is yes: it goes on by itself
+    until(lambda: core.running)
+    assert len(asked) == 2
 
 
 def test_what_goes_wrong_is_said_and_stays(win):

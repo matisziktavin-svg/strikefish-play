@@ -91,8 +91,14 @@ def test_another_mod_or_version_is_not_overwritten(pc, rel):
 def test_an_unknown_game_version_is_left_alone(pc):
     s, lab = pc
     before = tree(s)
-    with pytest.raises(S.SetupError, match="updated"):
+    with pytest.raises(S.NewGame, match="updated") as e:
         s.put_in(release(b"an older game"), lab)
+    assert tree(s) == before and not s.is_in() and e.value.version == S.sha(EXE)
+    with pytest.raises(S.NewGame):                                                                   # yes to another version is no yes to this one
+        s.put_in(release(b"an older game"), lab, tried=["0"])
+    s.put_in(release(b"an older game"), lab, tried=[e.value.version])
+    assert s.is_in() and (s.bin / "dwmapi.dll").exists()
+    s.take_out()
     assert tree(s) == before
 
 
@@ -159,4 +165,4 @@ REAL = Path("C:/tmp/omegapractice_dl/OmegaPractice-86-ENG.zip")
 @pytest.mark.skipif(not REAL.exists() or "GAME" not in os.environ, reason="needs the real release and GAME=the real game's folder")
 def test_the_real_release_fits_the_real_game():
     files, game, _ = S.wanted(S.fetch(REAL), Path(os.environ["LAB"]))
-    assert S.Setup(os.environ["GAME"], "x").known_game(game) and len(files) > 50
+    assert S.sha((Path(os.environ["GAME"]) / S.BIN / S.GAME_EXE).read_bytes()) == game and len(files) > 50

@@ -17,6 +17,10 @@ RECORDINGS = Path(os.environ.get('OSBOT_RECORDINGS', Path.home() / 'Documents/St
 class GameClosed(Exception):
     pass
 
+class NoAnswer(GameClosed):
+    pass
+NO_ANSWER = 'The game started, but the mods did not answer. If you did not close it yourself, this app may not work with your version of Omega Strikers yet. Close the game and leave this window open for a moment: everything the app added is then taken out again.'
+
 class App(live.Live):
 
     def __init__(self, bot):
@@ -62,7 +66,7 @@ class App(live.Live):
             if up and lab.ping(timeout=5):
                 return
             if seen and (not up) or time.wall() - t0 > patience:
-                raise GameClosed
+                raise NoAnswer if seen or up else GameClosed
             seen = seen or up
             time.sleep(1)
 
@@ -173,6 +177,8 @@ def main():
         app.say('waiting', "Waiting for the game's main menu...")
         app.wait_game()
         app.loop()
+    except NoAnswer:
+        app.say('error', NO_ANSWER)
     except GameClosed:
         app.say('off', 'The game is closed.')
     finally:

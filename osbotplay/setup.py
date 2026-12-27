@@ -30,6 +30,14 @@ class SetupError(RuntimeError):
     """Its text is shown to the player."""
 
 
+class NewGame(SetupError):
+    """The game's program is not the one OmegaPractice was made for. The player decides whether to try. `version`: its SHA-256."""
+
+    def __init__(self, version):
+        super().__init__("Omega Strikers was updated since this app was made. Nothing was changed.")
+        self.version = version
+
+
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -100,16 +108,15 @@ class Setup:
     def is_in(self):
         return self.journal.exists()
 
-    def known_game(self, game_sha):
-        return sha((self.bin / GAME_EXE).read_bytes()) == game_sha
-
-    def put_in(self, practice_zip, lab):
-        """Everything in place. Raises SetupError, with nothing changed, if something of somebody else would be overwritten."""
+    def put_in(self, practice_zip, lab, tried=()):
+        """Everything in place. Raises SetupError, with nothing changed, if something of somebody else would be overwritten, and NewGame for a
+        version of the game that is neither OmegaPractice's nor in `tried` (the player said to go ahead)."""
         if self.running():
             raise SetupError("Close Omega Strikers first.")
         files, game_sha, plain = wanted(practice_zip, lab)
-        if not self.known_game(game_sha):
-            raise SetupError("Omega Strikers was updated and this app does not know that version yet. Nothing was changed; look for a newer app.")
+        now = sha((self.bin / GAME_EXE).read_bytes())
+        if now != game_sha and now not in tried:
+            raise NewGame(now)
         if self.is_in():                                             # left from before (a crash, an older app): start clean
             self.take_out()
         todo = []
