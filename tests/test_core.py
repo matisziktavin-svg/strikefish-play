@@ -46,6 +46,15 @@ def give_bot(c, tmp_path):
     (own / "bot.json").write_text(json.dumps(dict(n=3, date="2026-12-26", needs=1, file="bot-3.zip", sha256=hashlib.sha256(d).hexdigest())))
 
 
+def test_update_before_the_first_match(app, tmp_path):
+    """The bot in the download counts: "No bot has been published yet" was the answer here (27 Dec)."""
+    c, _, _ = app
+    give_bot(c, tmp_path)
+    c.bots.get = lambda url: b"[]"
+    assert c.bots.now() is None and c.bot_date() == "2026-12-26"
+    assert c.update_bot() == "You already have the newest bot." and c.bots.now()["n"] == 3
+
+
 def test_play_from_nothing_to_removed(app, tmp_path):
     c, pc, game = app
     give_bot(c, tmp_path)
@@ -84,8 +93,8 @@ def test_a_folder_chosen_by_hand_is_remembered(app, tmp_path, monkeypatch):
 
 
 def test_a_user_name_with_accents(tmp_path):
-    assert core.data_folder({"LOCALAPPDATA": "C:\\Users\\José\\AppData\\Local", "PROGRAMDATA": "C:\\ProgramData"}) == Path("C:/ProgramData/osBotPlay")
-    assert core.data_folder({"LOCALAPPDATA": "C:\\Users\\Ann\\AppData\\Local"}) == Path("C:/Users/Ann/AppData/Local/osBotPlay")
+    assert core.data_folder({"LOCALAPPDATA": "C:\\Users\\José\\AppData\\Local", "PROGRAMDATA": "C:\\ProgramData"}) == Path("C:/ProgramData/StrikefishPlay")
+    assert core.data_folder({"LOCALAPPDATA": "C:\\Users\\Ann\\AppData\\Local"}) == Path("C:/Users/Ann/AppData/Local/StrikefishPlay")
 
 
 def test_status_before_and_after(app):

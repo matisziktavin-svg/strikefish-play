@@ -1,4 +1,4 @@
-"""osBot Play. Without arguments: the window. --engine play BOT | check FOLDER: the match engine (core.py starts it, hidden)."""
+"""Strikefish Play. Without arguments: the window. --engine play BOT | check FOLDER: the match engine (core.py starts it, hidden)."""
 import sys
 
 

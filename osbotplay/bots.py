@@ -22,7 +22,7 @@ class BotError(RuntimeError):
 
 def get(url, most=MOST, opener=urllib.request.urlopen):
     try:
-        with opener(urllib.request.Request(url, headers={"User-Agent": "osBot-Play"}), timeout=30) as r:
+        with opener(urllib.request.Request(url, headers={"User-Agent": "Strikefish-Play"}), timeout=30) as r:
             data = r.read(most + 1)
     except urllib.error.HTTPError as e:
         raise BotError("GitHub asks to wait a while before looking again." if e.code in (403, 429) else f"GitHub answered {e.code}. Try again later.") from e

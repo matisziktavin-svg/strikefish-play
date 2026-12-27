@@ -11,7 +11,12 @@ class Core:
     def __init__(self):
         self.up = self.running = False
         self.said, self.stopped, self.fail = dict(state="waiting", text="Waiting"), False, None
-        self.bots = type("B", (), dict(now=lambda s: dict(n=1, date="2026-12-26"), update=lambda s: "You already have the newest bot."))()
+
+    def bot_date(self):
+        return "2026-12-26"
+
+    def update_bot(self):
+        return "You already have the newest bot."
 
     def busy(self):
         return self.running

@@ -13,7 +13,7 @@ from .core import Core
 from .setup import SetupError
 
 BACK, PANEL, INK, DIM, PINK, GREEN = "#10131f", "#1a1f30", "#ffffff", "#9aa4bd", "#ff528c", "#2fa172"
-CREDITS = f"""osBot Play, by Tavin Matiszik
+CREDITS = f"""Strikefish Play, by Tavin Matiszik
 
 Play Omega Strikers with and against bots that taught themselves the game. Offline practice only: it does nothing in online matches.
 
@@ -29,13 +29,13 @@ class Window:
     def __init__(self, core, root):
         self.core, self.root, self.jobs, self.working, self.was_busy = core, root, queue.Queue(), False, False
         self.leaving, self.look_at, self.then = True, 0., None      # is something of ours still in the game's folder; when to look next
-        root.title("osBot Play")
+        root.title("Strikefish Play")
         root.configure(bg=BACK)
         root.resizable(False, False)
         f = lambda n, b=False: ("Segoe UI", n, "bold" if b else "normal")
         top = tk.Frame(root, bg=BACK)
         top.pack(fill="x", padx=26, pady=(22, 4))
-        tk.Label(top, text="osBot Play", font=f(22, True), fg=INK, bg=BACK).pack(side="left")
+        tk.Label(top, text="Strikefish Play", font=f(22, True), fg=INK, bg=BACK).pack(side="left")
         self.about = tk.Label(top, font=f(9), fg=DIM, bg=BACK)
         self.about.pack(side="right", pady=(14, 0))
         tk.Label(root, text="You and two bots against three. Offline practice only.", font=f(10), fg=DIM, bg=BACK).pack(anchor="w", padx=28)
@@ -64,8 +64,7 @@ class Window:
         self.tick()
 
     def show_bot(self):
-        b = self.core.bots.now()
-        self.about.config(text=f"bot: {b['date'] if b else 'none yet'}    app: {VERSION}")
+        self.about.config(text=f"bot: {self.core.bot_date() or 'none yet'}    app: {VERSION}")
 
     def say(self, text, bad=False):
         self.status.config(text=text, fg=PINK if bad else INK)
@@ -132,7 +131,7 @@ class Window:
 
     def on_update(self):
         self.say("Looking for a newer bot...")
-        self.work(self.core.bots.update, self.say)
+        self.work(self.core.update_bot, self.say)
 
     def on_recordings(self):
         self.core.recordings.mkdir(parents=True, exist_ok=True)
@@ -148,7 +147,7 @@ class Window:
 
     def on_close(self):
         if self.core.busy():
-            if not messagebox.askokcancel("osBot Play", "This ends the match with the bots. The game itself stays open. Close osBot Play?"):
+            if not messagebox.askokcancel("Strikefish Play", "This ends the match with the bots. The game itself stays open. Close Strikefish Play?"):
                 return
             self.core.stop_engine()
         self.root.destroy()
@@ -159,7 +158,7 @@ def main():
     try:
         core = Core()
     except SetupError as e:
-        messagebox.showerror("osBot Play", str(e))
+        messagebox.showerror("Strikefish Play", str(e))
         return
     Window(core, root)
     root.mainloop()

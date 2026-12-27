@@ -12,7 +12,7 @@ from tools.reallab import gameclock as time
 from tools.reallab import lab, live, reflex
 STAGE = 1
 MENU = Path(lab.LUA) / 'menu.lua'
-RECORDINGS = Path(os.environ.get('OSBOT_RECORDINGS', Path.home() / 'Documents/osBot Play/recordings'))
+RECORDINGS = Path(os.environ.get('OSBOT_RECORDINGS', Path.home() / 'Documents/Strikefish Play/recordings'))
 
 class GameClosed(Exception):
     pass

@@ -16,7 +16,7 @@ def trained(pool):
 
 def spec(last, pool, news=''):
     last, known, places = ({**FIRST, **last}, trained(pool), list(POSITIONS))
-    return dict(title='osBot Play', news=news, start='START MATCH', foot=f'{LEAVE_KEY} leaves a match and comes back here.   Offline practice only.', warning='The bots have not practised with a striker in that position: they may play oddly.', warn={f'{s}/{p}': True for s in STRIKERS for p in places if (s, p) not in known}, rows=[dict(label='Striker', options=list(STRIKERS), at=STRIKERS.index(last['striker']) + 1), dict(label='Position', options=places, at=places.index(last['position']) + 1), dict(label='Record match', options=['Off', 'On'], at=2 if last['record'] else 1, help=RECORDING)])
+    return dict(title='Strikefish Play', news=news, start='START MATCH', foot=f'{LEAVE_KEY} leaves a match and comes back here.   Offline practice only.', warning='The bots have not practised with a striker in that position: they may play oddly.', warn={f'{s}/{p}': True for s in STRIKERS for p in places if (s, p) not in known}, rows=[dict(label='Striker', options=list(STRIKERS), at=STRIKERS.index(last['striker']) + 1), dict(label='Position', options=places, at=places.index(last['position']) + 1), dict(label='Record match', options=['Off', 'On'], at=2 if last['record'] else 1, help=RECORDING)])
 
 def chosen(at):
     return dict(striker=STRIKERS[at[0] - 1], position=list(POSITIONS)[at[1] - 1], record=at[2] == 2)

@@ -1,6 +1,6 @@
 <p align="center"><img src="logo.png" width="200" alt="A fish with an Omega Strikers core for a head"></p>
 
-# osBot Play
+# Strikefish Play
 
 Play Omega Strikers with two bots on your team, against three bots. The bots taught themselves the game by playing it against each other. You pick your striker and position, and you can record the match.
 
@@ -10,10 +10,10 @@ Play Omega Strikers with two bots on your team, against three bots. The bots tau
 
 You need Windows and the Steam version of Omega Strikers. Set-up takes a few minutes and is done once.
 
-1. Go to [Releases](../../releases/latest) and download **`osBot-Play-1.0.zip`** (about 190 MB). Not "Source code": that is not the app.
+1. Go to [Releases](../../releases/latest) and download **`Strikefish-Play-1.0.zip`** (about 190 MB). Not "Source code": that is not the app.
 2. Right-click the zip, choose **Extract All**, and put the folder where you like. Do not start the app from inside the zip.
 3. Close Omega Strikers if it is open.
-4. Open the folder and start **`osBot Play.exe`**.
+4. Open the folder and start **`Strikefish Play.exe`**.
    If Windows says "Windows protected your PC", choose **More info**, then **Run anyway**. It says so because the app is not signed.
 5. Press **PLAY**. The app sets up the game, starts it through Steam and opens the menu by itself. This can take a minute or two the first time.
 
@@ -38,7 +38,7 @@ Right now you can play Luna, Juliette, Estelle or Dubu, in any position, in Ahte
 - **The app or the PC crashed**: start the app again with the game closed. It takes its files out by itself, or click **Remove from game**.
 - **Anything else**: ask in the [Discord server](https://discord.gg/SfvtpQkm2z).
 
-To uninstall, click **Remove from game**, then delete the app's folder. It keeps its bots in `%LOCALAPPDATA%\osBotPlay` and your recordings in `Documents\osBot Play`; delete those too if you do not want them.
+To uninstall, click **Remove from game**, then delete the app's folder. It keeps its bots in `%LOCALAPPDATA%\StrikefishPlay` and your recordings in `Documents\Strikefish Play`; delete those too if you do not want them.
 
 ## Recordings
 

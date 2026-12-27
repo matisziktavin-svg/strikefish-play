@@ -1,8 +1,8 @@
-"""Builds the app: dist/osBot Play/ (a folder) and dist/osBot-Play-<version>.zip. Run with the build environment's Python:
+"""Builds the app: dist/Strikefish Play/ (a folder) and dist/Strikefish-Play-<version>.zip. Run with the build environment's Python:
 
     .venv-build/Scripts/python.exe build.py
 
-engine/ (made from the private osBot repo by its tools.playapp.build_engine) and first_bot/ (made by tools.playapp.pack_bot) go in as they are."""
+engine/ (made from the private Strikefish repo by its tools.playapp.build_engine) and first_bot/ (made by tools.playapp.pack_bot) go in as they are."""
 import ast
 import shutil
 import subprocess
@@ -13,7 +13,7 @@ from pathlib import Path
 from osbotplay import VERSION
 
 ROOT = Path(__file__).resolve().parent
-NAME = "osBot Play"
+NAME = "Strikefish Play"
 OWN = {"osbot", "tools", "osbotplay"}
 LEAVE_OUT = ("matplotlib", "PIL", "IPython", "pytest", "lupa", "tensorboard", "pandas", "scipy", "torchvision", "torchaudio")
 
@@ -53,7 +53,7 @@ def main():
     for f in ("LICENSE", "README.md"):
         if (ROOT / f).is_file():
             shutil.copy(ROOT / f, folder / (f if "." in f else f + ".txt"))
-    out = ROOT / "dist" / f"osBot-Play-{VERSION}.zip"
+    out = ROOT / "dist" / f"Strikefish-Play-{VERSION}.zip"
     files = sorted(p for p in folder.rglob("*") if p.is_file())
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         for p in files:

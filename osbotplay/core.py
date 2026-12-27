@@ -20,7 +20,7 @@ def data_folder(env=os.environ):
     so then the folder all users share is taken."""
     for base in (env.get("LOCALAPPDATA"), env.get("PROGRAMDATA"), tempfile.gettempdir()):
         if base and str(base).isascii():
-            return Path(base) / "osBotPlay"
+            return Path(base) / "StrikefishPlay"
     raise setup.SetupError("Windows gave no folder this app can use.")
 
 
@@ -51,7 +51,7 @@ class Core:
         self.bots = Bots(self.data / "bots", check=check)
         self.settings = self.data / "settings.json"
         self.engine = None
-        self.recordings = Path.home() / "Documents" / "osBot Play" / "recordings"
+        self.recordings = Path.home() / "Documents" / "Strikefish Play" / "recordings"
 
     # ---- the game's folder
     def game(self):
@@ -101,6 +101,19 @@ class Core:
             self.bots.add((own / m["file"]).read_bytes(), m)
         else:
             self.bots.update()
+
+    def update_bot(self):
+        """Look for a newer bot; the one that came with the app counts as had, also before the first match."""
+        if not self.bots.now():
+            self.first_bot()
+        return self.bots.update()
+
+    def bot_date(self):
+        """The date of the bot Play would use now, or None."""
+        b, own = self.bots.now(), HOME / "first_bot/bot.json"
+        if b is None and own.is_file():
+            b = json.loads(own.read_text(encoding="utf-8"))
+        return b["date"] if b else None
 
     def status_file(self):
         return self.data / "play" / "status.json"
