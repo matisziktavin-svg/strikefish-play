@@ -1,0 +1,3 @@
+VERSION = "1.0"
+ENGINE = 1                                  # what bots may need (bot.json "needs"); raised with every app that can do more
+REPO = "matisziktavin-svg/osbot-play"       # where the app and its bots are published

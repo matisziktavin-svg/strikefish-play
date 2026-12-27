@@ -1,0 +1,160 @@
+"""The launcher's window: Play, Update bot, My recordings, Remove from game, Credits."""
+import os
+import queue
+import threading
+import tkinter as tk
+import webbrowser
+from tkinter import filedialog, messagebox
+
+from . import REPO, VERSION
+from .bots import BotError
+from .core import Core
+from .setup import SetupError
+
+BACK, PANEL, INK, DIM, PINK, GREEN = "#10131f", "#1a1f30", "#ffffff", "#9aa4bd", "#ff528c", "#2fa172"
+CREDITS = """osBot Play, by Tavin Matiszik
+
+Play Omega Strikers with and against bots that taught themselves the game. Offline practice only: it does nothing in online matches.
+
+If you use this, or build on it, please give credit by name.
+
+Built on OmegaPractice by oyu456sb (github.com/oyu456sb/OmegaPractice) and UE4SS (github.com/UE4SS-RE/RE-UE4SS).
+Omega Strikers belongs to Odyssey Interactive. This is a fan project, not theirs.
+
+Recorded matches help the bots learn how people play. Send them to Tavin by hand for now; a Discord is coming soon."""
+
+
+class Window:
+    def __init__(self, core, root):
+        self.core, self.root, self.jobs, self.working, self.was_busy = core, root, queue.Queue(), False, False
+        root.title("osBot Play")
+        root.configure(bg=BACK)
+        root.resizable(False, False)
+        f = lambda n, b=False: ("Segoe UI", n, "bold" if b else "normal")
+        top = tk.Frame(root, bg=BACK)
+        top.pack(fill="x", padx=26, pady=(22, 4))
+        tk.Label(top, text="osBot Play", font=f(22, True), fg=INK, bg=BACK).pack(side="left")
+        self.about = tk.Label(top, font=f(9), fg=DIM, bg=BACK)
+        self.about.pack(side="right", pady=(14, 0))
+        tk.Label(root, text="You and two bots against three. Offline practice only.", font=f(10), fg=DIM, bg=BACK).pack(anchor="w", padx=28)
+
+        def button(parent, text, run, size, color, **pack):
+            b = tk.Button(parent, text=text, command=run, font=f(size, True), fg=INK, bg=color, activebackground=color, activeforeground=INK,
+                          disabledforeground="#6b748c", relief="flat", bd=0, cursor="hand2", padx=16, pady=9)
+            b.pack(**pack)
+            return b
+        self.play = button(root, "PLAY", self.on_play, 18, GREEN, fill="x", padx=26, pady=(18, 10))
+        row = tk.Frame(root, bg=BACK)
+        row.pack(fill="x", padx=26)
+        self.update = button(row, "Update bot", self.on_update, 11, PANEL, side="left", expand=True, fill="x", padx=(0, 5))
+        button(row, "My recordings", self.on_recordings, 11, PANEL, side="left", expand=True, fill="x", padx=(5, 0))
+        self.status = tk.Label(root, text="Ready.", font=f(11), fg=INK, bg=PANEL, wraplength=430, justify="left", anchor="w", padx=14, pady=12)
+        self.status.pack(fill="x", padx=26, pady=14)
+        low = tk.Frame(root, bg=BACK)
+        low.pack(fill="x", padx=26, pady=(0, 18))
+        for text, run in (("Game folder", self.on_folder), ("Remove from game", self.on_remove), ("Credits", lambda: messagebox.showinfo("Credits", CREDITS)),
+                          ("Web page", lambda: webbrowser.open(f"https://github.com/{REPO}"))):
+            x = tk.Label(low, text=text, font=("Segoe UI", 9, "underline"), fg=DIM, bg=BACK, cursor="hand2")
+            x.bind("<Button-1>", lambda _, run=run: run())
+            x.pack(side="left", padx=(0, 16))
+        root.protocol("WM_DELETE_WINDOW", self.on_close)
+        self.show_bot()
+        self.tick()
+
+    def show_bot(self):
+        b = self.core.bots.now()
+        self.about.config(text=f"bot: {b['date'] if b else 'none yet'}    app: {VERSION}")
+
+    def say(self, text, bad=False):
+        self.status.config(text=text, fg=PINK if bad else INK)
+
+    def work(self, job, done=lambda r: None):
+        """Something slow, off the window's own thread. What goes wrong is said in the window."""
+        if self.working:
+            return
+        self.working = True
+
+        def run():
+            try:
+                r = job()
+                self.jobs.put(lambda: done(r))
+            except (SetupError, BotError) as e:
+                text = str(e)
+                self.jobs.put(lambda: self.say(text, bad=True))
+            except Exception as e:                      # not expected: said as it is, so it can be passed on
+                text = f"Something went wrong: {type(e).__name__}: {e}"
+                self.jobs.put(lambda: self.say(text, bad=True))
+            finally:
+                self.jobs.put(self.free)
+        threading.Thread(target=run, daemon=True).start()
+
+    def free(self):
+        self.working = False
+        self.show_bot()
+
+    def tick(self):
+        while not self.jobs.empty():
+            self.jobs.get()()
+        busy = self.core.busy()
+        if not self.working:
+            if busy:
+                s = self.core.status()
+                self.say(s["text"], bad=s["state"] == "error")
+            elif self.was_busy:                         # the match engine is done: the mods come out once the game is closed
+                last = self.core.status()
+                if last["state"] == "error":
+                    self.say(last["text"], bad=True)
+                self.leaving = True
+            if not busy and getattr(self, "leaving", True):
+                self.work(self.core.tidy, self.tidied)
+        self.was_busy = busy
+        on = "disabled" if busy or self.working else "normal"
+        for b in (self.play, self.update):
+            if str(b["state"]) != on:
+                b.config(state=on)
+        self.root.after(500, self.tick)
+
+    def tidied(self, clean):
+        if clean and self.core.status()["state"] != "error":
+            self.say("Ready.")
+        elif not clean:
+            self.say("Close Omega Strikers when you are done; then everything of this app is taken out of the game again.")
+        self.leaving = not clean
+
+    def on_play(self):
+        self.leaving = False
+        self.work(lambda: self.core.play(lambda t: self.jobs.put(lambda: self.say(t))))
+
+    def on_update(self):
+        self.say("Looking for a newer bot...")
+        self.work(self.core.bots.update, self.say)
+
+    def on_recordings(self):
+        self.core.recordings.mkdir(parents=True, exist_ok=True)
+        os.startfile(self.core.recordings)
+
+    def on_folder(self):
+        d = filedialog.askdirectory(title="Where is Omega Strikers?")
+        if d:
+            self.work(lambda: self.core.choose_game(d), lambda g: self.say(f"Using {g}"))
+
+    def on_remove(self):
+        self.work(self.core.tidy, lambda clean: self.say("Nothing of this app is in the game." if clean else "Close Omega Strikers first.", bad=not clean))
+
+    def on_close(self):
+        if self.core.busy():
+            if not messagebox.askokcancel("osBot Play", "This ends the match with the bots. The game itself stays open. Close osBot Play?"):
+                return
+            self.core.stop_engine()
+        self.root.destroy()
+
+
+def main():
+    root = tk.Tk()
+    try:
+        core = Core()
+    except SetupError as e:
+        messagebox.showerror("osBot Play", str(e))
+        return
+    Window(core, root)
+    root.mainloop()
