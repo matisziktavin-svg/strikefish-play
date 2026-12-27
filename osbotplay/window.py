@@ -2,6 +2,7 @@
 import os
 import queue
 import threading
+import time
 import tkinter as tk
 import webbrowser
 from tkinter import filedialog, messagebox
@@ -27,6 +28,7 @@ Recorded matches help the bots learn how people play. Send them to Tavin by hand
 class Window:
     def __init__(self, core, root):
         self.core, self.root, self.jobs, self.working, self.was_busy = core, root, queue.Queue(), False, False
+        self.leaving, self.look_at, self.then = True, 0., None      # is something of ours still in the game's folder; when to look next
         root.title("osBot Play")
         root.configure(bg=BACK)
         root.resizable(False, False)
@@ -70,9 +72,10 @@ class Window:
 
     def work(self, job, done=lambda r: None):
         """Something slow, off the window's own thread. What goes wrong is said in the window."""
-        if self.working:
+        if self.working:                                # after what is running now, not lost
+            self.then = (job, done)
             return
-        self.working = True
+        self.working, self.then = True, None
 
         def run():
             try:
@@ -91,6 +94,8 @@ class Window:
     def free(self):
         self.working = False
         self.show_bot()
+        if self.then:
+            self.work(*self.then)
 
     def tick(self):
         while not self.jobs.empty():
@@ -104,8 +109,9 @@ class Window:
                 last = self.core.status()
                 if last["state"] == "error":
                     self.say(last["text"], bad=True)
-                self.leaving = True
-            if not busy and getattr(self, "leaving", True):
+                self.leaving, self.look_at = True, 0.
+            if not busy and self.leaving and time.monotonic() >= self.look_at:
+                self.look_at = time.monotonic() + 4
                 self.work(self.core.tidy, self.tidied)
         self.was_busy = busy
         on = "disabled" if busy or self.working else "normal"
@@ -115,11 +121,10 @@ class Window:
         self.root.after(500, self.tick)
 
     def tidied(self, clean):
-        if clean and self.core.status()["state"] != "error":
-            self.say("Ready.")
-        elif not clean:
-            self.say("Close Omega Strikers when you are done; then everything of this app is taken out of the game again.")
         self.leaving = not clean
+        if self.core.status()["state"] == "error":          # what went wrong stays readable
+            return
+        self.say("Ready." if clean else "Close Omega Strikers when you are done; then everything of this app is taken out of the game again.")
 
     def on_play(self):
         self.leaving = False
