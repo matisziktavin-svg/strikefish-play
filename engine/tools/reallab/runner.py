@@ -274,8 +274,9 @@ class Runner:
         spots = ', '.join((f'{k} = {{{p[0]:.1f}, {p[1]:.1f}}}' for k, p in zip(self.keys, self.kick)))
         lab.lua(f"local c = LABX.ctx()\n            for k, p in pairs({{{spots}}}) do\n                local a = LABX.bot(k)\n                if a then\n                    LABX.place(a, p[1], p[2]); LABX.heal(a)\n                    {('' if carry else 'LABX.resetCooldowns(a)')}\n                    {(f'LABX.setEnergy(a, {self.sim.c.energy_start:g})' if new_set else '')}\n                end\n            end\n            local core = LABX.ensureCore(c)\n            LABX.place(core, {self.core0[0]:.1f}, {self.core0[1]:.1f}); LABX.setVelocity(core, 0, 0)\n            for _, a in ipairs(LABX.characters(c)) do if LABX.keyOf(a) == 'player' then LABX.place(a, -820, 0) end end\n            return 'ok'")
         if self.human:
-            hx, hy = self.kick[self.keys.index(self.human)]
-            lab.lua(f'return LABX.holdMe({hx:.1f}, {hy:.1f}, {self.core0[0]:.1f}, {self.core0[1]:.1f})')
+            me = self.keys.index(self.human)
+            (hx, hy), body = (self.kick[me], float(self.sim.p['walk_r'][0, me]))
+            lab.lua(f'return LABX.holdMe({hx:.1f}, {hy:.1f}, {self.core0[0]:.1f}, {self.core0[1]:.1f}, {body:.1f})')
         lab.lua('return LABX.orbsClear()')
         if OIA_READ:
             lab.lua("LABX.OIA_READ = true; return 'ok'")

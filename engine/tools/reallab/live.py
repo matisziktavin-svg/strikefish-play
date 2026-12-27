@@ -756,11 +756,10 @@ class Live:
             time.sleep(1.0)
         if COUNTDOWN > 0:
             r.start_clocks()
+            lab.lua('return LABX.countdown(0)')
         self.pup_start()
         log('  cooldowns (S/P/D/X/evade) and energy ' + ('new set: all ready, 25' if self.new_set else f"carried over: {lab.lua('return LABX.cdLine')}"))
         self.new_set = False
-        if COUNTDOWN > 0:
-            lab.lua('return LABX.countdown(0)')
         dial = getattr(self, 'dial_vals', None)
         said = 'play mode: his own Tab key' if r.human else lab.lua('return LABX.tab(true' + (', ' + lab.lua_table(dial) if dial else '') + ')')
         if self.stats.get('rnd') == 1 or str(said).startswith('ok dial 0'):

@@ -42,11 +42,15 @@ def tree(f):
 def test_only_a_newer_app_is_offered(monkeypatch):
     monkeypatch.setattr(U, "VERSION", "1.9")
     assert U.newer(web("v1.10"))["version"] == "1.10"                      # numbers, not text
+    assert U.newer(web("v1.9.1"))["version"] == "1.9.1"                    # a patch
     for no in (web("v1.9"), web("v1.8"), web("bot-7"), web("v2.0", name="other.zip"), web("v2.0", digest=None), web("v2.0", digest="md5:1")):
         assert U.newer(no) is None
 
     def off(req, timeout):
         raise OSError
+    monkeypatch.setattr(U, "VERSION", "1.9.1")
+    assert U.newer(web("v1.9.2")) and U.newer(web("v1.10")) and U.newer(web("v2.0"))
+    assert not any(U.newer(web(v)) for v in ("v1.9", "v1.9.1", "v1.9.0", "v1.8.7", "v1.9.2.1"))
     assert U.newer(off) is None and U.newer(lambda r, timeout: io.BytesIO(b"<html>")) is None
 
 

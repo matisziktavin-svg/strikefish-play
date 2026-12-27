@@ -31,9 +31,9 @@ class UpdateError(RuntimeError):
 
 
 def number(text):
-    """(1, 10) for "1.10" or "v1.10", so 1.10 is newer than 1.9; None for anything else (a bot's tag)."""
-    m = re.fullmatch(r"v?(\d+)\.(\d+)", text or "")
-    return (int(m[1]), int(m[2])) if m else None
+    """(1, 10, 0) for "1.10" or "v1.10", (1, 3, 1) for the patch "1.3.1", so 1.10 is newer than 1.9; None for anything else (a bot's tag)."""
+    m = re.fullmatch(r"v?(\d+)\.(\d+)(?:\.(\d+))?", text or "")
+    return tuple(int(x or 0) for x in m.groups()) if m else None
 
 
 def app_folder():
@@ -53,7 +53,7 @@ def newer(opener=urllib.request.urlopen):
         n = number(rel["tag_name"])
         if n is None or n <= number(VERSION):
             return None
-        version = "%d.%d" % n
+        version = rel["tag_name"].removeprefix("v")
         a = next(a for a in rel["assets"] if a["name"] == f"Strikefish-Play-{version}.zip")
         how, _, sha = a["digest"].partition(":")
         if how != "sha256":

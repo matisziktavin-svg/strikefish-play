@@ -303,6 +303,7 @@ function X.sound(floor, want)
     return string.format("%.0f%% (was %.0f%%)", gi:GetMasterVolumePercent(), now)
 end
 function X.countdown(n)
+    if n > 0 and X.holding then X.holding.walk = true end
     local m = FindFirstOf("WBP_InGameMenu_PC_C")
     local w = valid(m) and m.WBP_FaceOffCountdown
     if not (w and valid(w)) then return "no countdown widget" end
@@ -316,13 +317,31 @@ function X.countdown(n)
     end
     return "ok"
 end
-function X.holdMe(x, y, cx, cy)
-    X.holding = true
+local BOX_X, BOX_Y, BOX_W, BOX_H = 471.5, -1275, 546, 475
+function X.inBox(x, y, r)
+    local dx, dy = math.max(math.abs(x) - BOX_X, 0), y - BOX_Y
+    if dy <= 0 then return x, y end
+    local k = math.sqrt((dx / (BOX_W - r)) ^ 2 + (dy / (BOX_H - r)) ^ 2)
+    if k <= 1 then return x, y end
+    return x - (x < 0 and -1 or 1) * dx * (1 - 1 / k), BOX_Y + dy / k
+end
+function X.holdMe(x, y, cx, cy, r)
+    X.holding = {walk = false}
     LAB.onFrame = function()
-        local a, r = X.pawn(), X.core(X.ctx())
-        if a then X.place(a, x, y) end
-        if r then X.place(r, cx, cy); X.setVelocity(r, 0, 0) end
-        X.cdTick()
+        pcall(X.cdTick)
+        pcall(function()
+            local c = X.core(X.ctx())
+            if c then X.place(c, cx, cy); X.setVelocity(c, 0, 0) end
+        end)
+        pcall(function()
+            local a = X.pawn()
+            if not a then return end
+            if not X.holding.walk then return X.place(a, x, y) end
+            pcall(X.walkMe)
+            local p = a:K2_GetActorLocation()
+            local nx, ny = X.inBox(p.X, p.Y, r or 46)
+            if nx ~= p.X or ny ~= p.Y then a:K2_SetActorLocation({X = nx, Y = ny, Z = p.Z}, false, {}, true) end
+        end)
     end
     return "held"
 end
