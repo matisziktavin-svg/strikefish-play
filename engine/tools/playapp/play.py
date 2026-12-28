@@ -7,6 +7,8 @@ os.environ['OSBOT_REACT'] = '1'
 os.environ['OSBOT_REACT_MS'] = '200,250'
 os.environ.setdefault('OSBOT_PRESS_BUFFER', '.25')
 os.environ.setdefault('OSBOT_LIGHT', '1')
+for _k in ('OMP_NUM_THREADS', 'MKL_NUM_THREADS'):
+    os.environ[_k] = '1'
 from pathlib import Path
 from tools.playapp import menu, recording
 from tools.reallab import gameclock as time
@@ -141,7 +143,7 @@ class App(live.Live):
 
     @staticmethod
     def tidy_up():
-        for code in ('LABX.pupStop()', 'LABX.arrowKeysOff()', 'LABX.removeBots()', 'LABX.respawnsOff()', 'LABX.me = nil; LABX.leave = nil; LAB.onFrame = nil'):
+        for code in ('LABX.pupStop()', 'LABX.arrowKeysOff()', 'LABX.removeBots()', 'LABX.respawnsOff()', 'LABX.me = nil; LABX.leave = nil; LAB.onFrame = nil', 'LABX.otOn = nil; LABX.want = nil; LABX.scoreW = nil; LABX.light = nil'):
             try:
                 lab.lua(code + "; return 'ok'")
             except (lab.LuaError, TimeoutError) as e:

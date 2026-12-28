@@ -379,6 +379,10 @@ function X.silence(on)
         for slot = 1, 5 do pc:SetAbilityInputEnabled(slot, not on) end
     end)
 end
+local function stay(a, x, y)
+    local p, v = a:K2_GetActorLocation(), a:GetVelocity()
+    if math.abs(p.X - x) + math.abs(p.Y - y) > .5 or math.abs(v.X) + math.abs(v.Y) > 1 then X.place(a, x, y) end
+end
 function X.holdMe(x, y, cx, cy, r)
     X.holding = {walk = false}
     X.silence(true)
@@ -386,12 +390,12 @@ function X.holdMe(x, y, cx, cy, r)
         pcall(X.cdTick)
         pcall(function()
             local c = X.core(X.ctx())
-            if c then X.place(c, cx, cy); X.setVelocity(c, 0, 0) end
+            if c then stay(c, cx, cy); X.setVelocity(c, 0, 0) end
         end)
         pcall(function()
             local a = X.pawn()
             if not a then return end
-            if not X.holding.walk then return X.place(a, x, y) end
+            if not X.holding.walk then return stay(a, x, y) end
             pcall(X.walkMe)
             local p = a:K2_GetActorLocation()
             local nx, ny = X.inBox(p.X, p.Y, r or 46)
@@ -866,6 +870,7 @@ function X.findHud()
     return X.scoreW
 end
 function X.hud()
+    if X.light and valid(X.scoreW) then return X.scoreW end
     return X.findHud()
 end
 function X.otShow(on)
@@ -900,6 +905,7 @@ function X.clock(t)
     local gs = X.ctx().gs
     gs.MatchPhaseRemainingTime = t
     pcall(function() gs:OnRep_MatchPhaseRemainingTime() end)
+    if X.light and gs.CurrentMatchPhase == 5 and valid(X.scoreW) and pcall(function() X.scoreW.WBP_GameTime:UpdateTime(t, true) end) then return end
     for _, w in ipairs(FindAllOf("WBP_GameTime_C") or {}) do pcall(function() w:UpdateTime(t, true) end) end
 end
 function X.showPoints(force)
@@ -1210,7 +1216,17 @@ local function spent(what, from)
 end
 function X.costLine()
     local function f(k) return string.format("%.1f ms (longest %.0f)", k[1] > 0 and 1000 * k[2] / k[1] or 0, 1000 * k[3]) end
-    return X.cost and "a frame " .. f(X.cost.frame) .. ", a look " .. f(X.cost.look) or "?"
+    if not X.cost then return "?" end
+    local n, sum, mid, slow = 0, 0, nil, 0
+    for b = 0, 100 do n = n + (X.cost.dt[b] or 0) end
+    for b = 0, 100 do
+        sum = sum + (X.cost.dt[b] or 0)
+        if not mid and n > 0 and sum * 2 >= n then mid = b end
+        if mid and b > 1.4 * mid + 1 then slow = slow + (X.cost.dt[b] or 0) end
+    end
+    local ok, still = pcall(function() return X.gi():GetUseInGameFixedCamera() end)
+    return "a frame " .. f(X.cost.frame) .. ", a look " .. f(X.cost.look)
+        .. string.format("; %d frames, the usual one %d ms, %d much longer; camera %s", n, mid or 0, slow, not ok and "?" or still and "static" or "dynamic")
 end
 local TRACE_S, HIT = .045, 250
 local function wanted(c, now)
@@ -1237,7 +1253,7 @@ function X.pupStart(path)
     if X.tidyOn then collectgarbage("stop") end
     local began, last = os.clock(), nil
     X.froze = {}
-    X.cost = {frame = {0, 0, 0}, look = {0, 0, 0}}
+    X.cost = {frame = {0, 0, 0}, look = {0, 0, 0}, dt = {}}
     X.pup.cv, X.pup.wrote = nil, nil
     X.piecesKept, X.oiaKept = nil, nil
     if X.light then
@@ -1246,6 +1262,10 @@ function X.pupStart(path)
     end
     LAB.onFrame = function()
         local now = os.clock()
+        if last then
+            local b = math.min(100, math.floor(1000 * (now - last)))
+            X.cost.dt[b] = (X.cost.dt[b] or 0) + 1
+        end
         if last and now - last > .1 then X.froze[#X.froze + 1] = string.format("%.2f at %.1f", now - last, last - began) end
         last = now
         if X.tidyOn and collectgarbage("count") > TIDY_MB * 1024 then collectgarbage("restart") end

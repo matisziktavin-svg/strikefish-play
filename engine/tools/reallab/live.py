@@ -1357,10 +1357,14 @@ class Live:
             lab.lua(f"LABX.clock({t}); return 'ok'")
             time.sleep(0.6)
             if k == me:
-                early = str(lab.lua('return LABX.wanted()') or '') if turns else ''
+                early = '' if lab.lua(f'return LABX.picked({json.dumps(me)})') else str(lab.lua('return LABX.wanted()') or '')
                 if early and str(lab.lua(f'return LABX.draftPick({json.dumps(me)}, {json.dumps(early)})')).lower() == 'true':
                     log(f'  {what}: chosen before his turn')
                 got = self.wait_pick(me, t, turns)
+                if not got:
+                    late = str(lab.lua('return LABX.wanted()') or '')
+                    if late in name_of and str(lab.lua(f'return LABX.draftPick({json.dumps(me)}, {json.dumps(late)})')).lower() == 'true':
+                        got = late
                 if not got and td.get(picks.get(me)):
                     lab.lua(f'return LABX.draftPick({json.dumps(me)}, {json.dumps(td[picks[me]])})')
                     log(f"  {what}: no click in {H.PICK_TIME} s, the draft's own choice went in")
