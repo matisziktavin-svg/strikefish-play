@@ -10,7 +10,7 @@ Play Omega Strikers with two bots on your team, against three bots. The bots tau
 
 You need Windows and the Steam version of Omega Strikers. Set-up takes a few minutes and is done once.
 
-1. Go to [Releases](../../releases/latest) and download **`Strikefish-Play-1.3.1.zip`** (about 190 MB). Not "Source code": that is not the app.
+1. Go to [Releases](../../releases/latest) and download **`Strikefish-Play-1.4.zip`** (about 190 MB). Not "Source code": that is not the app.
 2. Right-click the zip, choose **Extract All**, and put the folder where you like. Do not start the app from inside the zip.
 3. Close Omega Strikers if it is open.
 4. Open the folder and start **`Strikefish Play.exe`**.

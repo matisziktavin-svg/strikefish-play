@@ -5,7 +5,11 @@ local valid = X.valid
 function X.path(o) return valid(o) and o:GetFullName():match("^%S+ (.+)$") or nil end
 function X.gp() return StaticFindObject("/Script/Engine.Default__GameplayStatics") end
 function X.pms() return StaticFindObject("/Script/Prometheus.Default__PMGameplayStatics") end
-function X.gi() return FindFirstOf("PMGameInstance") end
+function X.gi()
+    if not X.light then return FindFirstOf("PMGameInstance") end
+    if not valid(X.giKept) then X.giKept = FindFirstOf("PMGameInstance") end
+    return X.giKept
+end
 local function enc(v, out)
     local t = type(v)
     if t == "nil" then out[#out + 1] = "null"
@@ -100,10 +104,22 @@ X.THINGS = {Proj_Flay_Ludwig_C = "log", Proj_BarrageWall_C = "block", HV_SlamWal
             Proj_Volley_C = "thorn", Proj_BlinkShot_C = "shot",
             Proj_Blast_C = "blast", Proj_BigBlast_C = "bigblast",
             Proj_HomingMissile_C = "missile", Proj_BigRocket_C = "rocket"}
-function X.things()
-    local out = {}
+local THING_OF = {Proj_Flay_Ludwig_C = "C_StalwartProtector_C", Proj_BarrageWall_C = "C_StalwartProtector_C", HV_SlamWall_C = "C_StalwartProtector_C",
+                  Proj_Volley_C = "C_TempoSniper_C", Proj_BlinkShot_C = "C_TempoSniper_C", Proj_Blast_C = "C_SpeedySkirmisher_C",
+                  Proj_BigBlast_C = "C_SpeedySkirmisher_C", Proj_HomingMissile_C = "C_ChaoticRocketeer_C", Proj_BigRocket_C = "C_ChaoticRocketeer_C"}
+local STRIKERS = {C_StalwartProtector_C = true, C_TempoSniper_C = true, C_SpeedySkirmisher_C = true, C_ChaoticRocketeer_C = true,
+                  C_FlexibleBrawler_C = true, C_HulkingBeast_C = true}
+function X.things(chars)
+    local out, here = {}, nil
+    if chars then
+        here = {}
+        for _, ch in ipairs(chars) do
+            here[ch.name] = true
+            if not STRIKERS[ch.name] then here = nil break end
+        end
+    end
     for cls, kind in pairs(X.THINGS) do
-        for _, a in ipairs(FindAllOf(cls) or {}) do
+        for _, a in ipairs((not here or here[THING_OF[cls]]) and FindAllOf(cls) or {}) do
             if valid(a) and not a:IsActorBeingDestroyed() then
                 local p = a:K2_GetActorLocation()
                 if math.abs(p.X) + math.abs(p.Y) > 1 then
@@ -126,7 +142,7 @@ function X.gimmicks(c)
     local g = X.gimCache
     local t = X.now(c)
     local world = c.pc:GetWorld():GetFullName()
-    if not g or g.world ~= world or t - g.t > 2 or t < g.t then
+    if not g or g.world ~= world or (t - g.t > 2 and not X.light) or t < g.t then
         g = {t = t, world = world, list = {}}
         local seen = {}
         for _, cls in ipairs(X.GIM_CLASSES) do
@@ -153,7 +169,36 @@ function X.gimmicks(c)
     end
     return out
 end
-function X.snapshot(c)
+local function light(c, lean)
+    local s = {t = X.now(c), core = nil, chars = {}}
+    X.names = {}
+    local ok, e = pcall(function()
+        local all = {}
+        local function add(k)
+            local a = X.bot(k)
+            if a and not a:IsActorBeingDestroyed() then X.names[a:GetFullName()] = k; all[#all + 1] = a end
+        end
+        for k in pairs(X.bots) do if k ~= X.me then add(k) end end
+        add(X.me)
+        local core = X.core(c)
+        if core then
+            s.core = {p = X.xyz(core:K2_GetActorLocation()), v = X.xyz(core:GetVelocity())}
+            local lh = core.LastCharacterToHitRock
+            pcall(function() if valid(lh) then s.core.last = X.keyOf(lh) end end)
+        end
+        for _, a in ipairs(all) do s.chars[#s.chars + 1] = X.actorState(a) end
+        if lean then return end
+        pcall(function() s.bar = X.barrierStates(X.piecesKept) end)
+        pcall(function() local gm = X.gimmicks(c); if #gm > 0 then s.gim = gm end end)
+        pcall(function() s.th = X.things(s.chars) end)
+        if X.OIA_READ then pcall(function() s.oia = X.oiaStacks(X.oiaKept) end) end
+    end)
+    X.names = nil
+    if not ok then error(e, 0) end
+    return s
+end
+function X.snapshot(c, lean)
+    if X.light and X.me then return light(c, lean) end
     local s = {t = X.now(c), core = nil, chars = {}}
     local core = X.core(c)
     if core then
@@ -183,18 +228,20 @@ local function oiaOwned()
     end
     return out
 end
-function X.oiaStacks()
+function X.oiaStacks(kept)
     local out, ge = {}, StaticFindObject(OIA_GE)
     if not valid(ge) then return out end
     local lib = StaticFindObject("/Script/GameplayAbilities.Default__AbilitySystemBlueprintLibrary")
-    for _, o in ipairs(oiaOwned()) do
+    for _, o in ipairs(kept or oiaOwned()) do
         pcall(function()
+            if not valid(o.ps) then return end
             local asc = lib:GetAbilitySystemComponent(o.ps)
             if valid(asc) then out[o.k] = asc:GetGameplayEffectCount(ge, nil, true) end
         end)
     end
     return out
 end
+function X.oiaHolders() return oiaOwned() end
 function X.oiaRoundReset(part)
     local n = 0
     for _, o in ipairs(oiaOwned()) do
@@ -269,6 +316,7 @@ function X.pawn()
 end
 function X.keyOf(a)
     local name = a:GetFullName()
+    if X.names then return X.names[name] or "player" end
     if X.me then
         local p = X.pawn()
         if p and p:GetFullName() == name then return X.me end
@@ -325,8 +373,15 @@ function X.inBox(x, y, r)
     if k <= 1 then return x, y end
     return x - (x < 0 and -1 or 1) * dx * (1 - 1 / k), BOX_Y + dy / k
 end
+function X.silence(on)
+    return pcall(function()
+        local pc = X.ctx().pc
+        for slot = 1, 5 do pc:SetAbilityInputEnabled(slot, not on) end
+    end)
+end
 function X.holdMe(x, y, cx, cy, r)
     X.holding = {walk = false}
+    X.silence(true)
     LAB.onFrame = function()
         pcall(X.cdTick)
         pcall(function()
@@ -530,6 +585,7 @@ function X.ofThisMap(cls)
     return #mine > 0 and mine or live
 end
 local function pieces() return X.ofThisMap("Terrain_Breakout_Base_C") end
+function X.barrierPieces() return pieces() end
 local function pieceUp(a)
     local ok, s, c, h = pcall(function() return a.TerrainBreakoutState, a:GetActorEnableCollision(), a.bHidden end)
     if not ok then return false, "?" end
@@ -714,10 +770,11 @@ function X.roundReset(part)
     if #bad > 0 then out[#out + 1] = "FAILED " .. table.concat(bad, ",") end
     return table.concat(out, " | ")
 end
-function X.barrierStates()
+function X.barrierStates(kept)
     local t, each = {}, {}
-    for _, a in ipairs(pieces()) do
+    for _, a in ipairs(kept and #kept > 0 and kept or pieces()) do
         pcall(function()
+            if kept and not valid(a) then X.piecesKept = nil return end
             local team, s = tostring(a.AssignedTeam), a.TerrainBreakoutState
             t["t" .. team] = math.min(t["t" .. team] or 9, s)
             each[team] = each[team] or {}
@@ -1147,11 +1204,31 @@ function X.between()
         end
     end)
 end
+local function spent(what, from)
+    local k, d = X.cost and X.cost[what], os.clock() - from
+    if k then k[1], k[2], k[3] = k[1] + 1, k[2] + d, math.max(k[3], d) end
+end
+function X.costLine()
+    local function f(k) return string.format("%.1f ms (longest %.0f)", k[1] > 0 and 1000 * k[2] / k[1] or 0, 1000 * k[3]) end
+    return X.cost and "a frame " .. f(X.cost.frame) .. ", a look " .. f(X.cost.look) or "?"
+end
+local TRACE_S, HIT = .045, 250
+local function wanted(c, now)
+    local r = X.core(c)
+    local v = r and r:GetVelocity()
+    local vx, vy = v and v.X, v and v.Y
+    local was = X.pup.cv
+    X.pup.cv = vx and {vx, vy} or nil
+    if (was == nil) ~= (vx == nil) then return true end
+    if was and math.abs(vx - was[1]) + math.abs(vy - was[2]) > HIT then return true end
+    return now - (X.pup.wrote or 0) >= TRACE_S
+end
 function X.pupStart(path)
     X.pup.orders = {}
     X.cdLine = X.cds and X.cdDone() or nil
     if X.holding then
         X.holding = nil
+        X.silence(false)
         local a = X.pawn()
         if a and not X.cdLine then X.resetCooldowns(a) end
     end
@@ -1160,6 +1237,13 @@ function X.pupStart(path)
     if X.tidyOn then collectgarbage("stop") end
     local began, last = os.clock(), nil
     X.froze = {}
+    X.cost = {frame = {0, 0, 0}, look = {0, 0, 0}}
+    X.pup.cv, X.pup.wrote = nil, nil
+    X.piecesKept, X.oiaKept = nil, nil
+    if X.light then
+        pcall(function() X.piecesKept = X.barrierPieces() end)
+        pcall(function() X.oiaKept = X.oiaHolders() end)
+    end
     LAB.onFrame = function()
         local now = os.clock()
         if last and now - last > .1 then X.froze[#X.froze + 1] = string.format("%.2f at %.1f", now - last, last - began) end
@@ -1175,13 +1259,19 @@ function X.pupStart(path)
         end
         if X.pup.f then
             local c = X.ctx()
-            if c then X.pup.f:write(X.json(X.snapshot(c)), "\n") end
+            if c and not (X.light and X.me) then X.pup.f:write(X.json(X.snapshot(c)), "\n")
+            elseif c and wanted(c, now) then
+                X.pup.f:write(X.json(X.snapshot(c, true)), "\n")
+                X.pup.wrote = now
+            end
         end
+        spent("frame", now)
     end
     return "puppets on"
 end
 function X.pupStop()
     X.pup.orders = {}
+    if X.holding then X.silence(false) end
     X.holding = nil
     if X.pup.f then X.pup.f:close(); X.pup.f = nil end
     LAB.onFrame = X.me and X.between or X.cds and X.cdTick or nil
@@ -1270,6 +1360,7 @@ function X.respawnsOff()
     return "ok"
 end
 function X.pupStep(orders)
+    local began = os.clock()
     local c = assert(X.ctx())
     local cast = {}
     if X.me and orders then orders[X.me] = nil end
@@ -1284,6 +1375,10 @@ function X.pupStep(orders)
         end
     end
     local s = X.snapshot(c)
+    if X.light and X.me and X.pup.f then
+        X.pup.f:write(X.json(s), "\n")
+        X.pup.wrote = os.clock()
+    end
     pcall(X.goalSeen, s)
     s.cast = cast
     s.orbs = X.orbsAlive()
@@ -1297,6 +1392,8 @@ function X.pupStep(orders)
         local a = ch.key and X.bot(ch.key)
         if a then ch.cd = {X.cooldown(a, 1), X.cooldown(a, 2), X.cooldown(a, 3), X.cooldown(a, 4), X.cooldown(a, 5)} end
     end
-    return X.json(s)
+    local line = X.json(s)
+    spent("look", began)
+    return line
 end
 return "lib loaded"

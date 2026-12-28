@@ -28,6 +28,7 @@ GOAL_BY_GAME = True
 RESERVE_FROM = 1250.0
 GOAL_PAUSE = 3.0
 COUNTDOWN = int(os.environ.get('OSBOT_COUNTDOWN', '3'))
+LIGHT = os.environ.get('OSBOT_LIGHT', '0') == '1'
 TIDY = os.environ.get('OSBOT_TIDY', '1') != '0'
 SOUND = 50.0
 TAB_SHOW = 5.0
@@ -667,6 +668,7 @@ class Live:
             scorer = self.round(r)
             froze = lab.lua("return table.concat(LABX.froze or {}, ', ')")
             log(f"  freezes (s, at s into the round): {froze or 'none'}")
+            log(f"  the mod's share of the game's time: {lab.lua('return LABX.costLine()')}")
             if r.human:
                 fixed = lab.lua("local o = table.concat(LABX.respawnLog or {}, '; '); LABX.respawnLog = {}; return o .. (LABX.respawnErr or '')")
                 if fixed:
@@ -749,6 +751,7 @@ class Live:
             lab.lua('return LABX.arrowKeys()')
         if TIDY:
             lab.lua("LABX.tidyOn = true; return 'ok'")
+        lab.lua(f"LABX.light = {('true' if LIGHT and r.human else 'nil')}; return 'ok'")
         for n in range(COUNTDOWN, 0, -1):
             said = lab.lua(f'return LABX.countdown({n})')
             if said != 'ok':

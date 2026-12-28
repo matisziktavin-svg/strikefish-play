@@ -6,6 +6,7 @@ os.environ.setdefault('OSBOT_TIDY', '1')
 os.environ['OSBOT_REACT'] = '1'
 os.environ['OSBOT_REACT_MS'] = '200,250'
 os.environ.setdefault('OSBOT_PRESS_BUFFER', '.25')
+os.environ.setdefault('OSBOT_LIGHT', '1')
 from pathlib import Path
 from tools.playapp import menu, recording
 from tools.reallab import gameclock as time
