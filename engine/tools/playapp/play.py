@@ -7,6 +7,7 @@ os.environ['OSBOT_REACT'] = '1'
 os.environ['OSBOT_REACT_MS'] = '200,250'
 os.environ.setdefault('OSBOT_PRESS_BUFFER', '.25')
 os.environ.setdefault('OSBOT_LIGHT', '1')
+os.environ.setdefault('OSBOT_INLINE', '1')
 for _k in ('OMP_NUM_THREADS', 'MKL_NUM_THREADS'):
     os.environ[_k] = '1'
 from pathlib import Path

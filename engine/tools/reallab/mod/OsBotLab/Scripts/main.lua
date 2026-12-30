@@ -8,6 +8,7 @@ for _, path in ipairs({inbox, outbox}) do
     if f then f:close() end
 end
 local offset = 0
+local inFile, outFile
 local gi
 function LAB.online()
     local ok, on = pcall(function()
@@ -22,33 +23,39 @@ function LAB.online()
     return not ok or on
 end
 function LAB.reply(id, ok, text)
-    local f = io.open(outbox, "ab")
-    if not f then return end
+    outFile = outFile or io.open(outbox, "ab")
+    if not outFile then return end
     text = tostring(text):gsub("\r", ""):gsub("\n", "\\n")
-    f:write(id, "\t", ok and "ok" or "err", "\t", text, "\n")
-    f:close()
+    outFile:write(id, "\t", ok and "ok" or "err", "\t", text, "\n")
+    outFile:flush()
 end
-local function run(path)
+local ESC = {["\\n"] = "\n", ["\\r"] = "\r", ["\\\\"] = "\\"}
+local function run(what, rest)
     if LAB.online() then error("offline only: this is not the local practice world", 0) end
-    local chunk = assert(loadfile(path))
+    local chunk, why
+    if what == "run" then chunk, why = load((rest:gsub("\\[nr\\]", ESC)), "=inbox") else chunk, why = loadfile(rest) end
+    if not chunk then error(why, 0) end
     local result = chunk()
     if result == nil then return "" end
     return result
 end
 LoopInGameThreadWithDelay(15, function()
-    local f = io.open(inbox, "rb")
-    if not f then return end
-    local size = f:seek("end")
+    if not inFile then
+        inFile = io.open(inbox, "rb")
+        if not inFile then return end
+        inFile:setvbuf("no")
+    end
+    local size = inFile:seek("end")
+    if size == offset then return end
     if size < offset then offset = 0 end
-    f:seek("set", offset)
-    local text = f:read("a")
-    f:close()
+    inFile:seek("set", offset)
+    local text = inFile:read("a")
     local consumed = 0
     for line, finish in text:gmatch("([^\n]*)\n()") do
         consumed = finish - 1
-        local id, path = line:gsub("\r$", ""):match("^(%S+)%s+exec%s+(.+)$")
-        if id then
-            local ok, result = pcall(run, path)
+        local id, what, rest = line:gsub("\r$", ""):match("^(%S+)%s+(%a+)%s+(.+)$")
+        if id and (what == "exec" or what == "run") then
+            local ok, result = pcall(run, what, rest)
             LAB.reply(id, ok, result)
         end
     end
@@ -63,4 +70,5 @@ LoopInGameThreadAfterFrames(1, function()
         LAB.reply("frame", false, err)
     end
 end)
+LoopInGameThreadWithDelay(1000, dofile(dir .. "release.lua"))
 print("[OsBotLab] loaded\n")

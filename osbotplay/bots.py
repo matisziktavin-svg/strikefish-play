@@ -75,7 +75,7 @@ class Bots:
         if new is None or (old and new["n"] <= old["n"]):
             return "You already have the newest bot."
         if new["needs"] > ENGINE:
-            raise BotError("There is a newer bot, but it needs a newer version of this app. Get it from the app's GitHub page.")
+            raise BotError("There is a newer bot, but it needs a newer version of this app. Update the app first, then press Update bot again.")
         self.add(self.get(new["url"]), new)
         return f"New bot from {new['date']} is ready."
 

@@ -130,13 +130,17 @@ def alone(wait):
 def run_file(path, timeout=30):
     with alone(timeout + 1):
         return _run_file(path, timeout)
+INLINE = os.environ.get('OSBOT_INLINE', '0') == '1'
 
-def _run_file(path, timeout):
+def _run_file(path, timeout, code=None):
     rid = uuid.uuid4().hex[:12]
     out = LAB / 'outbox.txt'
     start = out.stat().st_size if out.exists() else 0
     with open(LAB / 'inbox.txt', 'ab') as f:
-        f.write(f'{rid} exec {Path(path).as_posix()}\n'.encode())
+        if code is None:
+            f.write(f'{rid} exec {Path(path).as_posix()}\n'.encode())
+        else:
+            f.write(f'{rid} run '.encode() + code.replace('\\', '\\\\').replace('\r', '\\r').replace('\n', '\\n').encode() + b'\n')
     t = asked = time.time()
     while time.time() - t < timeout:
         if time.time() - asked > 3:
@@ -191,6 +195,9 @@ def guard(code, heavy=False, shared=False):
 
 def run(code, timeout=30, heavy=False, shared=False):
     guard(code, heavy, shared)
+    if INLINE:
+        with alone(timeout + 1):
+            return _run_file(None, timeout, code)
     tmp = LAB / 'tmp'
     tmp.mkdir(exist_ok=True)
     path = tmp / f'{uuid.uuid4().hex[:12]}.lua'

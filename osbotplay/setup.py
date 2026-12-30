@@ -23,7 +23,16 @@ MODS = "ue4ss/Mods/"
 MAIN = MODS + "OmegaPractice/Scripts/main.lua"
 ANCHOR = "commands.restore_key=function()"
 STAGES = ("-- osBot patch: stageN opens arena N (tools/reallab/op_patch.py)\n"
-          "for i=1,#stages do commands['stage'..i]=function() M.stage=i;M.open() end end\n")
+          "for i=1,#stages do commands['stage'..i]=function() M.stage=i;M.open() end end\n"
+          "-- the mod loader forgets to give memory back: see OsBotLab's release.lua\n"
+          "LoopInGameThreadWithDelay(1000,dofile(scriptDir..'../../OsBotLab/Scripts/release.lua'))\n")
+# (file, its text, ours, how often it is there). Here OmegaPractice hands the game one and the same result table every frame. From the second
+# time on it holds the objects of the last result, the mod loader cannot pass those back, and it writes three error lines to its log for
+# each: 500 to 1,000 lines a second with the Dynamic camera (30 Dec). A new table each time: none. (Only together with release.lua: the
+# loader keeps every one of these tables, 3 KB a frame.)
+FRESH = [(MODS + "OmegaPractice/Scripts/practice_camera.lua", "false, cameraHit, true)", "false, {}, true)", 1),
+         (MODS + "OmegaPractice/Scripts/practice_camera.lua", "false,cameraHit,true)", "false,{},true)", 1),
+         (MODS + "OmegaPractice/Scripts/presentation.lua", "false,trailHit,false)", "false,{},false)", 1)]
 # versions of the game that work besides the one OmegaPractice names (SHA-256 of GAME_EXE); add one only after a match was played on it
 GAMES = {"77c50b5430508499309c850179508dfeb98a1fce23c298c82787fa071f128515"}         # Steam build 27208241, 23 Dec 2026
 # a mod loader and its mods, as other mods bring them (UE4SS now and in older layouts; the game itself has none of these)
@@ -61,7 +70,8 @@ def fetch(cache, url=PRACTICE_URL, want=PRACTICE_SHA, opener=urllib.request.urlo
 
 
 def wanted(practice_zip, lab):
-    """({path in the game's Win64 folder: bytes}, the game exe's SHA-256 it was made for, main.lua as its author ships it)."""
+    """({path in the game's Win64 folder: bytes}, the game exe's SHA-256 it was made for, {path: bytes} as their author ships the
+    OmegaPractice files we change)."""
     files = {}
     with zipfile.ZipFile(io.BytesIO(practice_zip)) as z:
         for n in z.namelist():
@@ -69,12 +79,15 @@ def wanted(practice_zip, lab):
             if rel and not n.endswith("/"):
                 files[rel] = z.read(n)
         game = json.loads(z.read(next(n for n in z.namelist() if n.endswith("/data/package.json"))))["gameExeSha256"]
-    plain = files[MAIN]
-    end = "\r\n" if b"\r\n" in plain else "\n"
-    text = plain.decode("utf-8").replace("\r\n", "\n")
-    if text.count(ANCHOR) != 1:
-        raise SetupError("OmegaPractice is not the version this app was made for.")
-    files[MAIN] = text.replace(ANCHOR, STAGES + ANCHOR).replace("\n", end).encode("utf-8")
+    plain = {}
+    for rel, old, new, times in [(MAIN, ANCHOR, STAGES + ANCHOR, 1), *FRESH]:
+        data = files.get(rel, b"")
+        plain.setdefault(rel, data)
+        end = "\r\n" if b"\r\n" in data else "\n"
+        text = data.decode("utf-8").replace("\r\n", "\n")
+        if text.count(old) != times:
+            raise SetupError("OmegaPractice is not the version this app was made for.")
+        files[rel] = text.replace(old, new).replace("\n", end).encode("utf-8")
     for p in Path(lab).rglob("*"):
         if p.is_file():
             files[MODS + "OsBotLab/" + p.relative_to(lab).as_posix()] = p.read_bytes()
@@ -133,9 +146,10 @@ class Setup:
         return any((self.bin / rel).exists() and not self._ours(rel, data, plain) for rel, data in files.items())
 
     def _ours(self, rel, data, plain):
-        """May this file, which is there already, stay or be changed by us: the same, our own mod's, or OmegaPractice's own main.lua."""
+        """May this file, which is there already, stay or be changed by us: the same, our own mod's, or a file of
+        OmegaPractice we change, as its author ships it."""
         there = (self.bin / rel).read_bytes()
-        return _same(there, data) or rel.startswith(MODS + "OsBotLab/") or (rel == MAIN and _same(there, plain))
+        return _same(there, data) or rel.startswith(MODS + "OsBotLab/") or (rel in plain and _same(there, plain[rel]))
 
     def _put(self, files, plain):
         j = dict(bin=str(self.bin), new=[], changed=[], dirs=[])

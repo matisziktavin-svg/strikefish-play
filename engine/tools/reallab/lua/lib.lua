@@ -229,10 +229,12 @@ local function oiaOwned()
     return out
 end
 function X.oiaStacks(kept)
-    local out, ge = {}, StaticFindObject(OIA_GE)
+    local out, owned = {}, kept or oiaOwned()
+    if #owned == 0 then return out end
+    local ge = StaticFindObject(OIA_GE)
     if not valid(ge) then return out end
     local lib = StaticFindObject("/Script/GameplayAbilities.Default__AbilitySystemBlueprintLibrary")
-    for _, o in ipairs(kept or oiaOwned()) do
+    for _, o in ipairs(owned) do
         pcall(function()
             if not valid(o.ps) then return end
             local asc = lib:GetAbilitySystemComponent(o.ps)

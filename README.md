@@ -10,7 +10,7 @@ Play Omega Strikers with two bots on your team, against three bots. The bots tau
 
 You need Windows and the Steam version of Omega Strikers. Set-up takes a few minutes and is done once.
 
-1. Go to [Releases](../../releases/latest) and download **`Strikefish-Play-1.4.zip`** (about 190 MB). Not "Source code": that is not the app.
+1. Go to [Releases](../../releases/latest) and download **`Strikefish-Play-1.4.1.zip`** (about 190 MB). Not "Source code": that is not the app.
 2. Right-click the zip, choose **Extract All**, and put the folder where you like. Do not start the app from inside the zip.
 3. Close Omega Strikers if it is open.
 4. Open the folder and start **`Strikefish Play.exe`**.
@@ -28,7 +28,7 @@ Right now you can play Luna, Juliette, Estelle or Dubu, in any position, in Ahte
 
 **Update bot** gets the newest bot. New ones come out from time to time.
 
-When there is a new version of the app itself, a button **Update the app** appears when you start it. It downloads the new version and restarts by itself; your bots, settings and recordings stay. Versions 1.0 and 1.1 do not have that button yet: get the newest one from [Releases](../../releases/latest) once.
+When there is a new version of the app itself, a button **Update the app** appears when you start it. It downloads the new version and restarts by itself; your bots, settings and recordings stay. Versions before 1.4 do not find it by themselves: get the newest one from [Releases](../../releases/latest) once.
 
 ## If something goes wrong
 

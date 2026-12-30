@@ -31,7 +31,7 @@ def imports(folder):
 
 
 def main():
-    for need in ("engine/tools/playapp/play.py", "first_bot/bot.json"):
+    for need in ("engine/tools/playapp/play.py", "engine/tools/reallab/mod/OsBotLab/Scripts/release.lua", "first_bot/bot.json"):
         if not (ROOT / need).is_file():
             sys.exit(f"missing: {need}")
     for p in (ROOT / "engine").rglob("__pycache__"):

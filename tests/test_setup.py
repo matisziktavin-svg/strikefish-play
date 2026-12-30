@@ -11,15 +11,18 @@ from osbotplay import setup as S
 
 EXE = b"the game"
 PLAIN = "local stages={}\r\ncommands.restore_key=function() end\r\n"
+CAMERA, TRAIL = S.FRESH[0][0], S.FRESH[2][0]
+THEIRS = {S.MAIN: PLAIN, CAMERA: "local cameraHit={}\nlens:A(C.original, false, cameraHit, true)\nlens:B({X=x},false,cameraHit,true)\n",
+          TRAIL: "local trailHit={}\ntrail:C(rotation,false,trailHit,false)\n"}             # as their author ships them
 
 
-def release(exe=EXE):
+def release(exe=EXE, **other):
     b = io.BytesIO()
     with zipfile.ZipFile(b, "w") as z:
         p = "OmegaPractice_ENG/data/"
         z.writestr(p + "package.json", json.dumps(dict(gameExeSha256=hashlib.sha256(exe).hexdigest())))
         z.writestr(p + "source/x.cs", "not wanted")
-        for rel, t in {"dwmapi.dll": "loader", "ue4ss/UE4SS.dll": "ue4ss", "ue4ss/Mods/mods.txt": "m", S.MAIN: PLAIN,
+        for rel, t in {"dwmapi.dll": "loader", "ue4ss/UE4SS.dll": "ue4ss", "ue4ss/Mods/mods.txt": "m", **THEIRS, **other.get("files", {}),
                        "ue4ss/Mods/OmegaPracticeHotkeys/Scripts/main.lua": "k"}.items():
             z.writestr(p + "payload/" + rel, t)
     return b.getvalue()
@@ -56,6 +59,7 @@ def test_in_and_out_leaves_no_trace(pc):
     now = tree(s)[0]
     assert now["dwmapi.dll"] == b"loader" and now["ue4ss/Mods/OsBotLab/Scripts/main.lua"] == b"ours" and "ue4ss/Mods/OsBotLab/enabled.txt" in now
     assert b"stage'..i" in now[S.MAIN] and "source/x.cs" not in now and s.is_in()
+    assert b"dofile(scriptDir..'../../OsBotLab/Scripts/release.lua')" in now[S.MAIN]
     play(s)
     s.take_out()
     assert tree(s) == before and not s.is_in()
@@ -68,12 +72,30 @@ def test_a_players_own_omegapractice_comes_back_as_it_was(pc):
     for rel, data in files.items():
         if "OsBotLab" not in rel:
             (s.bin / rel).parent.mkdir(parents=True, exist_ok=True)
-            (s.bin / rel).write_bytes(plain if rel == S.MAIN else data)
+            (s.bin / rel).write_bytes(plain.get(rel, data))
     (s.bin / "ue4ss/Mods/OmegaPractice/status.txt").write_text("theirs")
     before = tree(s)
     s.put_in(release(), lab)
     assert b"stage'..i" in tree(s)[0][S.MAIN]
     s.take_out()
+    assert tree(s) == before
+
+
+def test_the_camera_gets_a_new_result_table_each_frame(pc):
+    """The same table again and again made the mod loader write three error lines to its log every frame (30 Dec)."""
+    s, lab = pc
+    s.put_in(release(), lab)
+    now = tree(s)[0]
+    assert now[CAMERA] == b"local cameraHit={}\nlens:A(C.original, false, {}, true)\nlens:B({X=x},false,{},true)\n"
+    assert now[TRAIL] == b"local trailHit={}\ntrail:C(rotation,false,{},false)\n"
+
+
+@pytest.mark.parametrize("rel", [S.MAIN, CAMERA, TRAIL])
+def test_an_omegapractice_without_what_we_change_is_refused(pc, rel):
+    s, lab = pc
+    before = tree(s)
+    with pytest.raises(S.SetupError, match="not the version"):
+        s.put_in(release(files={rel: "something else"}), lab)
     assert tree(s) == before
 
 
@@ -236,4 +258,5 @@ REAL = Path("C:/tmp/omegapractice_dl/OmegaPractice-86-ENG.zip")
 @pytest.mark.skipif(not REAL.exists() or "GAME" not in os.environ, reason="needs the real release and GAME=the real game's folder")
 def test_the_real_release_fits_the_real_game():
     files, game, _ = S.wanted(S.fetch(REAL), Path(os.environ["LAB"]))
+    assert S.MODS + "OsBotLab/Scripts/release.lua" in files                                         # what main.lua now asks for
     assert S.sha((Path(os.environ["GAME"]) / S.BIN / S.GAME_EXE).read_bytes()) in S.GAMES | {game} and len(files) > 50
