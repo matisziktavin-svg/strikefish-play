@@ -457,6 +457,7 @@ local function eachBot(fn)
     if X.me and not X.bots[X.me] then local a = X.bot(X.me); if a then fn(X.me, a) end end
 end
 function X.cdHold()
+    X.pup.queue, X.pup.wait, X.pup.pressed = {}, {}, X.pup.pressed or {}
     X.cds, X.cdNext = {}, 0
     eachBot(function(k, a)
         local s = {en = a.PlayerState.AttributeSet.Energy.CurrentValue, left = {}, re = {}, n = {}}
@@ -1241,8 +1242,51 @@ local function wanted(c, now)
     if was and math.abs(vx - was[1]) + math.abs(vy - was[2]) > HIT then return true end
     return now - (X.pup.wrote or 0) >= TRACE_S
 end
+local RETRY, BUFFER = .05, .25
+local function queueEmpty() X.pup.queue, X.pup.wait, X.pup.pressed = {}, {}, {} end
+function X.pupQueue(list)
+    if not X.pup.queue then queueEmpty() end
+    for key, o in pairs(list) do
+        if key ~= X.me then
+            if o[10] == 1 then X.pup.queue[key], X.pup.wait[key], X.pup.orders[key] = nil, nil, {0, 0} end
+            local q = X.pup.queue[key] or {}
+            q[#q + 1] = o
+            X.pup.queue[key] = q
+        end
+    end
+end
+function X.pupDue(now)
+    for key, q in pairs(X.pup.queue or {}) do
+        while q[1] and q[1][8] <= now do
+            local o = table.remove(q, 1)
+            X.pup.orders[key] = {o[1], o[2]}
+            if o[3] > 0 then X.pup.wait[key] = {o = o, next = now} end
+        end
+    end
+    local ready = {}
+    for key, w in pairs(X.pup.wait or {}) do
+        if w.since and now - w.since >= BUFFER then X.pup.wait[key] = nil
+        elseif now >= w.next then ready[#ready + 1] = key end
+    end
+    for i = #ready, 2, -1 do local j = math.random(i); ready[i], ready[j] = ready[j], ready[i] end
+    for _, key in ipairs(ready) do
+        do
+            local w = X.pup.wait[key]
+            local o, a, took = w.o, X.bot(key), "no bot"
+            if a then
+                local ok, res = pcall(X.cast, a, o[3], o[4], o[5], nil, o[6])
+                took = ok and res or tostring(res)
+            end
+            if took == true or not w.since then
+                X.pup.pressed[#X.pup.pressed + 1] = {key = key, n = math.tointeger(o[9]), took = took, age = not w.since and os.clock() - o[7] or nil}
+            end
+            if took == true then X.pup.wait[key] = nil else w.since, w.next = w.since or now, now + RETRY end
+        end
+    end
+end
 function X.pupStart(path)
     X.pup.orders = {}
+    queueEmpty()
     X.cdLine = X.cds and X.cdDone() or nil
     if X.holding then
         X.holding = nil
@@ -1275,6 +1319,7 @@ function X.pupStart(path)
             pcall(X.walkMe)
             X.leaveKey()
         end
+        X.pupDue(now)
         for key, o in pairs(X.pup.orders) do
             local a = X.bot(key)
             if a and (o[1] ~= 0 or o[2] ~= 0) then X.move(a, o[1], o[2]) end
@@ -1293,6 +1338,8 @@ function X.pupStart(path)
 end
 function X.pupStop()
     X.pup.orders = {}
+    queueEmpty()
+    if X.strikeStop then X.strikeStop() end
     if X.holding then X.silence(false) end
     X.holding = nil
     if X.pup.f then X.pup.f:close(); X.pup.f = nil end
@@ -1381,7 +1428,7 @@ function X.respawnsOff()
     w.AllyPanel:ClearChildren(); w.EnemyPanel:ClearChildren()
     return "ok"
 end
-function X.pupStep(orders)
+function X.pupStep(orders, queued)
     local began = os.clock()
     local c = assert(X.ctx())
     local cast = {}
@@ -1396,6 +1443,8 @@ function X.pupStep(orders)
             end
         end
     end
+    if queued then X.pupQueue(queued); X.pupDue(os.clock()) end
+    local clock = os.clock()
     local s = X.snapshot(c)
     if X.light and X.me and X.pup.f then
         X.pup.f:write(X.json(s), "\n")
@@ -1403,6 +1452,11 @@ function X.pupStep(orders)
     end
     pcall(X.goalSeen, s)
     s.cast = cast
+    if queued then
+        s.clock, s.pressed, s.waiting = string.format("%.4f", clock), X.pup.pressed or {}, {}
+        for key, w in pairs(X.pup.wait or {}) do s.waiting[#s.waiting + 1] = {key = key, n = math.tointeger(w.o[9])} end
+        X.pup.pressed = {}
+    end
     s.orbs = X.orbsAlive()
     s.leave = X.leave
     if X.me then pcall(function() local m = c.pc.CurrentMouseWorldPosition; s.mouse = {m.X, m.Y} end) end

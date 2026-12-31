@@ -27,6 +27,7 @@ POINTS, SETS = (3, 3)
 GOAL_BY_GAME = True
 RESERVE_FROM = 1250.0
 GOAL_PAUSE = 3.0
+STRIKES = os.environ.get('OSBOT_STRIKES', '0') == '1'
 COUNTDOWN = int(os.environ.get('OSBOT_COUNTDOWN', '3'))
 LIGHT = os.environ.get('OSBOT_LIGHT', '0') == '1'
 TIDY = os.environ.get('OSBOT_TIDY', '1') != '0'
@@ -699,7 +700,10 @@ class Live:
         if took:
             ages = sorted(getattr(getattr(r, 'reflex', None), 'ages', []))
             if ages:
-                log('  from the look to the press, s: ' + ', '.join((f'{q}% {ages[int(q / 100 * (len(ages) - 1))]:.3f}' for q in (5, 50, 95))) + f" ({len(ages)} presses; meant: {' or '.join((f'{m / 1000:.3f}' for m in r.reflex.choices))})")
+                spread = lambda a: ', '.join((f'{q}% {a[int(q / 100 * (len(a) - 1))]:.3f}' for q in (0, 5, 50, 95, 100))) + f' ({len(a)} presses)'
+                log(f"  from the look to the press, s: {spread(ages)}; meant: {' or '.join((f'{m / 1000:.3f}' for m in r.reflex.choices))}")
+                for ms, a in sorted(r.reflex.by_ms.items()):
+                    log(f'    {ms / 1000:.3f} drawn: {spread(sorted(a))}')
             log('  casts taken: ' + '; '.join((f"{k} {names.get(k, '?')} " + ', '.join(v) for k, v in took.items())))
         worst = sorted(self.stats.get('by_slot', {}).items(), key=lambda kv: -kv[1][1])[:5]
         if worst and worst[0][1][1]:
@@ -709,9 +713,12 @@ class Live:
     def pup_start(self, part=''):
         if not self.trace or self.stage is None:
             return lab.lua('return LABX.pupStart(nil)')
+        strikes = ''
+        if STRIKES:
+            strikes = f"; dofile([[{(lab.LUA / 'strike_log.lua').as_posix()}]]); LABX.strikeLog({json.dumps((MATCHES / f'{self.trace}_strikes.jsonl').as_posix())}, {self.trace_n})"
         slug = ''.join((ch for ch in lab.MAP_NAMES[self.stage].lower().replace(' ', '_') if ch.isalnum() or ch == '_'))
         path = MATCHES / f'{self.trace}_{slug}_r{self.trace_n:02d}{part}.jsonl'
-        return lab.lua(f'return LABX.pupStart({json.dumps(path.as_posix())})')
+        return lab.lua(f'local said = LABX.pupStart({json.dumps(path.as_posix())}){strikes}; return said')
 
     def hold(self, r):
         r.goal_at = time.time()
@@ -770,7 +777,8 @@ class Live:
         tab_until = None if r.human else time.time() + TAB_SHOW
         cast_line = lambda o: ', '.join((f"{k} = {{{','.join((f'{v:.4f}' for v in a))}}}" for k, a in o.items()))
         self.speed.kickoff()
-        st = self.look('return LABX.pupStep({})')
+        plain = 'return LABX.pupStep({}' + (', {})' if reflex.QUEUE and getattr(r, 'reflex', None) is not None else ')')
+        st = self.look(plain)
         rx, read_at = (getattr(r, 'reflex', None), time.time())
         look = read_at
         t_round, shown, S, last_cy, last_vy, lost = (time.time(), ROUND_TIME, self.stats, 0.0, 0.0, None)
@@ -821,7 +829,7 @@ class Live:
                         log(f'  the core went missing away from a goal (last seen y {last_cy:.0f}, speed y {last_vy:.0f}): put back on its kickoff spot')
                         lost = None
                     time.sleep(STEP)
-                    st = self.look('return LABX.pupStep({})')
+                    st = self.look(plain)
                     read_at = time.time()
                     continue
                 lost = None
@@ -888,14 +896,14 @@ class Live:
                             r.gone_logged = True
                             log(f"  {', '.join(r.gone_keys)} not in the game's list (a respawn?): waiting up to {r.sim.c.respawn + 6:.0f} s before new bots")
                         time.sleep(STEP)
-                        st, read_at = (self.look('return LABX.pupStep({})'), time.time())
+                        st, read_at = (self.look(plain), time.time())
                         continue
                     log('  a bot went missing: new bots')
                     r.gone_logged = False
                     r.setup()
                     lab.lua('LABX.watchMode()')
                     self.pup_start('b')
-                    st = self.look('return LABX.pupStep({})')
+                    st = self.look(plain)
                     read_at = time.time()
                     continue
                 while r.held_log:
@@ -928,7 +936,15 @@ class Live:
                 self.view['down'] = [(side, name, time.time() + left, tot) for side, name, left, tot in r.down()]
                 orders, _ = r.decide()
                 seen = st
-                if rx is not None:
+                step = None
+                if rx is not None and reflex.QUEUE:
+                    lines = rx.queue(orders, float(st['clock']), r.dead_since)
+                    left = look + STEP - time.time()
+                    S['late'] += left < 0
+                    time.sleep(max(0.0, left))
+                    look = time.time()
+                    step = f'return LABX.pupStep({{}}, {{{cast_line(lines)}}})'
+                elif rx is not None:
                     rx.hold(orders, read_at, r.dead_since)
                     while (at := rx.own_send(time.time(), look + STEP)) is not None:
                         time.sleep(max(0.0, at - time.time()))
@@ -940,12 +956,15 @@ class Live:
                     time.sleep(max(0.0, left))
                     look = time.time()
                     orders = rx.take(look)
-                st = self.look(f'return LABX.pupStep({{{cast_line(orders)}}})')
+                st = self.look(step or f'return LABX.pupStep({{{cast_line(orders)}}})')
                 self.speed.look(st)
                 cast = st.get('cast') or {}
                 if rx is not None:
                     read_at = time.time()
-                    rx.result(orders, cast, read_at)
+                    if step:
+                        rx.looked(float(st['clock']), st.get('pressed') or [], st.get('waiting') or [])
+                    else:
+                        rx.result(orders, cast, read_at)
                     orders, cast = rx.report()
                 if r.human:
                     r.human_cast(seen, st, orders, cast)
